@@ -1,0 +1,50 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: same-origin
+  Permissions-Policy: camera=(self), microphone=(), geolocation=(self), payment=(), usb=()
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/sw.js
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Cache-Control: no-cache
+/styles.css
+  Cache-Control: no-cache
+/app.js
+  Cache-Control: no-cache
+/bulk.js
+  Cache-Control: no-cache
+/history.js
+  Cache-Control: no-cache
+/match.js
+  Cache-Control: no-cache
+/share.js
+  Cache-Control: no-cache
+/alcohol.js
+  Cache-Control: no-cache
+/no-hechsher.js
+  Cache-Control: no-cache
+/data/*
+  Cache-Control: no-cache
+/version.json
+  Cache-Control: no-store
+/produce.js
+  Cache-Control: no-cache
+/establishments.js
+  Cache-Control: no-cache
+/local.js
+  Cache-Control: no-cache
+/resources.html
+  Cache-Control: no-cache
+/e-numbers.js
+  Cache-Control: no-cache
+/barcode-identity.js
+  Cache-Control: no-cache
+/barcode-client.js
+  Cache-Control: no-cache
+/symbols/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/produce-img/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400

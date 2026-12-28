@@ -1,0 +1,1474 @@
+:root{--green:#0b3d2e;--green2:#116149;--gold:#c9a227;--bg:#f7f5ee;--card:#fff;--ink:#1c2430;--muted:#5b6a62;--line:#e2ddcf;--ok:#137547;--no:#b3261e;--ask:#8a6d00;--dep:#6a4c93;color-scheme:light dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+.hero{background:linear-gradient(160deg,var(--green),var(--green2));color:#fff;padding:18px 18px 22px;text-align:center}
+.hero-top{display:flex;justify-content:space-between;align-items:center;max-width:760px;margin:0 auto}
+.mark{width:44px;height:44px;border:3px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-size:24px;color:var(--gold);font-weight:800}
+.install{background:var(--gold);color:#231a00;border:0;border-radius:999px;padding:10px 18px;font-weight:700;font-size:15px;cursor:pointer}
+.install-hint{max-width:560px;margin:12px auto 0;background:rgba(255,255,255,.14);border-radius:12px;padding:10px 14px;font-size:14px}
+h1{margin:8px 0 4px;font-size:clamp(34px,8vw,52px);letter-spacing:.2px}
+.sub{margin:0;color:#e8e2c8;font-size:clamp(15px,4vw,18px)}
+.tabs{display:flex;gap:6px;max-width:760px;margin:-16px auto 0;padding:0 12px;position:relative}
+.tabs button{flex:1;padding:13px 6px;border:1px solid var(--line);background:var(--card);border-radius:14px;font-size:15px;font-weight:650;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+.tabs button[aria-selected="true"]{background:var(--green);color:#fff;border-color:var(--green)}
+main{max-width:760px;margin:0 auto;padding:18px 14px 8px}
+.panel h2{margin:6px 0 6px;font-size:24px}.panel h3{margin:26px 0 4px}
+.lede{color:var(--muted);margin:0 0 16px}.hint{color:var(--muted);font-size:14px;margin:0 0 10px}
+.scan-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.big-btn{display:block;text-align:center;padding:18px 8px;border-radius:16px;background:var(--card);border:2px solid var(--green);color:var(--green);font-weight:750;font-size:17px;cursor:pointer}
+.big-btn.primary{background:var(--green);color:#fff}
+#photoWrap{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+#photoPreview{max-width:100%;max-height:340px;display:block;margin:0 auto;border-radius:12px}
+.status{color:var(--muted);font-size:14px}
+.symbol-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.symbol-tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 6px;cursor:pointer;text-align:center;font:inherit}
+.symbol-tile:active,.symbol-tile:hover{border-color:var(--gold);outline:2px solid var(--gold)}
+.symbol-tile img{width:64px;height:64px;object-fit:contain;display:block;margin:0 auto 6px;background:#fff}
+.symbol-tile span{font-size:12.5px;font-weight:650;display:block;line-height:1.25}
+.search{width:100%;padding:15px 16px;font-size:17px;border:2px solid var(--green);border-radius:14px;background:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chip{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:650;cursor:pointer}
+.chip.on{background:var(--green);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 1px 5px rgba(0,0,0,.05)}
+.card h3{margin:0 0 6px}.card .meta{color:var(--muted);font-size:13.5px}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--muted);color:#fff;font-size:12.5px;font-weight:750;vertical-align:middle}
+.badge.recommended{background:var(--ok)}.badge.not-recommended{background:var(--no)}
+.result-head{display:flex;gap:14px;align-items:center}
+.result-head img{width:84px;height:84px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px}
+.caveat{background:#fdf6dd;border:1px solid #eadf9f;border-radius:12px;padding:10px 12px;font-size:14px;margin:12px 0}
+.ask-btn{display:inline-block;background:var(--gold);color:#231a00;border:0;border-radius:999px;padding:12px 20px;font-weight:750;font-size:15px;cursor:pointer;margin-top:8px}
+details{margin-top:10px}summary{cursor:pointer;color:var(--green2);font-weight:650}
+.agency-list{display:grid;gap:8px;margin-top:14px}
+.agency-row{display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;font:inherit;width:100%}
+.agency-row img{width:52px;height:52px;object-fit:contain;flex:none;background:#fff}
+.agency-row .noimg{width:52px;height:52px;flex:none;display:grid;place-items:center;background:var(--bg);border-radius:10px;color:var(--muted);font-size:20px}
+.agency-row b{display:block}.agency-row small{color:var(--muted)}
+footer{max-width:760px;margin:0 auto;padding:14px 18px 40px;color:var(--muted);font-size:13.5px}
+a{color:var(--green2)}
+@media(max-width:430px){.scan-actions{grid-template-columns:1fr}.tabs button{font-size:13.5px}}
+.filter-label{margin:14px 0 0;font-weight:700;color:var(--green);font-size:14px}
+#concernChips{margin-top:8px}
+.chip.concern-chip{font-size:13.5px;padding:7px 12px}
+.concerns{margin:6px 0}
+.concern{display:inline-block;padding:2px 9px;border-radius:999px;border:1px solid var(--gold);color:#7a5c00;background:#fdf6e0;font-size:12.5px;font-weight:650;margin:0 2px 4px 0}
+.not-on-crc{margin-top:28px;border-top:3px dashed var(--no);padding-top:8px}
+.not-on-crc-card{border-left:6px solid var(--no)}
+.badge.not-on-crc-badge{background:#fff;color:var(--no);border:2px solid var(--no)}
+.badge.conflicting{background:var(--ask)}
+.badge.kosharot-badge{background:#0f766e}
+.badge.import-badge{background:#fff;color:var(--muted);border:1.5px solid var(--muted)}
+.tile-symbol{font-size:17px!important;font-weight:800;padding:14px 2px;word-break:break-word}.gallery-grid{max-height:none}
+
+#photoPreview{max-height:120px;width:auto;cursor:zoom-in}
+.hero{padding:10px 16px}
+.hero h1{font-size:1.4rem;margin:2px 0}
+
+.scan-methods{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.scan-methods{grid-template-columns:1fr}}
+#moreMenu{margin:8px 16px}
+
+.picker-grid{display:grid;grid-template-columns:repeat(auto-fit,110px);justify-content:center;gap:12px}
+.picker-group-label{margin:14px 0 8px;font-weight:650;color:var(--muted);text-align:center}
+.picker-tile{width:110px;height:110px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px;cursor:pointer;display:grid;place-items:center;gap:6px;font:inherit;font-weight:650}
+.picker-tile img{width:72px;height:72px;object-fit:contain}
+.picker-glyph{font-size:40px;line-height:1;font-weight:700;color:#111}
+.picker-escapes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.picker-none{width:auto;height:auto;min-height:76px;border-style:dashed;color:var(--muted);padding:12px 8px}
+.picker-none .picker-glyph{font-size:26px;color:var(--muted)}
+.picker-none span:last-child{font-size:14px;line-height:1.25}
+.picker-zoom{margin:0 0 14px;text-align:center}.picker-zoom img{max-width:min(280px,100%);max-height:200px;object-fit:contain;border:2px solid var(--gold);border-radius:12px;background:#fff}
+.picker-zoom figcaption{color:var(--muted);font-size:13.5px;margin-top:6px}
+#captureMethods.capture-collapsed,#captureHint.capture-collapsed{display:none!important}
+.scan-another{margin:0 0 12px}
+.picker-glyph{max-width:100%;text-align:center}
+.glyph-boxed{border:3px solid #111;padding:6px 14px}
+.glyph-circled{border:3px solid #111;border-radius:50%;padding:14px 10px}
+.glyph-tablet{border:3px solid #111;border-radius:999px;padding:8px 18px;font-size:28px}
+.glyph-hebrew{font-size:20px;line-height:1.3;direction:rtl;unicode-bidi:isolate}
+.glyph-peru{border:3px solid #111;border-radius:46% 54% 58% 42%/38% 44% 56% 62%;padding:16px 22px}
+.glyph-triangle{border:3px solid #111;border-radius:50% 50% 8px 8px;padding:10px 16px 4px}
+.glyph-small{font-size:28px}
+.glyph-seal{color:var(--muted)}
+.glyph-kdairy{position:relative;display:inline-block;padding-right:18px;line-height:.95}
+.glyph-kdairy .glyph-side{position:absolute;right:0;top:2px;writing-mode:vertical-rl;font-size:10px;font-weight:800;letter-spacing:1px}
+.glyph-kdairy .glyph-sub{display:block;font-size:11px;font-weight:800;letter-spacing:1.5px;margin-top:2px}
+.related-notes{margin-top:12px}
+.related-notes summary{font-weight:700}
+
+.modeb-step{font-weight:750;margin:14px 0 6px}.step-state{color:var(--muted);font-weight:600;font-size:13px}
+#modeB .big-btn{width:100%;margin:6px 0;font:inherit}
+#modeBPanel{margin-top:14px}.modeb-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.modeb-head h3{margin:8px 0}.modeb-checks{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.modeb-check{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-weight:650;font-size:13.5px}
+.modeb-check.done{border-color:var(--ok);color:var(--ok)}
+.modeb-previews{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.modeb-previews figure{margin:0;text-align:center}.modeb-previews img{width:100%;height:150px;object-fit:contain;background:#fff;border:2px solid var(--gold);border-radius:12px}
+.modeb-previews figcaption{color:var(--muted);font-size:13px;margin-top:4px}
+#cameraOverlay{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;background:rgba(0,0,0,.82);z-index:50;overflow:auto;padding:14px}
+.camera-box{max-width:560px;margin:0 auto;background:var(--bg);border-radius:18px;padding:16px}
+.camera-stage{position:relative;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:3/4;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+.camera-stage video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.camera-frame{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:3px solid var(--gold);border-radius:14px;box-shadow:0 0 0 999px rgba(0,0,0,.35);pointer-events:none}
+.camera-frame.seal-frame{width:min(68vw,320px);height:min(68vw,320px);aspect-ratio:1}
+.camera-frame.barcode-frame{width:min(86vw,440px);height:min(36vw,183px);aspect-ratio:2.4}
+.camera-frame span{position:absolute;top:8px;right:8px;bottom:8px;left:8px;inset:8px;border:1px dashed rgba(255,255,255,.85);border-radius:10px}
+.camera-focus-ring{position:absolute;width:64px;height:64px;border:3px solid #fff;outline:2px solid var(--gold);border-radius:50%;transform:translate(-50%,-50%) scale(1.25);pointer-events:none;animation:camera-focus-pulse .55s ease-out forwards}
+@keyframes camera-focus-pulse{to{transform:translate(-50%,-50%) scale(1);opacity:.92}}
+.camera-tap-hint{text-align:center;margin:8px 0 4px}
+.camera-controls{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin-top:10px}
+.camera-controls[hidden],.camera-zoom[hidden]{display:none}
+.camera-lens-label{font-weight:750}
+#cameraLensSelect{min-width:0;width:100%;min-height:48px;font:inherit;padding:10px;border:1px solid var(--line);border-radius:12px;background:#fff;color:inherit}
+#cameraTorchBtn{min-height:48px;padding:10px 16px}
+#cameraTorchBtn[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#111}
+.camera-zoom{display:grid;grid-template-columns:52px 1fr 52px 58px;gap:10px;align-items:center;margin-top:10px}
+.camera-zoom .chip{min-height:48px;font-size:24px;line-height:1;padding:8px}
+#cameraZoomSlider{width:100%;min-height:48px;accent-color:var(--green2)}
+#cameraZoomValue{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.camera-controls button:disabled,.camera-zoom button:disabled,#cameraZoomSlider:disabled,#cameraLensSelect:disabled{opacity:.45;cursor:not-allowed}
+.camera-controls-status{min-height:22px;margin:6px 0 0;text-align:center}
+.camera-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.camera-actions .big-btn{font:inherit;min-height:56px}
+.camera-shutter{font-size:19px;font-weight:850}
+
+/* Uploaded symbol on every scan response: prominent, tap to enlarge */
+.uploaded-symbol{margin:0 0 14px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.uploaded-symbol-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.uploaded-symbol-img{width:min(320px,100%);height:auto;aspect-ratio:4/3;max-height:240px;object-fit:contain;border:3px solid var(--gold);border-radius:14px;background:#fff;cursor:zoom-in}
+.uploaded-symbol-img.zoomed{width:100%;height:auto;aspect-ratio:auto;max-height:none;cursor:zoom-out}
+.uploaded-symbol figcaption{color:var(--muted);font-size:14px;font-weight:650;margin-top:8px}
+/* Crop pair is square-ish at phone width: fixed 200px-tall boxes in
+   ~130px columns read as tall empty strips (ROTEL screenshot). */
+.match-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:start;width:100%;max-width:560px;margin:0 auto}
+.match-side{margin:0;text-align:center;min-width:0}
+.match-imgwrap{width:100%;max-width:220px;aspect-ratio:1/1;height:auto;margin:0 auto;display:grid;place-items:center;background:#fff;border:3px solid var(--gold);border-radius:14px;overflow:hidden}
+.match-imgwrap .uploaded-symbol-img{width:100%;height:100%;aspect-ratio:auto;max-height:none;border:0;border-radius:0}
+.database-symbol-img{width:100%;height:100%;object-fit:contain;padding:12px}
+.database-symbol-glyph{font-size:clamp(56px,18vw,84px);line-height:1;font-weight:750;color:#111}
+.match-side figcaption{color:var(--muted);font-size:13.5px;font-weight:700;margin-top:6px}
+.match-arrow{font-size:28px;font-weight:800;color:var(--green2);align-self:center;padding-bottom:34px}
+.match-none{font-size:clamp(20px,6vw,32px);line-height:1.15;color:var(--muted);border-style:dashed;text-align:center;padding:12px;box-sizing:border-box;overflow-wrap:anywhere;word-break:break-word;max-width:100%}
+.match-note{color:var(--muted);font-size:13px;margin:6px 0 0}
+.whole-photo{margin:12px auto 0;text-align:center}.whole-photo img{max-width:min(340px,100%);max-height:170px;object-fit:contain;border:1px solid var(--line);border-radius:12px;cursor:zoom-in}
+.whole-photo img.zoomed{max-width:100%;max-height:none;cursor:zoom-out}
+.whole-photo figcaption{color:var(--muted);font-size:13px;font-weight:650;margin-top:4px}
+.agency-logo{width:84px;height:84px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px;flex:none}
+.agency-logo-glyph{display:grid;place-items:center;font-size:30px;font-weight:800;color:#111}
+.agency-logo-inline{width:26px;height:26px;object-fit:contain;vertical-align:-7px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px}
+span.agency-logo-inline{display:inline-grid;place-items:center;font-size:13px;font-weight:800;color:#111}
+.tile-logo{width:64px;height:64px;object-fit:contain;display:block;margin:0 auto 6px;background:#fff}
+span.tile-logo{display:grid;place-items:center;font-size:26px;font-weight:800;color:#111}
+.agency-row-logo{width:52px;height:52px;object-fit:contain;flex:none;background:#fff}
+span.agency-row-logo{display:grid;place-items:center;font-size:20px;font-weight:800;color:#111;background:var(--bg);border-radius:10px}
+
+/* One scan response box: sections separated by hairlines, not stacked cards */
+.scan-response .result-section{padding:14px 0;border-top:1px solid var(--line)}
+.scan-response .result-section:first-of-type{border-top:0;padding-top:2px}
+.scan-response .result-section:last-of-type{padding-bottom:2px}
+.scan-response .not-on-crc-card{border-left:6px solid var(--no);padding-left:12px}
+.scan-response .uploaded-symbol{margin-top:0}
+
+/* Past searches */
+.top-nav{display:flex;gap:8px;justify-content:center;margin:10px 16px 0}
+.top-nav .chip{font-size:15px;padding:10px 18px}
+.consent-card{margin:12px 0}
+.consent-row{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:16px}
+.consent-row input{width:22px;height:22px;flex:none;margin-top:2px}
+.history-card{margin:12px 0}
+.history-head{display:flex;gap:14px;align-items:flex-start}
+.history-thumb{width:96px;height:96px;object-fit:contain;background:#fff;border:2px solid var(--gold);border-radius:12px;flex:none}
+.history-main{flex:1;min-width:0}
+.history-main h3{margin:2px 0 4px;font-size:17px}
+.history-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.history-detail{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:430px){.history-thumb{width:72px;height:72px}}
+
+/* Bulk test upload: results list, one row per photo */
+.bulk-card{margin-top:10px}
+body:has(.capture-collapsed) .bulk-card{display:none}
+body.capture-is-collapsed .bulk-card{display:none}
+#bulkPanel{margin-top:14px}
+.bulk-bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin:8px 0 12px}
+#bulkBarFill{height:100%;width:0;background:var(--green2);border-radius:999px;transition:width .3s}
+.bulk-item{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:8px 0;overflow:hidden}
+.bulk-item[data-kind="recommended"]{border-left:6px solid var(--ok)}
+.bulk-item[data-kind="not-recommended"]{border-left:6px solid var(--no)}
+.bulk-item[data-kind="picker"],.bulk-item[data-kind="check"]{border-left:6px solid var(--ask)}
+.bulk-item[data-kind="failed"]{border-left:6px solid var(--no);opacity:.85}
+.bulk-item[data-kind="no-hechsher-needed"],.bulk-item[data-kind="non-food"]{border-left:6px solid var(--dep)}
+body.bulk-running #scanAnother{display:none!important}
+.bulk-head{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:10px 12px;cursor:pointer;font:inherit;color:inherit}
+.bulk-thumb{width:56px;height:56px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px;flex:none}
+span.bulk-thumb{display:grid;place-items:center;font-size:22px}
+.bulk-main{flex:1;min-width:0}
+.bulk-main strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext}
+.bulk-verdict{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.bulk-chevron{color:var(--muted);font-size:18px;flex:none}
+.bulk-detail{border-top:1px solid var(--line);padding:4px 12px 12px}
+
+.modeb-next{scroll-margin-top:16px}.modeb-next .big-btn{width:100%;margin:8px 0;font:inherit;box-sizing:border-box}.modeb-next h3{margin-top:0}
+
+/* ZeKasher-style crop selector (v93) */
+.crop-cta{margin:12px 0;text-align:center}.crop-cta .big-btn{width:100%;font:inherit;min-height:52px;box-sizing:border-box}
+.deep-cta{margin:14px 0;padding:14px;border:2px solid var(--gold);border-radius:14px;background:var(--card)}
+.deep-cta p{margin:0 0 10px}
+.deep-btn{display:block;width:100%;background:var(--gold);color:#231a00;border:0;border-radius:999px;padding:14px 20px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;min-height:52px;box-sizing:border-box}
+.deep-btn:disabled{opacity:.6;cursor:wait}
+#cropOverlay{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;background:rgba(0,0,0,.82);z-index:60;overflow:auto;padding:14px}
+.crop-box{max-width:560px}
+.crop-stage{position:relative;background:#000;border-radius:14px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;min-height:220px;display:grid;place-items:center}
+.crop-content{position:relative;line-height:0;transform-origin:center center;max-width:100%}
+.crop-content img{max-width:100%;max-height:58vh;display:block;pointer-events:none}
+.crop-frame{position:absolute;border:2px dashed #fff;outline:2px solid rgba(0,0,0,.45);box-shadow:0 0 0 999px rgba(0,0,0,.45);cursor:move;touch-action:none;box-sizing:border-box}
+.crop-handle{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border:2px solid #fff;background:rgba(0,0,0,.25);box-sizing:border-box;touch-action:none}
+.crop-handle[data-handle="nw"]{left:0;top:0;cursor:nwse-resize}.crop-handle[data-handle="n"]{left:50%;top:0;cursor:ns-resize}.crop-handle[data-handle="ne"]{left:100%;top:0;cursor:nesw-resize}
+.crop-handle[data-handle="w"]{left:0;top:50%;cursor:ew-resize}.crop-handle[data-handle="e"]{left:100%;top:50%;cursor:ew-resize}
+.crop-handle[data-handle="sw"]{left:0;top:100%;cursor:nesw-resize}.crop-handle[data-handle="s"]{left:50%;top:100%;cursor:ns-resize}.crop-handle[data-handle="se"]{left:100%;top:100%;cursor:nwse-resize}
+.crop-wide-btn{width:100%;font:inherit;min-height:52px;margin-top:10px;box-sizing:border-box}
+
+/* v98: in-app package camera + visible capture status */
+.camera-frame.package-frame{width:min(92vw,520px);height:min(62vh,520px)}
+#captureStatus:not(:empty){background:#fdf6dd;border:1px solid #eadf9f;border-radius:12px;padding:10px 12px;color:var(--ink);font-weight:650}
+#cameraFallbackBtn{width:100%;margin-top:10px}
+button.big-btn{width:100%;font:inherit}
+
+/* v100: compact in-app camera — one phone screen, no scrolling.
+   The overlay is exactly the dynamic viewport height; the preview is
+   the only flexible row and absorbs whatever height remains after the
+   compact title/hint, lens/torch, zoom, status and Capture/Cancel rows.
+   Long wide-angle/torch explanations are shortened in app.js and the
+   footnote is hidden, so zoom/capture never sit below the fold. */
+#cameraOverlay{height:100vh;max-height:100vh;height:100dvh;max-height:100dvh;overflow:hidden;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+#cameraOverlay .camera-box{height:100%;max-height:100%;display:flex;flex-direction:column;gap:6px;padding:10px;overflow:hidden}
+#cameraTitle{flex:none;margin:0;font-size:18px;line-height:1.15}
+#cameraHint{flex:none;margin:0;font-size:12.5px;line-height:1.25}
+#cameraOverlay .camera-stage{flex:1 1 auto;min-height:0;aspect-ratio:auto}
+#cameraOverlay .camera-frame.package-frame{width:min(94%,520px);height:min(94%,520px)}
+#cameraOverlay .camera-frame.seal-frame{width:auto;height:min(88%,320px);max-width:88%}
+#cameraOverlay .camera-frame.barcode-frame{width:min(88%,440px);max-height:88%}
+.camera-tap-hint{flex:none;margin:0;font-size:11.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cameraOverlay .camera-controls{flex:none;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-top:0}
+#cameraOverlay .camera-lens-label{font-size:14px}
+#cameraOverlay #cameraLensSelect{height:40px;min-height:40px;padding:4px 8px;font-size:15px}
+#cameraOverlay #cameraTorchBtn{height:40px;min-height:40px;padding:4px 14px;font-size:15px}
+#cameraOverlay .camera-zoom{flex:none;grid-template-columns:44px minmax(0,1fr) 44px 48px;gap:8px;margin-top:0}
+#cameraOverlay .camera-zoom .chip{height:40px;min-height:40px;padding:2px;font-size:22px}
+#cameraOverlay #cameraZoomSlider{height:40px;min-height:40px;margin:0}
+#cameraOverlay #cameraZoomValue{font-size:15px}
+#cameraOverlay .camera-controls-status{flex:none;min-height:16px;margin:0;font-size:12px;line-height:1.25;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#cameraOverlay .camera-actions{flex:none;gap:8px;margin-top:0}
+#cameraOverlay .camera-actions .big-btn{height:50px;min-height:50px;padding:6px 8px;font-size:17px}
+#cameraOverlay .camera-shutter{font-size:18px}
+#cameraOverlay #cameraFallbackBtn{flex:none;height:44px;min-height:44px;margin-top:0;padding:6px 8px;font-size:15px}
+#cameraOverlay .camera-footnote{display:none}
+@media(max-width:360px){
+  #cameraOverlay .camera-box{padding:8px;gap:5px}
+  #cameraOverlay .camera-zoom{grid-template-columns:40px minmax(0,1fr) 40px 44px;gap:6px}
+  #cameraOverlay .camera-controls{gap:6px}
+  #cameraOverlay #cameraTorchBtn{padding:4px 10px}
+}
+/* Short landscape phones: guidance text yields, controls never do. */
+@media(max-height:560px){
+  #cameraHint,.camera-tap-hint{display:none}
+  #cameraTitle{font-size:16px}
+  #cameraOverlay .camera-box{gap:5px;padding:8px}
+  #cameraOverlay #cameraLensSelect,#cameraOverlay #cameraTorchBtn{height:36px;min-height:36px}
+  #cameraOverlay .camera-zoom .chip,#cameraOverlay #cameraZoomSlider{height:36px;min-height:36px}
+  #cameraOverlay .camera-actions .big-btn{height:44px;min-height:44px}
+  #cameraOverlay #cameraFallbackBtn{height:38px;min-height:38px}
+  #cameraOverlay .camera-controls-status{-webkit-line-clamp:1;min-height:15px}
+}
+#cameraOverlay #cameraFallbackBtn[hidden]{display:none}
+
+/* v101: verdict-first result — match + verdict + approving-org badges
+   visible; everything else under one collapsed More details dropdown. */
+.result-more{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}
+.result-more>summary{cursor:pointer;color:var(--green2);font-weight:750;font-size:16px;padding:10px 2px;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.result-more>summary::-webkit-details-marker{display:none}
+.result-more>summary::after{content:"▸";font-size:18px;color:var(--muted)}
+.result-more[open]>summary::after{content:"▾"}
+.result-more-body{padding-top:2px}
+.verdict-badges{margin:8px 0 2px;display:flex;gap:6px;flex-wrap:wrap}
+.verdict-badges .badge{background:var(--ok)}
+.result-warning{background:#fdf6dd;border:1px solid #eadf9f;border-radius:12px;padding:10px 12px;font-size:14.5px;margin:12px 0 0}
+.scan-response .verdict h3{font-size:22px;line-height:1.25}
+.verdict-badges .badge.import-badge{background:#fff;color:var(--muted);border:1.5px solid var(--muted)}
+.glyph-rosette{border:3px dashed #111;border-radius:50%;padding:14px 18px}
+
+/* v109: backlog features + cleaner display */
+.passover-toggle{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 2px}
+.passover-toggle .chip{min-height:44px;padding:10px 16px}
+.passover-toggle .chip.on{background:var(--green);color:#fff;border-color:var(--green)}
+.passover-line{background:#eef6f0;border:1px solid #cfe3d4;border-radius:12px;padding:10px 12px;margin:12px 0 0}
+.source-stamp{margin-top:8px}
+.wording-tile{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:10px}
+.wording-tile-note{display:block;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.02em}
+.picker-glyph .wording-tile-note{margin-top:6px}
+.share-rabbi{margin-top:10px}
+.picker-correction{min-height:44px;margin-top:12px}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold,#c9a227);outline-offset:2px}
+.scan-response .verdict h3{letter-spacing:-.01em}
+.match-row{gap:10px}
+
+/* v109 graphics audit: cleaner phone display — scan/result above fold */
+.hero{padding:8px 14px 10px}
+.hero h1{font-size:1.35rem;margin:0}
+.hero .sub{font-size:14px}
+.mark{width:34px;height:34px;font-size:18px}
+.install{min-height:44px;padding:8px 16px}
+main{padding-top:10px}
+.top-nav{margin-top:8px}
+#moreMenu{margin:4px 14px}
+.beta-notice{font-size:13px;line-height:1.35;margin:6px 0 8px}
+.card{padding:14px;margin:10px 0;border-radius:14px}
+.big-btn{padding:14px 8px;min-height:52px;border-radius:14px}
+.method h3{margin-top:0}
+.uploaded-symbol{padding:10px;margin-bottom:10px}
+.match-imgwrap{max-width:170px}
+.uploaded-symbol figcaption{font-size:13px;margin-top:6px}
+.picker-zoom img{max-height:170px}
+.picker-tile{width:104px;height:104px}
+.ask-btn{min-height:48px}
+.chip{min-height:40px}
+@media(max-width:430px){
+  .match-imgwrap{max-width:150px}
+  .scan-response .verdict h3{font-size:20px}
+  .picker-grid{grid-template-columns:repeat(auto-fit,100px)}
+  .picker-tile{width:100px;height:100px}
+}
+.tabs{margin:8px auto 4px;padding:0}
+.tabs button{min-height:48px}
+.agency-row-logo{width:52px;height:52px;object-fit:contain;flex:none;background:#fff;border-radius:8px}
+.method .big-btn{margin-top:8px}
+.consent-card .meta{line-height:1.4}
+.history-actions .chip{min-height:44px}
+.chip{min-height:44px}
+#moreMenu>summary{padding:12px 4px;min-height:44px}
+.tabs button{min-width:0}
+@media(max-width:430px){.tabs{gap:4px}.tabs button{padding:10px 2px;font-size:12.5px}}
+body:has(.capture-collapsed) .beta-notice,
+body:has(.capture-collapsed) .passover-row,
+body:has(.capture-collapsed) #moreMenu{display:none}
+body.capture-is-collapsed .beta-notice,
+body.capture-is-collapsed .passover-row,
+body.capture-is-collapsed #moreMenu{display:none}
+.agency-logo,.tile-logo,.agency-row-logo{background:#f3efe2}
+.wording-note{font-size:12px}
+
+/* v110: Passover toggle clear state, no layout bounce on tap */
+.passover-toggle{align-items:flex-start}
+#passoverModeBtn{min-width:216px;text-align:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent;border:2px solid var(--green);font-size:15px}
+#passoverModeBtn.off{background:#fff;color:var(--green)}
+#passoverModeBtn.on{background:var(--ok);color:#fff;border-color:var(--ok);box-shadow:0 0 0 3px #cfe3d4}
+#passoverModeNote{flex:1 1 220px;min-height:42px;margin:0;padding-top:8px}
+
+/* v110 glyph fit (general): .database-symbol-glyph 56-84px was overriding
+   glyph-small/glyph-hebrew (later rule, equal specificity), clipping
+   initials/Hebrew wording glyphs in the square match box. */
+.database-symbol-glyph{max-width:100%;padding:8px;text-align:center;overflow-wrap:anywhere;word-break:break-word}
+.database-symbol-glyph.glyph-small{font-size:clamp(24px,8vw,38px);line-height:1.15}
+.database-symbol-glyph.glyph-hebrew{font-size:clamp(18px,6vw,27px);line-height:1.35}
+.database-symbol-glyph.glyph-tablet{font-size:clamp(22px,7vw,34px)}
+.picker-glyph.glyph-hebrew{font-size:17px;overflow-wrap:anywhere}
+.picker-glyph.glyph-small{font-size:24px;overflow-wrap:anywhere}
+.agency-logo-glyph.glyph-hebrew{font-size:15px;line-height:1.3;padding:4px;text-align:center;overflow-wrap:anywhere}
+.agency-logo-glyph.glyph-small{font-size:20px;overflow-wrap:anywhere}
+.wording-tile .wording-tile-note{margin-top:8px}
+
+/* Graphics fallback audit Dec 18: placeholder while decision images
+   load; glyph fallback tile stacks glyph + note. */
+.picker-tile img,.database-symbol-img{background:#f3efe2}
+.picker-tile .picker-glyph{display:flex;flex-direction:column;align-items:center;gap:4px}
+.match-imgwrap .database-symbol-glyph{display:flex;flex-direction:column;align-items:center;gap:4px}
+
+/* v114 candidate: Passover toggle de-emphasis (not prominent until
+   1-2 months before Passover). Small text-button below capture methods;
+   ON state remains filled/high-contrast so active state is never hidden. */
+.passover-toggle{margin:2px 0 6px;gap:6px;align-items:center}
+#passoverModeBtn{min-width:0;min-height:40px;padding:6px 10px;font-size:13px;border:1px solid var(--muted,#888);background:transparent}
+#passoverModeBtn.off{background:transparent;color:var(--muted,#555)}
+#passoverModeBtn.on{background:var(--ok);color:#fff;border:2px solid var(--ok);box-shadow:0 0 0 3px #cfe3d4;font-weight:700}
+#passoverModeNote{flex:1 1 180px;min-height:0;padding-top:0;font-size:12px}
+
+/* wiring-combined: alcohol section + Slurpee cRc link + share buttons.
+   Verdict colors reuse the scan palette semantics: green recommended/
+   acceptable, amber check, red not-recommended. */
+.drink-section>summary{padding:12px 4px;min-height:44px;font-weight:700;cursor:pointer}
+.drink-section .search{margin-top:8px}
+.drink-section .big-btn{display:block;text-align:center;margin-top:8px}
+.drink-section a.big-btn{text-decoration:none}
+.drink-ok{border-left:6px solid var(--ok,#1a7f37)}
+.drink-check{border-left:6px solid #b7791f}
+.drink-not{border-left:6px solid #b42318}
+.drink-dairy{font-weight:700}
+.drink-picker{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.drink-pick{min-height:44px;text-align:left;white-space:normal}
+.asked-question{margin:0 0 8px;font-weight:600}
+.share-result,.copy-result{margin-left:8px}
+
+/* Queue7 graphics audit Dec 18 (candidate v116, not deployed):
+   - button.big-btn font:inherit was overriding weight/size, so real
+     <button> actions (Take photo, Check alcohol list) rendered regular
+     weight beside bold <label> uploads.
+   - Symbol-list tabs: labels overflowed their buttons at 320px.
+   - Picker tiles were fixed-height: long/Hebrew glyphs + the
+     "No image on file" note spilled outside the tile (and the note
+     sat inside the circle/box shape; markup fixed in app.js).
+   - Result state: dead .passover-row selector meant the Passover
+     toggle (and alcohol/Slurpee sections) stayed above the verdict.
+   - Desktop: Symbol lists menu hugged the left edge, off the
+     centered 760px column. */
+button.big-btn{font-weight:750;font-size:17px}
+@media(max-width:380px){
+  .tabs{flex-wrap:wrap}
+  .tabs button{flex:1 1 30%}
+}
+.tabs button{overflow-wrap:break-word}
+.picker-tile{height:auto;min-height:104px;align-content:center}
+@media(max-width:430px){.picker-tile{min-height:100px}}
+.picker-tile .wording-tile-note{display:block;text-align:center}
+.picker-glyph.glyph-small{font-size:20px}
+.match-imgwrap .wording-tile-note{display:block;text-align:center;padding:0 6px 8px}
+body:has(.capture-collapsed) .passover-toggle,
+body:has(.capture-collapsed) .drink-section{display:none}
+body.capture-is-collapsed .passover-toggle,
+body.capture-is-collapsed .drink-section{display:none}
+.share-result,.copy-result{margin:8px 8px 0 0}
+.ask-btn{margin-right:8px}
+#moreMenu{max-width:760px;margin:4px auto;padding:0 14px}
+#passoverModeBtn{min-height:44px}
+.card,.scan-response{overflow-wrap:break-word}
+a{overflow-wrap:anywhere}
+.history-main h3,.agency-row b{overflow-wrap:break-word}
+/* Queue7b: match pair box must grow for wording/Hebrew glyphs + note
+   instead of clipping them inside a fixed square; circled glyphs
+   render as a circle, not a tall oval. */
+.match-imgwrap{aspect-ratio:auto;min-height:min(42vw,170px);align-content:center;padding:6px 0}
+.match-imgwrap .uploaded-symbol-img{height:auto;max-height:170px}
+.match-imgwrap .database-symbol-img{height:auto;max-height:158px}
+.picker-glyph.glyph-circled,.picker-glyph.glyph-rosette,
+.database-symbol-glyph.glyph-circled,.database-symbol-glyph.glyph-rosette{
+  aspect-ratio:1;display:grid;place-items:center;padding:10px}
+#modeB .big-btn,.crop-wide-btn,.modeb-next .big-btn,.crop-cta .big-btn{font-weight:750;font-size:17px}
+
+/* Search/answers/galleries audit Dec 18 (candidate v116, not deployed):
+   unknown is amber Check, never red not-recommended; a recommended
+   not-on-cRc card must not carry the red not-recommended border. */
+.badge.unknown{background:var(--ask)}
+.not-on-crc-card.verdict-recommended{border-left-color:var(--ok)}
+.not-on-crc-card.verdict-kosharot{border-left-color:#0f766e}
+.not-on-crc-card.verdict-unknown,.not-on-crc-card.verdict-conflicting{border-left-color:var(--ask)}
+.scan-response .not-on-crc-card.verdict-recommended{border-left-color:var(--ok)}
+.scan-response .not-on-crc-card.verdict-kosharot{border-left-color:#0f766e}
+.scan-response .not-on-crc-card.verdict-unknown,.scan-response .not-on-crc-card.verdict-conflicting{border-left-color:var(--ask)}
+[data-passover-line][hidden]{display:none!important}
+.search-heading{margin:18px 0 4px}
+#galleryDetail:focus{outline:none}
+.symbol-tile{min-height:104px}
+
+/* Inside the installed app no Install/Open button — enforced in CSS too,
+   so it cannot flash before app.js runs or appear if JS fails. */
+@media (display-mode: standalone), (display-mode: minimal-ui), (display-mode: fullscreen){.install{display:none}}
+
+/* Accessibility audit Dec 19 (candidate v116, not deployed):
+   - Gold-only focus ring was 2.2:1 on the page background (needs 3:1
+     for non-text indicators). Dual ring: dark outline (5.7:1 on bg,
+     6.3:1 on card) + gold halo (5.0:1 on the green hero), so focus is
+     visible on light and dark surfaces alike.
+   - Label-wrapped file inputs were `hidden` = unreachable by keyboard.
+     They are now visually-hidden but focusable; the label shows focus.
+   - Scan method headings are h2 (was h1 -> h3); keep their old size. */
+.visually-hidden,.visually-hidden-file{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+label.big-btn{position:relative}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #7a5c00;outline-offset:2px;box-shadow:0 0 0 5px var(--gold,#c9a227)}
+label.big-btn:has(>input:focus-visible){outline:3px solid #7a5c00;outline-offset:2px;box-shadow:0 0 0 5px var(--gold,#c9a227)}
+.visually-hidden-file:focus-visible{outline:none;box-shadow:none}
+#galleryDetail:focus{outline:3px solid #7a5c00;outline-offset:2px}
+.card.method>h2{font-size:1.17em;margin:0 0 6px}
+::placeholder{color:var(--muted);opacity:1}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:100;background:var(--card);color:var(--green);font-weight:750;padding:12px 18px;border-radius:0 0 12px 12px}
+.skip-link:focus{top:0}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+@media (forced-colors: active){
+  button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid Highlight;box-shadow:none}
+  label.big-btn:has(>input:focus-visible){outline:3px solid Highlight;box-shadow:none}
+  .badge,.chip.on,.big-btn.primary,.tabs button[aria-selected="true"]{border:1px solid ButtonText}
+}
+
+/* RTL audit Dec 19 */
+bdi{unicode-bidi:isolate}
+.tile-name{unicode-bidi:plaintext}
+
+/* Print / save-as-PDF audit Dec 19 (candidate v116, not deployed).
+   Browsers drop backgrounds by default: white-on-green hero and
+   white-on-color verdict badges would print invisible, so print is
+   black text with colored borders only. Controls, nav and overlays
+   are dropped; symbol tiles/rows (which are <button>s) stay, since a
+   printed picker/gallery must still show the symbols. Collapsed
+   details are opened by the beforeprint handler in app.js. */
+@media print{
+  @page{margin:14mm}
+  *{background:transparent!important;box-shadow:none!important;text-shadow:none!important}
+  body{color:#000;font-size:12pt}
+  .hero{background:none;color:#000;padding:0 0 8px;text-align:left}
+  .hero .sub{color:#000}
+  .mark{color:#000;border-color:#000}
+  .skip-link,.top-nav,#moreMenu,#installBtn,.install-hint,.beta-notice,
+  #captureMethods,.bulk-card,#captureHint,#cameraOverlay,#cropOverlay,
+  .consent-card,.history-actions,.chips,.filter-label,.scan-another,
+  label.big-btn,.ask-btn,.deep-cta,.share-result,.copy-result{display:none!important}
+  button:not(.picker-tile):not(.symbol-tile):not(.agency-row):not(.bulk-head):not(#passoverModeBtn){display:none!important}
+  [hidden]{display:none!important}
+  input.search{border:1px solid #666;color:#000;padding:6px 8px}
+  input.search.print-empty{display:none!important}
+  .passover-toggle{margin:6px 0}
+  #passoverModeBtn{border:1.5px solid #000;color:#000;background:none}
+  main,footer{max-width:none;padding:0}
+  .card{border:1px solid #999;break-inside:avoid}
+  figure,.agency-row,.symbol-tile,.picker-tile{break-inside:avoid}
+  h2,h3{break-after:avoid}
+  p,li{orphans:3;widows:3}
+  .badge{color:#000;border:2px solid #666}
+  .badge.recommended{border-color:var(--ok)}
+  .badge.not-recommended{border-color:var(--no)}
+  .badge.unknown,.badge.conflicting{border-color:var(--ask)}
+  .badge.kosharot-badge{border-color:#0f766e}
+  .concern{color:#000;border-color:#666}
+  .caveat{border:1px solid #999}
+  .meta,.hint,.lede,.status,footer{color:#333}
+  a{color:#000;text-decoration:underline}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:10pt;overflow-wrap:anywhere}
+  summary{list-style:none;color:#000}
+  summary::-webkit-details-marker{display:none}
+  img{max-width:100%}
+  #photoPreview{max-height:260px}
+  .match-imgwrap img{max-height:170px}
+  .bulk-head{border:1px solid #999;color:#000;width:100%;text-align:left}
+  .bulk-chevron{display:none}
+}
+
+/* Paste/drop audit Dec 19 (candidate v116, not deployed): file-drag
+   affordance. Hidden by default; app.js adds body.file-dragging only
+   while an OS file drag is over the page. pointer-events:none is
+   load-bearing — the overlay must never become the drop target or
+   flicker dragenter/dragleave. Explicit top/right/bottom/left before
+   inset for the compat floor. */
+#dropOverlay{display:none;position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:60;pointer-events:none;place-items:center;background:rgba(11,61,46,.45);border:4px dashed var(--gold,#c9a227)}
+body.file-dragging #dropOverlay{display:grid}
+#dropOverlay span{background:var(--green);color:#fff;font-weight:750;font-size:20px;padding:16px 26px;border-radius:16px;border:2px solid var(--gold,#c9a227)}
+@media (forced-colors: active){
+  #dropOverlay{border-color:Highlight;background:Canvas}
+  #dropOverlay span{border-color:ButtonText}
+}
+@media print{
+  #dropOverlay{display:none!important}
+}
+
+/* Dark-mode audit Dec 19 (candidate v116, not deployed).
+   Screen-scoped so print always stays light (the print block above is
+   never combined with these variables). --green/--green2/--gold and
+   the verdict badge colors are deliberately NOT redefined: they are
+   backgrounds carrying white or dark text that already passes AA, and
+   lightening them would break that text. Only their text/border uses
+   are overridden below. Seal imagery wells (picker, match pair,
+   uploaded crop, logos, gallery tiles) stay light so a seal is never
+   darkened or inverted by the theme; the manual Invert button for
+   white-on-dark seals is unchanged. */
+@media screen and (prefers-color-scheme: dark){
+  :root{--bg:#101613;--card:#1a211d;--ink:#eef2ec;--muted:#a9b8ad;--line:#39443d;--dep:#b39ddb}
+  .hero{border-bottom:1px solid #2e5c46}
+  .tabs button{color:var(--ink);box-shadow:none}
+  .tabs button[aria-selected="true"]{background:#0b3d2e;color:#fff;border-color:var(--gold)}
+  .chip{background:var(--card);color:var(--ink)}
+  .chip.on{background:#0b3d2e;color:#fff;border-color:var(--gold)}
+  .big-btn{color:#8fd8b2;border-color:#4cc38a}
+  .big-btn.primary{background:#0b3d2e;color:#fff;border-color:#4cc38a}
+  .search{background:#141a17;color:var(--ink);border-color:#7fd1a8}
+  a{color:#7fd1a8}
+  summary{color:#7fd1a8}
+  .result-more>summary{color:#7fd1a8}
+  .filter-label{color:#8fd8b2}
+  .skip-link{color:#8fd8b2}
+  .match-arrow{color:#7fd1a8}
+  #bulkBarFill{background:#4cc38a}
+  #cameraZoomSlider{accent-color:#4cc38a}
+  .consent-row input{accent-color:#4cc38a}
+  .card{box-shadow:none}
+  .agency-row{color:var(--ink)}
+  /* Default badge bg was var(--muted); --muted is lightened for text
+     above, so white badge text needs its own dark background. The
+     colored verdict badges keep their base backgrounds (AA with
+     white text) and their text labels — never color alone. */
+  .badge{background:#54655c}
+  .badge.not-on-crc-badge{background:transparent;color:#ff9d94;border-color:#ff9d94}
+  .badge.import-badge{background:transparent;color:var(--muted);border-color:var(--muted)}
+  .verdict-badges .badge.import-badge{background:transparent;color:var(--muted);border-color:var(--muted)}
+  .caveat{background:#33301c;border-color:#8a7a2e}
+  .result-warning{background:#33301c;border-color:#8a7a2e}
+  #captureStatus:not(:empty){background:#33301c;border-color:#8a7a2e}
+  .concern{background:#3a2f10;color:#f2d38a;border-color:#8a7a2e}
+  .passover-line{background:#173528;border-color:#2e5c46}
+  #passoverModeBtn{border-color:var(--muted)}
+  #passoverModeBtn.off{background:transparent;color:var(--muted)}
+  #passoverModeBtn.on{background:var(--ok);color:#fff;border-color:#4cc38a;box-shadow:0 0 0 3px #2e5c46}
+  .modeb-check{background:var(--card);color:var(--ink)}
+  .modeb-check.done{border-color:#4cc38a;color:#6fce9f}
+  #cameraLensSelect{background:#141a17;color:var(--ink)}
+  /* Light seal wells: gallery/picker tiles and glyph wells keep a
+     light background with dark text, exactly as printed on packaging. */
+  .symbol-tile{background:#f7f3e8;color:#1c2430;border-color:#d8d0ba}
+  .symbol-tile .wording-tile-note{color:#5b6a62}
+  .picker-tile{background:#fff;color:#1c2430;border-color:#d8d0ba}
+  .picker-tile .wording-tile-note{color:#5b6a62}
+  .picker-none{color:#5b6a62}
+  .picker-none .picker-glyph{color:#5b6a62}
+  .glyph-seal{color:#5b6a62}
+  .match-none{color:#5b6a62}
+  .match-imgwrap .wording-tile-note{color:#5b6a62}
+  span.agency-row-logo{background:#f3efe2}
+  /* Verdict accent borders brightened so they read on the dark card;
+     every verdict also carries its text label. */
+  .not-on-crc{border-top-color:#ff8a80}
+  .not-on-crc-card{border-left-color:#ff8a80}
+  .scan-response .not-on-crc-card{border-left-color:#ff8a80}
+  .not-on-crc-card.verdict-recommended{border-left-color:#4cc38a}
+  .scan-response .not-on-crc-card.verdict-recommended{border-left-color:#4cc38a}
+  .not-on-crc-card.verdict-kosharot{border-left-color:#2dd4bf}
+  .scan-response .not-on-crc-card.verdict-kosharot{border-left-color:#2dd4bf}
+  .not-on-crc-card.verdict-unknown{border-left-color:#e3b341}
+  .not-on-crc-card.verdict-conflicting{border-left-color:#e3b341}
+  .scan-response .not-on-crc-card.verdict-unknown{border-left-color:#e3b341}
+  .scan-response .not-on-crc-card.verdict-conflicting{border-left-color:#e3b341}
+  .bulk-item[data-kind="recommended"]{border-left-color:#4cc38a}
+  .bulk-item[data-kind="not-recommended"]{border-left-color:#ff8a80}
+  .bulk-item[data-kind="failed"]{border-left-color:#ff8a80}
+  .bulk-item[data-kind="picker"]{border-left-color:#e3b341}
+  .bulk-item[data-kind="check"]{border-left-color:#e3b341}
+  .drink-ok{border-left-color:#4cc38a}
+  .drink-check{border-left-color:#e3b341}
+  .drink-not{border-left-color:#ff8a80}
+  /* Focus: the light-mode dark-brown outline is invisible on dark;
+     swap the dual ring so the light ring leads. */
+  button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #f0d27a;outline-offset:2px;box-shadow:0 0 0 5px #7a5c00}
+  label.big-btn:has(>input:focus-visible){outline:3px solid #f0d27a;outline-offset:2px;box-shadow:0 0 0 5px #7a5c00}
+  #galleryDetail:focus{outline:3px solid #f0d27a;outline-offset:2px}
+}
+/* Forced-colors re-asserted after the dark block so a dark +
+   forced-colors user still gets the system Highlight focus ring. */
+@media (forced-colors: active){
+  button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid Highlight;box-shadow:none}
+  label.big-btn:has(>input:focus-visible){outline:3px solid Highlight;box-shadow:none}
+  .badge,.chip.on,.big-btn.primary,.tabs button[aria-selected="true"]{border:1px solid ButtonText}
+}
+
+/* Responsive viewport audit Dec 19 (candidate v116, not deployed).
+   Measured headlessly at 320/360/390, landscape 844x390 + 740x360,
+   tablet 768x1024 + 1024x768, 200% zoom (195x422) and root font 32px
+   (work/responsive-dec19/REPORT.md). No horizontal overflow anywhere;
+   the defects were: px text that ignored a 200% root font (headings
+   and summaries grew, body/buttons did not), camera targets at
+   40px/36px-landscape with fixed heights clipping Capture text at
+   200% zoom, a non-square seal frame when width-capped, a crop
+   overlay whose Scan button sat below the fold in landscape / at
+   320 / tablet-landscape, no safe-area padding outside the camera
+   despite viewport-fit=cover, and 18-19px-tall inline links.
+   CSS only: no verdict logic, wording, colors or symbol shapes.
+   Symbol glyph sizes stay px on purpose — they are pictures of the
+   printed seal inside fixed-size tiles, not body text. */
+
+/* Text in rem (identical at root 16px, scales with user font size).
+   .chip was UA-button 13.33px and never scaled at all. */
+.chip{font-size:.8333rem}
+.top-nav .chip{font-size:.9375rem}
+.chip.concern-chip{font-size:.84375rem}
+.install{font-size:.9375rem}
+.install-hint{font-size:.875rem}
+.sub{font-size:.875rem}
+.tabs button{font-size:.9375rem}
+.panel h2{font-size:1.5rem}
+.hint{font-size:.875rem}
+.big-btn{font-size:1.0625rem}
+button.big-btn{font-size:1.0625rem}
+#modeB .big-btn,.crop-wide-btn,.modeb-next .big-btn,.crop-cta .big-btn{font-size:1.0625rem}
+.status{font-size:.875rem}
+.symbol-tile span{font-size:.78125rem}
+.search{font-size:1.0625rem}
+.card .meta{font-size:.84375rem}
+.badge{font-size:.78125rem}
+.caveat{font-size:.875rem}
+.ask-btn{font-size:.9375rem}
+footer{font-size:.84375rem}
+.filter-label{font-size:.875rem}
+.concern{font-size:.78125rem}
+.picker-none span:last-child{font-size:.875rem}
+.picker-zoom figcaption{font-size:.84375rem}
+.step-state{font-size:.8125rem}
+.modeb-check{font-size:.84375rem}
+.modeb-previews figcaption{font-size:.8125rem}
+.uploaded-symbol figcaption{font-size:.8125rem}
+.match-side figcaption{font-size:.84375rem}
+.match-note{font-size:.8125rem}
+.whole-photo figcaption{font-size:.8125rem}
+.consent-row{font-size:1rem}
+.history-main h3{font-size:1.0625rem}
+.bulk-verdict{font-size:.875rem}
+#cameraTitle{font-size:1.125rem}
+#cameraHint{font-size:.78125rem}
+.camera-tap-hint{font-size:.71875rem}
+#cameraOverlay .camera-lens-label{font-size:.875rem}
+#cameraOverlay #cameraLensSelect{font-size:1rem}
+#cameraOverlay #cameraTorchBtn{font-size:.9375rem}
+#cameraOverlay #cameraZoomValue{font-size:.9375rem}
+#cameraOverlay .camera-controls-status{font-size:.75rem}
+#cameraOverlay .camera-actions .big-btn{font-size:1.0625rem}
+#cameraOverlay .camera-shutter{font-size:1.125rem}
+#cameraOverlay #cameraFallbackBtn{font-size:.9375rem}
+#cropTitle{font-size:1.125rem}
+#cropOverlay .camera-actions .big-btn{font-size:1.0625rem}
+.result-more>summary{font-size:1rem}
+.result-warning{font-size:.90625rem}
+.scan-response .verdict h3{font-size:1.375rem}
+.wording-tile-note{font-size:.6875rem}
+.beta-notice{font-size:.8125rem}
+.wording-note{font-size:.75rem}
+#passoverModeBtn{font-size:.8125rem}
+#passoverModeNote{font-size:.75rem}
+#dropOverlay span{font-size:1.25rem;max-width:calc(100vw - 32px);text-align:center}
+@media(max-width:430px){.tabs button{font-size:.78125rem}}
+@media(max-width:430px){.scan-response .verdict h3{font-size:1.25rem}}
+
+/* Safe-area: viewport-fit=cover puts content under a landscape notch;
+   only the camera overlay compensated. */
+.hero{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+main{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+footer{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+#moreMenu{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+.top-nav{margin-left:max(16px,env(safe-area-inset-left));margin-right:max(16px,env(safe-area-inset-right))}
+
+/* Inline links were 18-19px tall (Turn off, search products, source
+   links). Padding grows the tap area; negative margin keeps the
+   line height and layout where they were. */
+.beta-notice a,#captureHint a,.meta a,.hint a{display:inline-block;max-width:100%;padding:13px 8px;margin:-13px -4px}
+
+/* Camera: every target >=44px, and heights are minimums so wrapped
+   text at 200% zoom / large root font grows the button (the preview
+   flexes smaller) instead of clipping Capture/fallback text. The
+   lens select is 1rem = 16px at root 16, so iOS no longer zooms
+   the page when it is tapped (was 15px). */
+#cameraOverlay #cameraLensSelect,#cameraOverlay #cameraTorchBtn{height:auto;min-height:44px}
+#cameraOverlay .camera-zoom .chip,#cameraOverlay #cameraZoomSlider{height:auto;min-height:44px}
+#cameraOverlay .camera-actions .big-btn{height:auto;min-height:50px}
+#cameraOverlay #cameraFallbackBtn{height:auto;min-height:44px}
+@media(max-height:560px){
+  #cameraTitle{font-size:1rem}
+  #cropHint{display:none}
+  /* Short screens keep 44px targets; guidance text yields instead
+     (hint/tap-hint already hidden above), preview absorbs the rest. */
+  #cameraOverlay #cameraLensSelect,#cameraOverlay #cameraTorchBtn{min-height:44px}
+  #cameraOverlay .camera-zoom .chip,#cameraOverlay #cameraZoomSlider{min-height:44px}
+  #cameraOverlay .camera-actions .big-btn{min-height:44px}
+  #cameraOverlay #cameraFallbackBtn{min-height:44px}
+}
+
+/* Guide frames keep their shape: seal was width-capped into a
+   143x152 oval at 200% zoom, barcode stretched to 440x97 in
+   landscape. Container units size by the smaller stage dimension;
+   older browsers drop the declaration and keep the % rules. */
+.camera-stage{container-type:size}
+#cameraOverlay .camera-frame.seal-frame{width:min(88cqw,88cqh,320px);height:auto;aspect-ratio:1;max-width:88%}
+#cameraOverlay .camera-frame.barcode-frame{width:min(88cqw,440px,211.2cqh);height:auto;aspect-ratio:2.4;max-height:88%}
+
+/* Crop: one screen like the camera. The stage is the only flexible
+   row; rotate/enlarge share a row; Scan/Cancel always visible.
+   overflow:auto stays as the fallback if huge text still exceeds
+   the screen — then it scrolls instead of clipping. */
+#cropOverlay{height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+.crop-box{height:100%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto minmax(120px,1fr) auto auto auto;gap:6px;margin:0 auto;padding:10px}
+#cropTitle{grid-column:1/-1;grid-row:1;margin:0}
+#cropHint{grid-column:1/-1;grid-row:2;margin:0}
+.crop-stage{grid-column:1/-1;grid-row:3;min-height:120px;container-type:size}
+.crop-content{max-width:100%;max-height:100%}
+.crop-content img{max-height:100cqh}
+#cropStatus{grid-column:1/-1;grid-row:4;margin:0}
+.crop-wide-btn{margin-top:0}
+#cropRotateBtn{grid-column:1;grid-row:5}#cropEnlargeBtn{grid-column:2;grid-row:5}
+#cropOverlay .camera-actions{grid-column:1/-1;grid-row:6;margin-top:0}
+#cropOverlay .camera-actions .big-btn{align-self:start}
+/* Handle visual stays 34px (does not cover the symbol corners);
+   the hit area grows to 44px. */
+.crop-handle::after{content:"";position:absolute;inset:-5px}
+
+/* Landscape phones: preview beside the controls. Stacked, the
+   preview was a 544x111 strip with a 97px seal frame; side-by-side
+   it gets the full height and targets stay 44px. */
+@media(max-height:560px) and (min-width:600px){
+  #cameraOverlay .camera-box{max-width:min(960px,100%);display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto auto auto minmax(0,1fr) auto auto;column-gap:10px}
+  #cameraTitle{grid-column:1/-1;grid-row:1}
+  #cameraOverlay .camera-stage{grid-column:1;grid-row:2/7}
+  #cameraOverlay .camera-controls{grid-column:2;grid-row:2}
+  #cameraOverlay .camera-zoom{grid-column:2;grid-row:3}
+  #cameraOverlay .camera-controls-status{grid-column:2;grid-row:4;align-self:start}
+  #cameraOverlay .camera-actions{grid-column:2;grid-row:5}
+  #cameraOverlay #cameraFallbackBtn{grid-column:2;grid-row:6}
+  .crop-box{max-width:min(960px,100%);grid-template-columns:minmax(0,1fr) 260px;grid-template-rows:auto auto auto auto minmax(0,1fr) auto;column-gap:10px}
+  .crop-stage{grid-column:1;grid-row:2/7}
+  #cropStatus{grid-column:2;grid-row:2}
+  #cropRotateBtn{grid-column:2;grid-row:3}
+  #cropEnlargeBtn{grid-column:2;grid-row:4}
+  #cropOverlay .camera-actions{grid-column:2;grid-row:6;grid-template-columns:1fr}
+}
+
+/* 200% zoom / very narrow: the zoom slider was 21px wide (the +/-
+   buttons and value readout remain), the Lens label squeezed the
+   select to 56px (select keeps its aria-label), and two-column
+   escapes/previews/history squeezed text into ~65px columns. */
+@media(max-width:260px){
+  #cameraOverlay .camera-controls{grid-template-columns:minmax(0,1fr) auto}
+  .camera-lens-label{display:none}
+  #cameraOverlay .camera-zoom{grid-template-columns:44px minmax(0,1fr) 44px}
+  #cameraZoomSlider{display:none}
+  #cameraZoomValue{text-align:center}
+  .picker-escapes{grid-template-columns:1fr}
+  .modeb-previews{grid-template-columns:1fr}
+  .history-head{flex-direction:column}
+  .result-head{flex-direction:column;align-items:flex-start}
+  .database-symbol-glyph{font-size:clamp(40px,18vw,84px)}
+}
+
+/* Extreme text (root 32px on a 320x568 phone, or 200% zoom crop):
+   controls alone exceed the screen. The preview keeps a 120px
+   minimum and the overlay scrolls as a fallback instead of
+   collapsing the preview to 0 or clipping button text; at normal
+   text sizes everything still fits one screen with no scroll. */
+#cameraOverlay{overflow:auto}
+#cameraOverlay .camera-box{height:100%}
+.crop-box>:not(.crop-stage){min-height:min-content}
+#cameraOverlay .camera-stage{min-height:120px}
+@media(max-height:640px){
+  #cameraHint,.camera-tap-hint,#cropHint{display:none}
+  #cameraTitle{font-size:1rem}
+  #cameraOverlay .camera-controls-status{-webkit-line-clamp:1}
+}
+
+.checking-notes summary{font-weight:700;cursor:pointer;padding:10px 0}.result-more>summary{cursor:pointer}
+
+/* v125 pre-deploy audit (Dec 19 videos): verdict first, no zoom
+   overflow, single match frame, compact result scroll. */
+.scan-response{display:flex;flex-direction:column;overflow-x:clip;max-width:100%;box-sizing:border-box}
+.scan-response>.asked-question,.scan-response>.shared-warnings{order:-2}
+.scan-response>.verdict,.scan-response>.picker-card{order:-1}
+.scan-response>.uploaded-symbol{order:0;border:0;padding:4px 0;background:transparent}
+.uploaded-symbol{max-width:100%;box-sizing:border-box;overflow:hidden}
+.uploaded-symbol img,.whole-photo img{max-width:100%;box-sizing:border-box}
+.uploaded-symbol-img.zoomed,.whole-photo img.zoomed{width:auto;max-width:calc(100vw - 48px);max-height:70vh;object-fit:contain}
+.match-imgwrap:has(.zoomed){overflow:visible;max-width:calc(100vw - 48px)}
+.match-row{max-width:100%}
+.match-side figcaption{overflow-wrap:break-word}
+.footer-note summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:650}
+#ocrStatus{min-height:24px;font-variant-numeric:tabular-nums}
+.scan-response .verdict{padding-top:2px}
+.scan-process-summary{margin:6px 2px 0;font-variant-numeric:tabular-nums}
+.scan-process{margin-top:2px}
+.scan-process ul{margin:4px 0 10px;padding-left:20px}
+.scan-process li{margin:2px 0}
+
+/* v126: tap-the-symbol, one-screen verdict, update notice */
+.bulk-trim-notice{border:2px solid #b45309;background:#fff7e6;color:#7c2d12;border-radius:12px;padding:12px;font-weight:800;font-size:1.05rem}
+.tap-symbol{text-align:center}
+.tap-symbol-title{font-size:1.05rem;margin:8px 0}
+.tap-symbol-stage{position:relative;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+#tapSymbolImg{width:100%;height:auto;max-height:62vh;object-fit:contain;border:3px solid var(--gold);border-radius:14px;cursor:pointer;background:#fff;display:block;user-select:none;-webkit-user-drag:none}
+.tap-symbol-marker{position:absolute;transform:translate(-50%,-50%);font-size:44px;line-height:1;color:#d40000;text-shadow:0 0 4px #fff,0 0 4px #fff;pointer-events:none}
+.tap-symbol-feedback{font-weight:700;margin:8px 0 0}
+.tap-symbol .big-btn{margin-top:12px;width:100%}
+.update-notice{border:1.5px solid var(--gold);border-radius:12px;padding:10px 12px}
+.scan-response .verdict h3{font-size:1.65rem;line-height:1.2}
+.ask-rav-line{font-weight:700;margin:10px 0 2px}
+.scan-response>.uploaded-symbol{margin-bottom:4px}
+.match-imgwrap{max-height:150px}
+@media(max-width:430px){.scan-response .verdict h3{font-size:1.45rem}.match-imgwrap{max-height:128px}}
+
+/* Bulk parallel prep + camera guide label + Clear history (Dec 19, 2026).
+   Camera: label pill inside the guide box, shown only on package/seal
+   frames — barcode frame keeps its own hint, no symbol label. app.js
+   swaps the frame class per kind; children (dashed span + label) stay. */
+.camera-frame>.camera-frame-label{display:none;position:absolute;top:12px;left:50%;right:auto;bottom:auto;transform:translateX(-50%);width:max-content;max-width:calc(100% - 16px);padding:5px 12px;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:rgba(0,0,0,.72);color:#fff;font-size:.8125rem;font-weight:750;line-height:1.2;text-align:center;pointer-events:none;z-index:1}
+.camera-frame.package-frame>.camera-frame-label,.camera-frame.seal-frame>.camera-frame-label{display:block}
+.camera-frame.barcode-frame>.camera-frame-label{display:none}
+/* Progressive per-row bulk status badge */
+.bulk-badge{display:inline-block;margin-top:5px;padding:2px 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--muted);font-size:.75rem;font-weight:750;line-height:1.35}
+.bulk-badge[data-state="preparing"],.bulk-badge[data-state="scanning"]{border-color:var(--gold);color:var(--ask)}
+.bulk-badge[data-state="ready"]{border-color:var(--green2);color:var(--green2)}
+.bulk-badge[data-state="done"]{border-color:var(--ok);color:var(--ok)}
+.bulk-badge[data-state="picker"],.bulk-badge[data-state="check"]{border-color:var(--ask);color:var(--ask)}
+.bulk-badge[data-state="failed"]{border-color:var(--no);color:var(--no)}
+.bulk-badge[data-state="skipped"]{opacity:.75}
+@media (prefers-reduced-motion:no-preference){
+  .bulk-badge[data-state="preparing"],.bulk-badge[data-state="scanning"]{animation:bulk-badge-pulse 1.2s ease-in-out infinite}
+  @keyframes bulk-badge-pulse{50%{opacity:.55}}
+}
+/* Clear history: prominent destructive action in Past searches */
+.history-actions #historyClear{min-height:48px;padding:12px 20px;border:2px solid var(--no);background:var(--card);color:var(--no);font-size:1rem;font-weight:800}
+.history-actions #historyClear:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-color-scheme:dark){
+  .bulk-badge[data-state="ready"]{border-color:#4cc38a;color:#4cc38a}
+  .bulk-badge[data-state="done"]{border-color:#4cc38a;color:#4cc38a}
+  .bulk-badge[data-state="picker"],.bulk-badge[data-state="check"],.bulk-badge[data-state="preparing"],.bulk-badge[data-state="scanning"]{border-color:#e3b341;color:#e3b341}
+  .bulk-badge[data-state="failed"]{border-color:#ff8a80;color:#ff8a80}
+  .history-actions #historyClear{border-color:#ff8a80;color:#ff8a80}
+}
+
+/* Zero-jargon top card: the plain verdict line is the answer a
+   first-time user reads; technical detail sits in collapsed How. */
+.plain-verdict{font-size:1.08rem;font-weight:650;line-height:1.45;margin:6px 0 8px}
+.picker-card .plain-verdict{font-weight:600}
+.how-details>summary{font-weight:750}
+.restored-result-note{border:1px solid var(--border,#c9a227);border-radius:10px;padding:10px 12px;margin:0 0 12px;font-size:.95em}
+/* v128 multi-select picker */
+.picker-tile{position:relative;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.picker-tile img,.picker-tile .picker-glyph{pointer-events:none}
+.picker-check{display:none;position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;background:var(--green,#1a7f4b);color:#fff;font-weight:800;line-height:26px;text-align:center;pointer-events:none}
+.picker-tile.picker-selected{border-color:var(--green,#1a7f4b);border-width:3px;background:#e8f6ee}
+.picker-tile.picker-selected .picker-check{display:block}
+.picker-submit{display:block;width:100%;min-height:52px;margin-top:16px;border:0;border-radius:14px;background:var(--green,#1a7f4b);color:#fff;font:inherit;font-weight:750;font-size:1.05rem;cursor:pointer;touch-action:manipulation}
+.picker-submit:disabled{background:#9db3a8;cursor:default}
+.picker-msg{min-height:1.2em;font-weight:650}
+
+.badge.seal-image-badge{background:#0f766e}
+.badge.name-only-badge{background:#fff;color:var(--muted);border:1.5px solid var(--muted)}
+.agency-row .no-seal-image{display:grid;place-items:center;font-weight:800;color:var(--muted);background:var(--bg);border:1px dashed var(--line);border-radius:10px}
+.variant-strip{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
+.variant-strip img{max-width:110px;max-height:110px;object-fit:contain;background:#fff;border:1px solid var(--border,#ccc);border-radius:8px;padding:4px}
+
+/* v130 zoom lightbox + multi-tap markers */
+.photo-zoom-overlay{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.94);display:flex;flex-direction:column}
+.photo-zoom-bar{display:flex;gap:8px;align-items:center;justify-content:center;padding:10px;color:#fff}
+.photo-zoom-bar button{min-width:44px;min-height:44px;font-size:18px;border-radius:10px}
+.photo-zoom-stage{flex:1;overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:none}
+.photo-zoom-stage img{max-width:100%;max-height:100%;object-fit:contain;transform-origin:center}
+.photo-zoom-hint{color:#ddd;text-align:center;margin:6px}
+.tap-symbol-stage{position:relative}
+.tap-symbol-marker{position:absolute;transform:translate(-50%,-50%);background:#c00;color:#fff;border:2px solid #fff;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-weight:800;pointer-events:none}
+
+/* v131 per-seal crop list */
+.seal-crop-list{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.seal-crop-item{margin:0;text-align:center;max-width:150px}
+.seal-crop-item figcaption{font-size:.85rem;font-weight:650;margin-top:4px}
+
+/* v133: name-only entries — no fake seal tile */
+.no-seal-image-note{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin:4px auto;line-height:1.3}
+.name-only-tile{display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:104px}
+.picker-tile .no-seal-image-note{font-size:13px;padding:18px 4px}
+
+/* v134 UI polish: one-line cards, collapsible secondary modes,
+   unified nav chips / mode rows, line icons, chevrons+subtitles. */
+.line-icon{width:20px;height:20px;flex:none;vertical-align:-4px}
+.big-btn .line-icon{margin-right:8px;vertical-align:-5px}
+.top-nav{max-width:760px;margin:10px auto 0;padding:0 14px;gap:10px}
+.top-nav>*{flex:1;min-width:0}
+.nav-chip{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-weight:650;cursor:pointer;list-style:none}
+.nav-chip::-webkit-details-marker{display:none}
+.nav-chip .line-icon{color:var(--green2)}
+#moreMenu{margin:0;padding:0;max-width:none}
+#moreMenu .tabs{margin-top:10px}
+.row-chevron{width:9px;height:9px;flex:none;border-right:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transform:rotate(-45deg);transition:transform .15s}
+details[open]>summary .row-chevron{transform:rotate(45deg)}
+.scan-methods{display:block}
+.hero-method{margin-top:10px}
+.hero-method h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rec-pill{font-size:.72rem;font-weight:750;color:var(--ok);background:#e7f3ea;border-radius:999px;padding:3px 10px}
+.mode-row{padding:0;overflow:hidden}
+.mode-summary{display:flex;align-items:center;gap:12px;min-height:60px;padding:12px 16px;cursor:pointer;list-style:none;color:var(--ink)}
+.mode-summary::-webkit-details-marker{display:none}
+.mode-summary>.line-icon{width:24px;height:24px;color:var(--green2)}
+.mode-summary-text{flex:1;min-width:0;display:flex;flex-direction:column}
+.mode-title{font-weight:700;font-size:1.02rem;line-height:1.25}
+.mode-sub{color:var(--muted);font-size:.86rem;line-height:1.3}
+.mode-body{padding:2px 16px 16px;border-top:1px solid var(--line)}
+.mode-body .hint{margin-top:10px}
+.modeb-step-row{padding:12px 0 4px}
+.modeb-step-row+.modeb-step-row{border-top:1px solid var(--line)}
+.modeb-step{display:flex;align-items:center;gap:9px;margin:0 0 10px}
+.step-circle{width:18px;height:18px;flex:none;border:2px solid var(--muted);border-radius:50%;display:inline-grid;place-items:center}
+.step-circle.done{border-color:var(--ok);background:var(--ok)}
+.step-circle.done::after{content:"";width:8px;height:5px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.step-state{font-weight:600}
+.step-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.step-btn{min-height:48px;padding:10px 20px;border:2px solid var(--green);border-radius:14px;background:var(--card);color:var(--green);font:inherit;font-weight:750;cursor:pointer}
+.step-btn.primary{background:var(--green);color:#fff}
+.step-upload{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:10px 6px;color:var(--green2);font-weight:700;cursor:pointer;position:relative}
+.step-upload .line-icon{width:18px;height:18px}
+label.step-upload:has(>input:focus-visible){outline:3px solid #7a5c00;outline-offset:2px;box-shadow:0 0 0 5px var(--gold,#c9a227)}
+#passoverModeBtn .line-icon{width:17px;height:17px;margin-right:2px}
+.beta-notice{margin:8px 2px}
+@media screen and (prefers-color-scheme:dark){
+  .nav-chip{background:var(--card);color:var(--ink)}
+  .nav-chip .line-icon,.mode-summary>.line-icon,.step-upload{color:#7fd1a8}
+  .rec-pill{background:#173528;color:#6fce9f}
+  .step-btn{color:#8fd8b2;border-color:#4cc38a;background:var(--card)}
+  .step-btn.primary{background:#0b3d2e;color:#fff}
+  label.step-upload:has(>input:focus-visible){outline-color:#f0d27a}
+}
+@media print{.top-nav{display:none!important}.mode-summary{display:none!important}}
+
+/* v135 meat/dairy themes + home clean */
+.card.theme-meat{background:#fdecec;border:2px solid #b42318}.card.theme-meat h3{color:#7a271a}
+.card.theme-dairy{background:#e8f1fd;border:2px solid #175cd3}.card.theme-dairy h3{color:#1849a9}
+.card.theme-dairy-equipment{background:#f0f6fe;border:2px dashed #175cd3}
+.card.theme-pareve{background:#f6f6f0;border:2px solid #98a2b3}
+.card.theme-conflict{border:2px solid #b54708;background:#fffaeb}
+.theme-pill{display:inline-block;font-weight:800;letter-spacing:.08em;padding:4px 12px;border-radius:999px;color:#fff;background:#667085}
+.theme-pill.theme-meat{background:#b42318}.theme-pill.theme-dairy{background:#175cd3}.theme-pill.theme-dairy-equipment{background:#84adff;color:#102a56}
+@media(prefers-color-scheme:dark){.card.theme-meat{background:#3a1714}.card.theme-dairy{background:#12294d}.card.theme-pareve{background:#222}.card.theme-meat h3{color:#fda29b}.card.theme-dairy h3{color:#b2ccff}}
+.nav-chip{white-space:nowrap;font-size:15px;padding:10px 14px;min-height:44px}
+.beta-notice{font-size:12px;margin:2px 0 6px}
+.passover-toggle{justify-content:flex-start}
+
+/* v136 home nav fix (Sholom Dec 20 screenshot): opening Symbol lists
+   stretched Past searches into a giant pill and squeezed the tabs
+   into the right half. Grid: two equal chips on row 1, expanded
+   tabs span the full width on row 2; chips never stretch. */
+.top-nav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.top-nav .nav-chip{height:48px;min-height:48px;box-sizing:border-box}
+#moreMenu{display:contents}
+#moreMenu .tabs{grid-column:1/-1;width:100%;max-width:none;margin:0;padding:0;box-sizing:border-box}
+#moreMenu .tabs button{min-width:0;overflow-wrap:break-word}
+@media(max-width:430px){.top-nav{gap:8px;padding:0 12px}.nav-chip{font-size:14px;padding:8px 10px;gap:6px}#moreMenu .tabs{gap:4px}#moreMenu .tabs button{font-size:12px;padding:10px 2px}}
+/* v136 home nav fix 2: details/display:contents did not promote the
+   tab bar to a full-width grid row in Chrome — position it across
+   the whole nav width instead, reserving space while open. */
+.top-nav{position:relative}
+#moreMenu{display:block;min-width:0}
+.top-nav:has(#moreMenu[open]){margin-bottom:62px}
+#moreMenu .tabs{position:absolute;left:0;right:0;top:56px;width:auto}
+
+/* v137 Resources section */
+.resource-head{margin:14px 0 6px;font-size:15px}
+.resource-list{list-style:none;margin:0;padding:0}
+.resource-list li{padding:8px 0;border-top:1px solid var(--line)}
+.resource-list a{font-weight:600;display:inline-block;padding:12px 0;line-height:1.35}
+.resource-list span{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+.pesach-resources>summary{cursor:pointer;padding:12px 0;font-weight:600}
+
+/* v137 tap opt-in: scroll touch never marks; explicit retry buttons */
+.tap-symbol-stage{touch-action:pan-y}
+.crop-cta .big-btn{margin-top:10px}
+.tap-symbol .chip{margin:12px 6px 0}
+
+/* v138 native phone camera primary + smaller guide (Sholom Dec 20):
+   phone camera = real telephoto + still processing; in-app video
+   zoom magnifies blur. Guide grid shown BEFORE launching native
+   camera (it cannot show our overlay): symbol near middle, about
+   middle-third size, move closer instead of zooming. In-app fallback
+   frame shrinks from 88% to ~48% so filling it needs far less zoom,
+   with rule-of-thirds grid lines (cRc-style). */
+.native-guide{display:flex;gap:12px;align-items:center;margin:10px 0}
+.native-guide-grid{position:relative;flex:none;width:84px;height:112px;border:2px solid var(--muted);border-radius:10px;background:linear-gradient(to right,transparent calc(33.3% - 1px),var(--line) 33.3%,transparent calc(33.3% + 1px)),linear-gradient(to right,transparent calc(66.6% - 1px),var(--line) 66.6%,transparent calc(66.6% + 1px)),linear-gradient(to bottom,transparent calc(33.3% - 1px),var(--line) 33.3%,transparent calc(33.3% + 1px)),linear-gradient(to bottom,transparent calc(66.6% - 1px),var(--line) 66.6%,transparent calc(66.6% + 1px))}
+.native-guide-grid::after{content:"";position:absolute;left:33.3%;top:33.3%;width:33.3%;height:33.3%;border:2.5px solid var(--gold,#c9a227);border-radius:8px;box-sizing:border-box}
+.native-guide-symbol{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:20px;color:var(--green2)}
+.native-guide-text{color:var(--muted);font-size:.9rem;line-height:1.35}
+.inapp-camera-link{display:inline-flex;align-items:center;min-height:44px;padding:8px 6px;border:0;background:none;color:var(--green2);font:inherit;font-weight:650;text-decoration:underline;cursor:pointer}
+#cameraOverlay .camera-frame.seal-frame{width:min(48cqw,48cqh,220px);max-width:48%}
+#cameraOverlay .camera-frame.package-frame{width:min(76%,420px);height:min(76%,420px)}
+.camera-frame>span:first-child{background:linear-gradient(to right,transparent calc(33.3% - 1px),rgba(255,255,255,.55) 33.3%,transparent calc(33.3% + 1px)),linear-gradient(to right,transparent calc(66.6% - 1px),rgba(255,255,255,.55) 66.6%,transparent calc(66.6% + 1px)),linear-gradient(to bottom,transparent calc(33.3% - 1px),rgba(255,255,255,.55) 33.3%,transparent calc(33.3% + 1px)),linear-gradient(to bottom,transparent calc(66.6% - 1px),rgba(255,255,255,.55) 66.6%,transparent calc(66.6% + 1px))}
+
+/* cRc-style square crop: solid square window, dimmed outside, thirds grid */
+.crop-square-mode .crop-frame{border:3px solid #fff;outline:none;box-shadow:0 0 0 999px rgba(0,0,0,.55);background:linear-gradient(to right,transparent calc(33.33% - 1px),rgba(255,255,255,.35) 33.33%,transparent calc(33.33% + 1px),transparent calc(66.66% - 1px),rgba(255,255,255,.35) 66.66%,transparent calc(66.66% + 1px)),linear-gradient(to bottom,transparent calc(33.33% - 1px),rgba(255,255,255,.35) 33.33%,transparent calc(33.33% + 1px),transparent calc(66.66% - 1px),rgba(255,255,255,.35) 66.66%,transparent calc(66.66% + 1px))}
+.crop-square-mode .crop-handle[data-handle="n"],.crop-square-mode .crop-handle[data-handle="s"],.crop-square-mode .crop-handle[data-handle="e"],.crop-square-mode .crop-handle[data-handle="w"]{display:none}
+.crop-square-mode .crop-handle{width:22px;height:22px;background:rgba(255,255,255,.25);border:2px solid #fff}
+
+/* v138 cRc-style escapes: prominent retake + Ask-a-rabbi on unclear/
+   check/picker/reader-failure results; always-available home entry. */
+.result-escapes{display:grid;gap:10px;margin:14px 0}
+.result-escapes .big-btn{width:100%;font:inherit;box-sizing:border-box}
+.result-escapes .ask-btn{margin:0;text-align:center}
+.home-ask-btn{display:block;width:100%;margin:0 0 12px;text-align:center;box-sizing:border-box}
+
+/* v140 usually-no-hechsher list */
+#noHechsherList .resource-head{margin:26px 0 4px;padding-top:16px;border-top:2px solid var(--line)}
+#noHechsherList .resource-head:first-child{margin-top:10px;padding-top:0;border-top:0}
+.no-hechsher-list{list-style:none;margin:0;padding:0}
+.no-hechsher-item{padding:8px 0;border-top:1px solid var(--line);line-height:1.4}
+.no-hechsher-item .source-tag{margin-left:8px;font-size:12.5px;font-weight:700;white-space:nowrap;display:inline-block;padding:12px 6px}
+.no-hechsher-cond{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+.no-hechsher-card .verdict-line{font-weight:700}
+
+/* v140 comprehensive scan flow */
+.scan-flow-steps{margin:10px 0;padding-left:22px;line-height:1.45}
+.step2-panel{margin:14px 0;padding:14px;border:2px solid var(--green);border-radius:14px;background:var(--card)}
+.step2-panel h3{margin:0 0 8px}.step2-panel p{margin:0 0 10px}
+.step2-actions{display:grid;gap:8px}.step2-actions .big-btn{width:100%;font:inherit;box-sizing:border-box}
+@media(min-width:640px){.step2-actions{grid-template-columns:1fr 1fr}}
+
+/* v142 simplify: Past searches chip removed — Symbol lists is the
+   only top-nav chip, full width instead of half of a two-chip grid. */
+.top-nav{grid-template-columns:minmax(0,1fr)}
+#moreMenu>summary{display:flex;align-items:center;justify-content:center;gap:6px}
+
+/* Hamburger menu + clean home (Sholom video feedback Dec 20) */
+.menu-btn{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:12px;width:48px;height:48px;display:grid;place-items:center;cursor:pointer;flex:none}
+.menu-btn .line-icon{width:26px;height:26px}
+.main-menu{max-width:760px;margin:0 auto;padding:10px 14px 4px;display:grid;gap:6px}
+.main-menu[hidden]{display:none}
+.menu-item{text-align:left;padding:14px 16px;border:1px solid var(--line);background:var(--card);border-radius:14px;font-size:16px;font-weight:650;cursor:pointer;min-height:52px;color:inherit}
+.menu-passover{padding:6px 2px}
+.menu-beta{margin:8px 2px 4px;font-size:13px}
+.secondary-section[hidden]{display:none}
+.tabs[hidden]{display:none}
+
+/* v143 explicit camera/gallery (Sholom Dec 20 10:31-10:32 PM):
+   Android gallery-only bug -> Take picture (capture) and Choose
+   from gallery (no capture) as separate visible buttons on both
+   homepage cards; arrow = separate more-choices tap target. */
+.photo-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.photo-choices .big-btn{margin:0;display:flex;align-items:center;justify-content:center;gap:8px;min-height:60px;padding:12px 8px;box-sizing:border-box;line-height:1.2}
+.photo-choices .big-btn .line-icon{margin:0;flex:none}
+@media(max-width:359px){.photo-choices{grid-template-columns:1fr}}
+.food-head,.alcohol-head{padding:2px 2px 12px;min-height:52px;cursor:default}
+.alcohol-head{padding:12px 16px 10px}
+.food-title{font-size:1.3rem}
+.alcohol-head .mode-title{font-size:1.3rem}
+.more-choices-btn{flex:none;width:48px;height:48px;display:grid;place-items:center;background:transparent;border:1px solid var(--line);border-radius:12px;color:var(--ink);cursor:pointer;padding:0}
+.more-choices-btn .row-chevron{width:11px;height:11px}
+.more-choices-btn[aria-expanded="true"] .row-chevron{transform:rotate(45deg)}
+.more-choices-btn:focus-visible{outline:3px solid #7a5c00;outline-offset:2px}
+.food-choices{display:grid;gap:8px;margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}
+.food-choices[hidden],.alcohol-choices[hidden]{display:none}
+.food-choices .big-btn{width:100%;margin:0;font:inherit;box-sizing:border-box}
+.alcohol-photo-choices{padding:0 16px 14px}
+.alcohol-photo-choices .big-btn{margin:0}
+.alcohol-home-status{margin:0;padding:0 16px}
+.alcohol-home-status:empty{display:none}
+#alcoholResult{padding:0 16px}
+#alcoholResult:empty{display:none}
+#alcoholResult .card{margin:0 0 14px}
+label.step-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;text-align:center}
+label.step-btn:has(>input:focus-visible){outline:3px solid #7a5c00;outline-offset:2px;box-shadow:0 0 0 5px var(--gold,#c9a227)}
+@media screen and (prefers-color-scheme:dark){
+  .more-choices-btn{color:var(--ink)}
+  label.step-btn:has(>input:focus-visible),.more-choices-btn:focus-visible{outline-color:#f0d27a}
+}
+
+/* Produce gallery (v143) + agencies cross-links */
+.cross-link{width:100%;margin:8px 0;font:inherit}
+.produce-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:10px}
+.produce-tile{display:flex;flex-direction:column;gap:4px;padding:6px;border:1px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;text-align:center;font:inherit;color:inherit}
+.produce-tile-img{position:relative;display:block;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#e8efe9}
+.produce-tile-img img{width:100%;height:100%;object-fit:cover;display:block}
+.produce-tile-fallback{display:none;position:absolute;inset:0;align-items:center;justify-content:center;padding:6px;font-size:13px;font-weight:650;color:var(--green)}
+.produce-tile-img.no-photo .produce-tile-fallback{display:flex}
+.produce-tile-name{font-weight:700;font-size:14px;line-height:1.2}
+.produce-cat{font-size:12px;font-weight:750;border-radius:999px;padding:2px 8px;display:inline-block}
+.produce-cat-must{background:#fbe3e0;color:#8c1d12}
+.produce-cat-depends{background:#fdf0d3;color:#7a5200}
+.produce-cat-none{background:#dff2e3;color:#14532d}
+.produce-detail{border:2px solid var(--green);border-radius:16px;padding:14px;margin:12px 0;background:var(--card)}
+.produce-detail-head{display:flex;gap:12px;align-items:flex-start}
+.produce-detail-head img{width:110px;height:84px;object-fit:cover;border-radius:10px}
+.produce-detail h3{margin:0 0 4px}
+.produce-detail ol{padding-left:20px}
+.produce-detail li{margin:6px 0}
+
+/* Establishments (v143) */
+.est-filters{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.est-filters label{font-weight:650;font-size:14px}
+.est-filters select{font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:inherit}
+.est-card{border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;background:var(--card)}
+.est-card h3{margin:0 0 4px}
+.est-card ul{padding-left:20px;margin:6px 0}
+
+/* Research deeper (v147) */
+.research-deeper{margin-top:12px;border:1px solid var(--line,#d8d2c4);border-radius:14px;padding:10px 14px}
+.research-title{margin:4px 0 8px;font-size:16px}
+.research-how summary{cursor:pointer;font-weight:600;padding:8px 0;min-height:40px;box-sizing:border-box}
+.research-deeper .ask-btn{margin:6px 8px 6px 0;max-width:100%;white-space:normal;text-align:center}
+.research-prominent{border:2px solid var(--gold,#c9a227);background:var(--card,#fffdf5)}
+.research-prominent .research-title{font-size:17px}
+@media(max-width:430px){.research-deeper .ask-btn{display:block;width:100%;margin:8px 0}}
+
+/* Local kosher (v151) */
+.local-place{margin:.6em 0 .2em}
+.local-block{margin:.5em 0;border:1px solid var(--border,#ccc);border-radius:12px;padding:.4em .8em}
+.local-block>summary{font-weight:700;cursor:pointer;min-height:48px;display:flex;align-items:center}
+.local-seal{max-height:64px;max-width:160px;object-fit:contain}
+
+/* v152 traffic-light certification status (Local kosher) */
+.tl{display:inline-flex;align-items:center;justify-content:center;width:1.35em;height:1.35em;
+  border-radius:50%;color:#fff;font-weight:700;font-size:.85em;vertical-align:-.2em}
+.tl-green{background:#1a7f37}.tl-yellow{background:#b58900}.tl-red{background:#b42318}
+.tl-text-green{color:#1a7f37}.tl-text-yellow{color:#8a6500}.tl-text-red{color:#b42318}
+
+/* Camera-handoff recovery (Dec 21): gallery-first actions under the
+   failure banner; one column so the gallery choice is unmissable. */
+.capture-recovery{display:grid;gap:10px;margin:10px 0 14px}
+.capture-recovery[hidden]{display:none}
+.capture-recovery .big-btn{margin:0;display:flex;align-items:center;justify-content:center;min-height:56px;box-sizing:border-box;text-align:center}
+
+/* E-numbers guide (pre-publish Dec 21): one row per additive, details under arrow */
+.e-number-item{padding:8px 0;border-top:1px solid var(--line);line-height:1.4}
+.e-number-item summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.e-number-item .source-tag{font-size:12.5px;font-weight:700}
+.e-number-sources{margin:6px 0 4px;padding-left:20px}
+.e-number-sources li{margin:6px 0}
+
+/* v161 UX audit: heading titles, sticky picker submit, readable
+   disabled submit, 44px selects/links, chevron points down when open,
+   collapsed step-2 summary target. */
+.mode-title{margin:0}
+.picker-submit{position:sticky;bottom:12px;z-index:5;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.picker-submit:disabled{background:#5b6a62;color:#fff;box-shadow:none}
+.est-filters select{min-height:44px}
+.menu-beta a{display:inline-block;padding:12px 6px;margin:-12px -6px}
+.more-choices-btn[aria-expanded="true"] .row-chevron{transform:rotate(90deg)}
+.step2-collapsed>summary{cursor:pointer;font-weight:750;font-size:1.05rem;min-height:44px;display:flex;align-items:center;justify-content:space-between;list-style:none}
+.step2-collapsed>summary::-webkit-details-marker{display:none}
+.step2-collapsed>summary::after{content:"\25B8";color:var(--muted)}
+.step2-collapsed[open]>summary::after{content:"\25BE"}
+
+/* WS4 a11y: 44px minimum tap targets + visible focus on step labels.
+   research-how summary was 40px, camera zoom chips 36-40px on small
+   screens, footer/related summaries had no minimum; step-btn labels
+   wrap their file input like big-btn but had no focus ring. */
+.research-how>summary,.footer-note>summary,.related-notes>summary{min-height:44px;display:flex;align-items:center}
+#cameraOverlay .camera-zoom .chip{min-height:44px;height:44px}
+@media(max-width:430px){#cameraOverlay .camera-zoom .chip,#cameraOverlay #cameraZoomSlider{min-height:44px;height:44px}}
+label.step-btn:has(>input:focus-visible){outline:3px solid #7a5c00;outline-offset:2px;box-shadow:0 0 0 5px var(--gold,#c9a227)}
+@media(forced-colors:active){label.step-btn:has(>input:focus-visible){outline:3px solid Highlight;box-shadow:none}}
+
+/* ws3 v172: establishments standards folded (answer first), tel target */
+.est-standards>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}
+.est-card a[href^="tel:"]{display:inline-block;padding:12px 4px;margin:-12px 0}
+
+/* ws4 v173 tap targets: any summary (how-details, checking-notes,
+   pesach-resources, related-notes…) is a tap target — several had
+   no minimum and rendered ~24-40px. Selects outside .est-filters
+   and source/map links in cards likewise. */
+summary{min-height:44px;box-sizing:border-box}
+.how-details>summary,.checking-notes>summary,.pesach-resources>summary,
+.related-notes>summary{display:flex;align-items:center;min-height:44px}
+select{min-height:44px}
+.est-card a{display:inline-block;padding:12px 4px;margin:-12px 0}
+.local-block .resource-list a{padding:12px 4px;margin:-4px 0}
+
+/* ws4 v174: capped card lists */
+#estShowMore,#localShowMore{margin:12px 0}
+
+/* ws4 v176 tap targets: camera lens/torch/zoom controls were 40px
+   (36px on short screens stays — one-screen camera wins there, the
+   stage flexes to absorb +4px elsewhere). Crop handles keep their
+   34px visual but gain a 44px hit area. */
+#cameraOverlay #cameraLensSelect,#cameraOverlay #cameraTorchBtn{min-height:44px;height:44px}
+#cameraOverlay #cameraZoomSlider{min-height:44px;height:44px}
+.crop-handle::after{content:"";position:absolute;inset:-5px}
+@media(max-height:560px){#cameraOverlay #cameraLensSelect,#cameraOverlay #cameraTorchBtn,#cameraOverlay #cameraZoomSlider{min-height:36px;height:36px}}
+
+/* ws5 v177 UX/payload */
+/* Install/Open: reserve the button's space while hidden (pre-JS and
+   inside the installed app) so the hero mark does not shift when
+   app.js reveals Install/Open, and stays centered in standalone.
+   visibility:hidden = invisible, unfocusable, not announced. Print
+   rule (#installBtn display:none !important) still wins. */
+#installBtn[hidden]{display:block;visibility:hidden;min-width:118px}
+/* Center the mark regardless of Install/Open width or visibility. */
+.hero-top{display:grid;grid-template-columns:1fr auto 1fr}
+#menuBtn{justify-self:start}
+#installBtn{justify-self:end}
+@media print{#installBtn[hidden]{display:none!important}}
+/* Camera shutter before the stream is live (aria-disabled keeps
+   keyboard focus; app.js guards the tap). */
+#cameraCaptureBtn[aria-disabled="true"]{opacity:.55}
+/* Consent row: whole row is the tap target — give it 44px. */
+.consent-row{min-height:44px;align-items:center}
+.consent-row input{margin-top:0}
+
+/* ws4 v178: menu was 13 full-height rows (~750px scroll) before the
+   Passover/Ask rows. Compact rows, two columns when width allows —
+   same 44px+ targets, roughly half the scroll. */
+.main-menu{gap:6px}
+.menu-item{min-height:48px;padding:10px 14px}
+@media(min-width:560px){
+  .main-menu{grid-template-columns:1fr 1fr}
+  .menu-passover,.menu-beta{grid-column:1/-1}
+}
+
+/* v180 ws3 picker loupe: user crop above candidates, sticky while
+   tiles scroll; zoom classes survive saved-result sanitizing. */
+.picker-loupe{position:sticky;top:8px;z-index:4;margin:10px 0;background:var(--card,#fff);border:2px solid var(--gold,#c9a227);border-radius:14px;padding:10px;text-align:center}
+.picker-loupe figcaption{font-weight:700;font-size:.9rem;margin-bottom:8px}
+.picker-loupe-stage{overflow:auto;max-height:46vh;display:grid;place-items:center;background:#fff;border-radius:10px}
+.picker-loupe-img{max-width:min(320px,100%);max-height:240px;object-fit:contain}
+.picker-loupe.loupe-z1 .picker-loupe-img{max-width:none;width:160%;max-height:none}
+.picker-loupe.loupe-z2 .picker-loupe-img{max-width:none;width:240%;max-height:none}
+.picker-loupe.loupe-z3 .picker-loupe-img{max-width:none;width:360%;max-height:none}
+.loupe-hidden{display:none!important}
+.picker-loupe-bar{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:8px}
+.picker-loupe-bar .chip{min-width:44px;min-height:44px}
+.picker-loupe-level{min-width:52px;font-weight:700;font-variant-numeric:tabular-nums}
+.picker-seal-chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.picker-seal-chip{min-height:44px}
+.picker-seal-chip.chip-on{outline:3px solid var(--gold,#c9a227);font-weight:800}
+.picker-escapes{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.other-sides-btn{min-height:44px}
+@media(prefers-color-scheme:dark){.picker-loupe{background:#1c2430}.picker-loupe-stage{background:#fff}}
+
+/* v233 wsC picker UX audit */
+.picker-loupe.loupe-collapsed .picker-loupe-stage,
+.picker-loupe.loupe-collapsed .picker-seal-chips,
+.picker-loupe.loupe-collapsed .picker-loupe-zoom{display:none!important}
+/* Zoomed loupe: centered grid overflow can make the left/top of the
+   crop unreachable by scrolling; anchor zoomed stages to the start. */
+.picker-loupe.loupe-z1 .picker-loupe-stage,
+.picker-loupe.loupe-z2 .picker-loupe-stage,
+.picker-loupe.loupe-z3 .picker-loupe-stage{place-items:start}
+/* Room to scroll the None/Can't-tell escapes clear of the sticky
+   Submit bar instead of leaving them underneath it. */
+.picker-escapes{margin-bottom:84px}
+.picker-escape-hint{margin-top:18px;text-align:center;font-weight:650}
+
+/* v233 wsA: compact None / Can't-tell escapes above long picker grids */
+.picker-escapes-top{margin:10px 0 4px}
+.picker-escapes-top .picker-tile{min-height:64px}
+
+/* v234 wsC: variant collapse + exact-match confirmation */
+.picker-grid{align-items:start}
+.picker-cell{display:grid;gap:6px;justify-items:center;align-content:start;width:100%}
+.picker-tile[hidden],.picker-exact-confirm[hidden]{display:none!important}
+.picker-more-versions{width:100%;min-height:44px;padding:6px 4px;border:2px dashed var(--line);border-radius:12px;background:transparent;color:inherit;font:inherit;font-size:.85rem;font-weight:650;line-height:1.2;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.picker-more-versions.picker-more-selected{border-style:solid;border-color:var(--ok,#137547);background:#e8f6ee;color:#1c2430;font-weight:750}
+.picker-variant-tile{border-style:dashed;padding-bottom:22px}
+.picker-variant-tile::after{content:"another version";position:absolute;bottom:4px;left:0;right:0;text-align:center;font-size:11px;font-weight:650;color:#5b6a62;pointer-events:none}
+.picker-exact-confirm{border:2px solid var(--gold,#c9a227);border-radius:14px;padding:14px;margin-top:16px;background:var(--card,#fff)}
+.picker-exact-confirm-text{margin:0;font-weight:650;line-height:1.4}
+.picker-exact-confirm-btns{display:grid;gap:10px;margin-top:12px}
+.picker-exact-yes,.picker-exact-no{min-height:52px;border-radius:14px;font:inherit;font-weight:750;font-size:1rem;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;padding:10px 14px}
+.picker-exact-yes{border:0;background:var(--ok,#137547);color:#fff}
+.picker-exact-no{border:2px dashed var(--muted,#5b6a62);background:transparent;color:inherit}
+@media print{
+  /* A printed picker must show every version for comparison. */
+  .picker-tile.picker-variant-tile[hidden]{display:grid!important}
+  .picker-exact-confirm{display:none!important}
+}
+
+/* v235 neat result (Sholom Dec 22): answer first, compact safety
+   notes only, no detail dump. Anti-narrowing guard: result text
+   blocks always take the full card width and wrap normally — a
+   flex/grid child squeezed to min-content was rendering one
+   letter per line at the end of long results. */
+.scan-response>*{min-width:0;max-width:100%}
+.scan-response p,.scan-response li,.scan-response summary,.result-notes p,.outcome-list li{overflow-wrap:break-word;word-break:normal}
+.result-notes{margin:10px 0;padding:10px 12px;border:1px solid var(--gold);border-radius:12px;background:var(--card)}
+.result-notes p{margin:4px 0}
+.outcome-list{margin:8px 0;padding-left:20px}
+.outcome-list li{margin:2px 0;font-weight:650}
+.result-source{margin:6px 0 0}
+#savedResultOffer{margin:10px 0}
+#savedResultOffer .big-btn{width:100%;font:inherit;box-sizing:border-box}
+/* Legacy stored results: nested cards must not compound padding. */
+.scan-response .card{padding:12px 0;margin:8px 0;border:0;border-radius:0;box-shadow:none}
+.result-head{flex-wrap:wrap}.result-head>*{min-width:0}
+.badge,.ask-btn,.chip{max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}
+.scan-response img{max-width:100%}
+
+/* v240 stacked-card fix: one bordered box only. Database img beige
+   bg/padding inside gold wrap + min/max-height mismatch made a second
+   offset card (OU screenshot Dec 23). Image fills wrap, same bg. */
+.match-imgwrap:has(>img){aspect-ratio:1/1;min-height:0;max-height:none;padding:0}
+.match-imgwrap>img.database-symbol-img,.match-imgwrap>img.uploaded-symbol-img{width:100%;height:100%;max-height:none;object-fit:contain;background:#fff;border:0;border-radius:0;box-sizing:border-box}
+.match-imgwrap>img.database-symbol-img{padding:10px}
+
+/* v243 magnifying-glass zoom/crop button (Sholom Dec 23) */
+.magnify-wrap,.photo-preview-wrap,.whole-photo,.picker-loupe-stage{position:relative}
+.photo-preview-wrap{display:block;text-align:center}
+.photo-preview-wrap .magnify-btn{display:none}
+.photo-preview-wrap:has(>img[src]:not([src=""])) .magnify-btn{display:inline-flex}
+.magnify-btn{position:absolute;top:8px;right:8px;z-index:5;width:48px;height:48px;min-width:48px;min-height:48px;border-radius:50%;border:2px solid var(--gold,#c9a227);background:rgba(255,255,255,.96);box-shadow:0 2px 8px rgba(0,0,0,.35);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
+.magnify-btn:active{transform:scale(.94)}
+.magnify-btn:focus-visible{outline:3px solid var(--gold,#c9a227);outline-offset:2px}
+.match-imgwrap{position:relative}
+.match-imgwrap .magnify-btn{top:6px;right:6px;width:44px;height:44px;min-width:44px;min-height:44px}
+.magnify-icon{position:relative;display:inline-block;width:20px;height:20px;flex:none}
+.magnify-icon::before{content:"";position:absolute;left:1px;top:1px;width:13px;height:13px;border:3px solid #1c2430;border-radius:50%;background:rgba(201,162,39,.18);box-sizing:border-box}
+.magnify-icon::after{content:"";position:absolute;right:0;bottom:1px;width:10px;height:4px;border-radius:2px;background:#1c2430;transform:rotate(45deg);transform-origin:right center}
+.magnify-icon-sm{width:18px;height:18px;vertical-align:-3px;margin-right:2px}
+.photo-zoom-bar .magnify-icon::before{border-color:#111}
+@media(prefers-color-scheme:dark){.magnify-btn{background:rgba(28,36,32,.96)}}
+
+/* v243 whole-photo crop zoom bar */
+.crop-zoom-bar{display:flex;gap:8px;align-items:center;justify-content:center;grid-column:1/-1}
+.crop-zoom-bar .big-btn{min-width:52px;min-height:48px;font:inherit;font-weight:750}
+#cropZoomValue{min-width:64px;text-align:center;font-weight:750}
+#cropZoomResetBtn{padding:0 14px}
+.crop-box{grid-template-rows:auto auto minmax(120px,1fr) auto auto auto auto}
+.crop-zoom-bar{grid-row:4}#cropStatus{grid-row:5}
+#cropRotateBtn{grid-row:6}#cropEnlargeBtn{grid-row:6}
+#cropOverlay .camera-actions{grid-row:7}
+@media (orientation:landscape) and (min-width:700px){
+ .crop-zoom-bar{grid-column:2;grid-row:5;flex-wrap:wrap}
+ #cropStatus{grid-row:2}#cropRotateBtn{grid-row:3}#cropEnlargeBtn{grid-row:4}
+ #cropOverlay .camera-actions{grid-row:6}
+}
+
+/* v245 picker mobile layout (Dec 24 video): loupe bar chips were
+   squeezed by flex + overflow-wrap:anywhere into vertical letter
+   columns ("Hide your symbol" one letter per line, "Reset" wrapped,
+   minus clipped off-card); sticky disabled Select floated over the
+   loupe/tiles; approx whole photo rendered tiny at 100%. */
+.picker-loupe{top:6px;padding:8px;box-sizing:border-box;max-width:100%}
+.picker-loupe figcaption{font-size:.88rem;line-height:1.3;margin-bottom:6px}
+.picker-loupe-stage{max-height:38vh;width:100%;box-sizing:border-box;overscroll-behavior:contain;touch-action:pan-x pan-y}
+.picker-loupe-img{width:100%;height:auto;max-width:100%;max-height:38vh;object-fit:contain;display:block}
+.picker-loupe.loupe-z1 .picker-loupe-img,.picker-loupe.loupe-z2 .picker-loupe-img,.picker-loupe.loupe-z3 .picker-loupe-img{max-height:none;object-fit:fill}
+.picker-loupe-bar{flex-wrap:wrap;gap:6px;max-width:100%}
+.picker-loupe-bar .chip{flex:0 0 auto;white-space:nowrap;overflow-wrap:normal;word-break:normal;padding:8px 12px}
+.picker-loupe-level{flex:0 0 auto;min-width:48px;text-align:center}
+.picker-loupe-toggle{margin-left:auto}
+/* Disabled Select is not an action — keep it in flow at the end of
+   the grid instead of sticky-floating over loupe and tiles. Once a
+   symbol is selected, Submit sticks above the safe-area inset. */
+.picker-submit{position:static;box-shadow:none;white-space:normal;overflow-wrap:normal}
+.picker-submit:not(:disabled){position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:6;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.picker-tile,.picker-escapes,.picker-exact-confirm{scroll-margin-bottom:96px}
+.picker-card{box-sizing:border-box;max-width:100%;overflow-x:clip}
+@media(max-width:430px){
+  .picker-loupe-bar{justify-content:flex-start}
+  .picker-loupe-toggle{margin-left:auto}
+  .picker-loupe-stage,.picker-loupe-img{max-height:34vh}
+  .picker-loupe.loupe-z1 .picker-loupe-img,.picker-loupe.loupe-z2 .picker-loupe-img,.picker-loupe.loupe-z3 .picker-loupe-img{max-height:none}
+}
+
+/* v248 crop handles fixed screen size (Sholom Dec 24 screenshot, 340%):
+   the frame sits inside .crop-content, which is transform-scaled by the
+   view zoom, so fixed px handles grew with the picture (22px -> ~75px
+   white boxes covering the seal). Counter-scale every handle/frame
+   dimension by --crop-zoom (set in cropRender) so they render the same
+   small size at 100% and 600%. The ::after hit area counter-scales too,
+   keeping a ~44px touch target while the visible box stays 22px. */
+.crop-content{--crop-zoom:1}
+.crop-frame{border-width:calc(2px / var(--crop-zoom));outline-width:calc(2px / var(--crop-zoom))}
+.crop-square-mode .crop-frame{border-width:calc(3px / var(--crop-zoom))}
+.crop-handle{width:calc(34px / var(--crop-zoom));height:calc(34px / var(--crop-zoom));margin:calc(-17px / var(--crop-zoom)) 0 0 calc(-17px / var(--crop-zoom));border-width:calc(2px / var(--crop-zoom))}
+.crop-square-mode .crop-handle{width:calc(22px / var(--crop-zoom));height:calc(22px / var(--crop-zoom));margin:calc(-11px / var(--crop-zoom)) 0 0 calc(-11px / var(--crop-zoom));border-width:calc(2px / var(--crop-zoom))}
+.crop-handle::after{inset:calc(-5px / var(--crop-zoom))}
+.crop-square-mode .crop-handle::after{inset:calc(-11px / var(--crop-zoom))}
+
+/* v249 neat result */
+.share-row{display:flex;gap:8px}.share-row .ask-btn{flex:1;margin-top:8px;padding:10px 8px}
+.designation-note{padding:12px 16px}.designation-note h3{margin:0 0 4px;font-size:16px}
+details.modeb-next summary{font-weight:750;cursor:pointer;padding:4px 0}
+
+.share-sheet-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9999;display:flex;align-items:flex-end;justify-content:center}
+.share-sheet{background:var(--card,#fff);color:inherit;width:min(480px,100%);border-radius:18px 18px 0 0;padding:16px;box-sizing:border-box}
+.share-sheet h3{margin:0 0 10px}
+.share-sheet-opt{display:block;width:100%;text-align:left;padding:14px 12px;margin:6px 0;border:2px solid var(--green,#1a5c3a);border-radius:12px;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.share-sheet-cancel{border-color:#999;font-weight:400}
+/* A seal that is probably one of two agencies: each with its picture, answer and information. */
+.one-of{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}
+.one-of-head{display:flex;gap:14px;align-items:flex-start}
+.one-of-head .picker-cell,.one-of-head>.hint{flex:0 0 104px;width:104px}
+.one-of-head>div:last-child{min-width:0;flex:1}
+.one-of-head p{margin:0 0 6px}
+.one-of-verdict{font-weight:750;font-size:1.05rem}
+.one-of .agency-info .result-head>:first-child:not(:last-child){display:none}
+.one-of .agency-info{border:0;box-shadow:none;padding:0;margin:10px 0 0}

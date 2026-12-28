@@ -1,0 +1,752 @@
+{
+ "leaf-lettuce": {
+  "file": "leaf-lettuce.jpg",
+  "title": "File:Green Oak Leaf lettuce J1.jpg",
+  "author": "Jamain",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Green_Oak_Leaf_lettuce_J1.jpg",
+  "searchTerm": "green leaf lettuce",
+  "bytes": 96095
+ },
+ "butter-lettuce": {
+  "file": "butter-lettuce.jpg",
+  "title": "File:Buttercrunch butterhead lettuce.jpg",
+  "author": "Geo Lightspeed7",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Buttercrunch_butterhead_lettuce.jpg",
+  "searchTerm": "butterhead lettuce",
+  "bytes": 94696
+ },
+ "chard": {
+  "file": "chard.jpg",
+  "title": "File:M\u00fcnster, Botanischer Garten, Mangold -- 2019 -- 7371.jpg",
+  "author": "Dietmar Rabich",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:M%C3%BCnster,_Botanischer_Garten,_Mangold_--_2019_--_7371.jpg",
+  "searchTerm": "swiss chard",
+  "bytes": 112173
+ },
+ "bok-choy": {
+  "file": "bok-choy.jpg",
+  "title": "File:Brassica rapa var. chinensis (leaf).jpg",
+  "author": "\u304a\u3080\u3053\u3055\u3093\u5fd7\u671b",
+  "license": "CC BY 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brassica_rapa_var._chinensis_(leaf).jpg",
+  "searchTerm": "bok choy",
+  "bytes": 40246
+ },
+ "cabbage": {
+  "file": "cabbage.jpg",
+  "title": "File:Fresh green cabbage heads.jpg",
+  "author": "CharlesPoterai",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fresh_green_cabbage_heads.jpg",
+  "searchTerm": "green cabbage head",
+  "bytes": 55211
+ },
+ "scallions": {
+  "file": "scallions.jpg",
+  "title": "File:Bunches of spring onions 1.jpg",
+  "author": "Halima Waziri",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bunches_of_spring_onions_1.jpg",
+  "searchTerm": "spring onions bunch",
+  "bytes": 88354
+ },
+ "broccoli": {
+  "file": "broccoli.jpg",
+  "title": "File:Broccoli spoilage day 03 (2026-11-12) - 02.jpg",
+  "author": "Brassica Observer",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Broccoli_spoilage_day_03_(2026-11-12)_-_02.jpg",
+  "searchTerm": "broccoli head",
+  "bytes": 46645
+ },
+ "cauliflower": {
+  "file": "cauliflower.jpg",
+  "title": "File:Stack of cauliflower heads.jpg",
+  "author": "Jeffery Martin",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stack_of_cauliflower_heads.jpg",
+  "searchTerm": "cauliflower head",
+  "bytes": 67724
+ },
+ "artichoke": {
+  "file": "artichoke.jpg",
+  "title": "File:Globe artichoke Cynara cardunculus at Riverside Moorings, Shoreham, West Sussex, England.jpg",
+  "author": "Acabashi",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Globe_artichoke_Cynara_cardunculus_at_Riverside_Moorings,_Shoreham,_West_Sussex,_England.jpg",
+  "searchTerm": "globe artichoke",
+  "bytes": 77019
+ },
+ "raspberries": {
+  "file": "raspberries.jpg",
+  "title": "File:Raspberry - halved (Rubus idaeus).jpg",
+  "author": "Ivar Leidus",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raspberry_-_halved_(Rubus_idaeus).jpg",
+  "searchTerm": "raspberries fruit",
+  "bytes": 77160
+ },
+ "bell-peppers": {
+  "file": "bell-peppers.jpg",
+  "title": "File:Baby Bell pepper Capsicum annuum 3.jpg",
+  "author": "W.Rebel",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Baby_Bell_pepper_Capsicum_annuum_3.jpg",
+  "searchTerm": "bell pepper capsicum",
+  "bytes": 25349
+ },
+ "snow-peas": {
+  "file": "snow-peas.jpg",
+  "title": "File:Snow peas.jpg",
+  "author": "Renee Comet (Photographer) / National Cancer Institute",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Snow_peas.jpg",
+  "searchTerm": "snow peas pods",
+  "bytes": 19851
+ },
+ "quinoa": {
+  "file": "quinoa.jpg",
+  "title": "File:Sirara (Quinoa),A Traditional Grain of Kullu(Himachal Pradesh),1.jpg",
+  "author": "Rajani Gairshail",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sirara_(Quinoa),A_Traditional_Grain_of_Kullu(Himachal_Pradesh),1.jpg",
+  "searchTerm": "quinoa grains",
+  "bytes": 176468
+ },
+ "barley-grains": {
+  "file": "barley-grains.jpg",
+  "title": "File:Wild barley grains.jpg",
+  "author": "Davidbena",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wild_barley_grains.jpg",
+  "searchTerm": "barley grains",
+  "bytes": 24104
+ },
+ "flour": {
+  "file": "flour.jpg",
+  "title": "File:All-Purpose Flour (4107895947).jpg",
+  "author": "Veganbaking.net from USA",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:All-Purpose_Flour_(4107895947).jpg",
+  "searchTerm": "wheat flour bowl",
+  "bytes": 26508
+ },
+ "raisins-dried-fruit": {
+  "file": "raisins-dried-fruit.jpg",
+  "title": "File:Raisins (20240207).jpg",
+  "author": "Fumikas Sagisavas",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raisins_(20240207).jpg",
+  "searchTerm": "raisins dried fruit",
+  "bytes": 149840
+ },
+ "pears": {
+  "file": "pears.jpg",
+  "title": "File:Four pears.jpg",
+  "author": "Rhododendrites",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Four_pears.jpg",
+  "searchTerm": "pears fruit",
+  "bytes": 23167
+ },
+ "citrus": {
+  "file": "citrus.jpg",
+  "title": "File:Citrus fruits.jpg",
+  "author": "Scott Bauer, USDA",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Citrus_fruits.jpg",
+  "searchTerm": "oranges lemons citrus fruit",
+  "bytes": 73717
+ },
+ "mango": {
+  "file": "mango.jpg",
+  "title": "File:Mangos - single and halved.jpg",
+  "author": "Ivar Leidus",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mangos_-_single_and_halved.jpg",
+  "searchTerm": "mango fruit",
+  "bytes": 33309
+ },
+ "pineapple": {
+  "file": "pineapple.jpg",
+  "title": "File:Pi\u00f1a (Ananas comosus), Parque Nacional de Lokobe, Nosy Be, Madagascar, 2025-09-21, DD 39.jpg",
+  "author": "Diego Delso",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pi%C3%B1a_(Ananas_comosus),_Parque_Nacional_de_Lokobe,_Nosy_Be,_Madagascar,_2025-09-21,_DD_39.jpg",
+  "searchTerm": "pineapple Ananas comosus fruit",
+  "bytes": 117038
+ },
+ "melon": {
+  "file": "melon.jpg",
+  "title": "File:Cucumis melo var. reticulatus (photo by Scott Bauer).jpg",
+  "author": "USDA photo by Scott Bauer. Image Number K7355-11.",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cucumis_melo_var._reticulatus_(photo_by_Scott_Bauer).jpg",
+  "searchTerm": "cantaloupe melon",
+  "bytes": 67695
+ },
+ "banana": {
+  "file": "banana.jpg",
+  "title": "File:Bunch of bananas on sale.jpg",
+  "author": "Wilfredo Rodr\u00edguez (Wilfredor)",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bunch_of_bananas_on_sale.jpg",
+  "searchTerm": "bananas bunch",
+  "bytes": 59305
+ },
+ "stone-fruit": {
+  "file": "stone-fruit.jpg",
+  "title": "File:Autumn Red peaches.jpg",
+  "author": "Jack Dykinga, USDA",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Autumn_Red_peaches.jpg",
+  "searchTerm": "peach fruit Prunus persica",
+  "bytes": 40028
+ },
+ "kiwi": {
+  "file": "kiwi.jpg",
+  "title": "File:Kiwi (Actinidia chinensis) 1 Luc Viatour.jpg",
+  "author": "Luc Viatour",
+  "license": "CC BY-SA 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kiwi_(Actinidia_chinensis)_1_Luc_Viatour.jpg",
+  "searchTerm": "kiwi fruit cut",
+  "bytes": 40984
+ },
+ "zucchini-squash": {
+  "file": "zucchini-squash.jpg",
+  "title": "File:Calabac\u00edn, M\u00fanich, Alemania, 2013-03-30, DD 01.JPG",
+  "author": "Diego Delso",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Calabac%C3%ADn,_M%C3%BAnich,_Alemania,_2013-03-30,_DD_01.JPG",
+  "searchTerm": "zucchini vegetables",
+  "bytes": 28812
+ },
+ "eggplant": {
+  "file": "eggplant.jpg",
+  "title": "File:HK SYP Best of Best Vegetable purple Eggplant Aug-2012.JPG",
+  "author": "Genmewcaugsa",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:HK_SYP_Best_of_Best_Vegetable_purple_Eggplant_Aug-2012.JPG",
+  "searchTerm": "purple eggplant vegetable",
+  "bytes": 106702
+ },
+ "potatoes": {
+  "file": "potatoes.jpg",
+  "title": "File:Food-healthy-vegetables-potatoes (23958160949).jpg",
+  "author": "www.Pixel.la Free Stock Photos",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Food-healthy-vegetables-potatoes_(23958160949).jpg",
+  "searchTerm": "potatoes vegetables",
+  "bytes": 92687
+ },
+ "sprouts": {
+  "file": "sprouts.jpg",
+  "title": "File:Mung bean sprouts, close-up.jpg",
+  "author": "pics_pd",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mung_bean_sprouts,_close-up.jpg",
+  "searchTerm": "bean sprouts",
+  "bytes": 66237
+ },
+ "white-asparagus": {
+  "file": "white-asparagus.jpg",
+  "title": "File:Cooked white asparagus.png",
+  "author": "Necator",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cooked_white_asparagus.png",
+  "searchTerm": "white asparagus",
+  "bytes": 204342
+ },
+ "spinach": {
+  "file": "spinach.jpg",
+  "title": "File:Fresh Spinach leaves.jpg",
+  "author": "Charipearl",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fresh_Spinach_leaves.jpg",
+  "searchTerm": "spinach leaves bunch",
+  "bytes": 182434
+ },
+ "arugula": {
+  "file": "arugula.jpg",
+  "title": "File:Rocket Salad, Arugula, Roquette, Rucola, Rugula (Eruca vesicaria subsp. sativa).jpg",
+  "author": "Dave Whitinger",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rocket_Salad,_Arugula,_Roquette,_Rucola,_Rugula_(Eruca_vesicaria_subsp._sativa).jpg",
+  "searchTerm": "Eruca vesicaria arugula",
+  "bytes": 21302
+ },
+ "napa-cabbage": {
+  "file": "napa-cabbage.jpg",
+  "title": "File:Napa Cabbage.jpg",
+  "author": "SarKaLay \u1005\u102c\u1000\u101c\u1031\u1038",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Napa_Cabbage.jpg",
+  "searchTerm": "napa cabbage",
+  "bytes": 66023
+ },
+ "dill": {
+  "file": "dill.jpg",
+  "title": "File:Liat Portal for Foodie Disorder - Fresh Herb Bundle from San Francisco Farmers Market.jpg",
+  "author": "HaJunkiyada",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Fresh_Herb_Bundle_from_San_Francisco_Farmers_Market.jpg",
+  "searchTerm": "fresh dill herb",
+  "bytes": 146721
+ },
+ "mint": {
+  "file": "mint.jpg",
+  "title": "File:Mint leaves (Mentha spicata).jpg",
+  "author": "Commonists",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mint_leaves_(Mentha_spicata).jpg",
+  "searchTerm": "mint leaves",
+  "bytes": 63485
+ },
+ "fresh-herbs": {
+  "file": "fresh-herbs.jpg",
+  "title": "File:Rosemary Rozmaryn lekarski Salvia rosmarinus Rosmarinus officinalis Franciscan Garden Panewniki.jpg",
+  "author": "Abraham",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rosemary_Rozmaryn_lekarski_Salvia_rosmarinus_Rosmarinus_officinalis_Franciscan_Garden_Panewniki.jpg",
+  "searchTerm": "rosemary Salvia rosmarinus",
+  "bytes": 69658
+ },
+ "celery": {
+  "file": "celery.jpg",
+  "title": "File:2023-06-22 Apium graveolens (Wild Celery), Elswick, Northumberland 4.jpg",
+  "author": "MPF",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023-06-22_Apium_graveolens_(Wild_Celery),_Elswick,_Northumberland_4.jpg",
+  "searchTerm": "celery Apium graveolens",
+  "bytes": 133135
+ },
+ "brussels-sprouts": {
+  "file": "brussels-sprouts.jpg",
+  "title": "File:Brussels sprout closeup.jpg",
+  "author": "Eric Hunt",
+  "license": "CC BY 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brussels_sprout_closeup.jpg",
+  "searchTerm": "Brussels sprouts Brassica oleracea",
+  "bytes": 180780
+ },
+ "blackberries": {
+  "file": "blackberries.jpg",
+  "title": "File:Blackberries (Rubus fruticosus).jpg",
+  "author": "Ivar Leidus",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blackberries_(Rubus_fruticosus).jpg",
+  "searchTerm": "blackberries fruit",
+  "bytes": 53437
+ },
+ "figs": {
+  "file": "figs.jpg",
+  "title": "File:Fig (Ficus carica) fruit halved.jpg",
+  "author": "Ivar Leidus",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fig_(Ficus_carica)_fruit_halved.jpg",
+  "searchTerm": "figs fruit halved",
+  "bytes": 71117
+ },
+ "cooking-greens": {
+  "file": "cooking-greens.jpg",
+  "title": "File:Collard-Greens-Bundle.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Collard-Greens-Bundle.jpg",
+  "searchTerm": "collard greens leaves",
+  "bytes": 40612
+ },
+ "corn": {
+  "file": "corn.jpg",
+  "title": "File:Sweetcorn cobs pile (Unsplash).jpg",
+  "author": "Emre Gencer reo",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sweetcorn_cobs_pile_(Unsplash).jpg",
+  "searchTerm": "sweetcorn cob",
+  "bytes": 52591
+ },
+ "nuts": {
+  "file": "nuts.jpg",
+  "title": "File:Liat Portal for Foodie Disorder - Mixed nuts assortment.jpg",
+  "author": "HaJunkiyada",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Mixed_nuts_assortment.jpg",
+  "searchTerm": "mixed nuts walnuts almonds",
+  "bytes": 78473
+ },
+ "frozen-produce": {
+  "file": "frozen-produce.jpg",
+  "title": "File:Frozen peas.JPG",
+  "author": "Photo by and (c) 2007 Jina Lee",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Frozen_peas.JPG",
+  "searchTerm": "frozen vegetables peas",
+  "bytes": 72496
+ },
+ "canned-produce": {
+  "file": "canned-produce.jpg",
+  "title": "File:Tinned tomatoes.jpg",
+  "author": "Unknown authorUnknown author",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tinned_tomatoes.jpg",
+  "searchTerm": "canned vegetables tin",
+  "bytes": 29778
+ },
+ "apples": {
+  "file": "apples.jpg",
+  "title": "File:Red Apple.jpg",
+  "author": "Abhijit Tembhekar from Mumbai, India",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Red_Apple.jpg",
+  "searchTerm": "red apples fruit",
+  "bytes": 47493
+ },
+ "cherries": {
+  "file": "cherries.jpg",
+  "title": "File:Cherry Stella444.jpg",
+  "author": "Benjamint444, edited by Fir0002",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cherry_Stella444.jpg",
+  "searchTerm": "cherries fruit",
+  "bytes": 19848
+ },
+ "cucumbers": {
+  "file": "cucumbers.jpg",
+  "title": "File:Harvested vegetables(Cucumbers).jpg",
+  "author": "Pascal Kings",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harvested_vegetables(Cucumbers).jpg",
+  "searchTerm": "cucumbers vegetables",
+  "bytes": 156952
+ },
+ "onions": {
+  "file": "onions.jpg",
+  "title": "File:Onion on White.JPG",
+  "author": "Colin",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Onion_on_White.JPG",
+  "searchTerm": "yellow onions",
+  "bytes": 41314
+ },
+ "green-beans": {
+  "file": "green-beans.jpg",
+  "title": "File:Four Different Varieties of Green Beans (Phaseolus vulgaris).jpg",
+  "author": "Christopher Franz",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Four_Different_Varieties_of_Green_Beans_(Phaseolus_vulgaris).jpg",
+  "searchTerm": "Phaseolus vulgaris green beans",
+  "bytes": 36325
+ },
+ "romaine-lettuce": {
+  "file": "romaine-lettuce.jpg",
+  "title": "File:Romaine lettuce.jpg",
+  "author": "Rainer Zenz",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Romaine_lettuce.jpg",
+  "searchTerm": "romaine lettuce",
+  "bytes": 79220
+ },
+ "iceberg-lettuce": {
+  "file": "iceberg-lettuce.jpg",
+  "title": "File:Iceberg lettuce (IJssla krop).jpg",
+  "author": "Rasbak 13:13, 20 May 2007 (UTC)",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Iceberg_lettuce_(IJssla_krop).jpg",
+  "searchTerm": "iceberg lettuce",
+  "bytes": 84848
+ },
+ "kale": {
+  "file": "kale.jpg",
+  "title": "File:Kale, photo from The Encyclopedia of Food by Artemas Ward.jpg",
+  "author": "Artemas Ward",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kale,_photo_from_The_Encyclopedia_of_Food_by_Artemas_Ward.jpg",
+  "searchTerm": "kale leaves",
+  "bytes": 37666
+ },
+ "basil": {
+  "file": "basil.jpg",
+  "title": "File:Basil leaves.jpg",
+  "author": "Paul Goyette",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Basil_leaves.jpg",
+  "searchTerm": "basil leaves",
+  "bytes": 50578
+ },
+ "chives": {
+  "file": "chives.jpg",
+  "title": "File:Chives(Allium schoenoprasum).jpg",
+  "author": "\u8303\u7693\u7a0b",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chives(Allium_schoenoprasum).jpg",
+  "searchTerm": "Allium schoenoprasum chives",
+  "bytes": 95932
+ },
+ "asparagus-green": {
+  "file": "asparagus-green.jpg",
+  "title": "File:Asparagus-Bundle.jpg",
+  "author": "Evan-Amos",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Asparagus-Bundle.jpg",
+  "searchTerm": "green asparagus spears",
+  "bytes": 124957
+ },
+ "strawberries": {
+  "file": "strawberries.jpg",
+  "title": "File:Still life with strawberries in a crystal bowl.jpg",
+  "author": "W.carter",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Still_life_with_strawberries_in_a_crystal_bowl.jpg",
+  "searchTerm": "strawberries fruit",
+  "bytes": 61309
+ },
+ "dates": {
+  "file": "dates.jpg",
+  "title": "File:Medjool dates as luxury item.jpg",
+  "author": "Chiswick Chap",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Medjool_dates_as_luxury_item.jpg",
+  "searchTerm": "medjool dates",
+  "bytes": 70573
+ },
+ "endive-escarole": {
+  "file": "endive-escarole.jpg",
+  "title": "File:Chicoree frisee.jpg",
+  "author": "Atilin",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chicoree_frisee.jpg",
+  "searchTerm": "curly endive frisee",
+  "bytes": 96317
+ },
+ "mushrooms": {
+  "file": "mushrooms.jpg",
+  "title": "File:ChampignonMushroom.jpg",
+  "author": "chris_73",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:ChampignonMushroom.jpg",
+  "searchTerm": "button mushrooms",
+  "bytes": 44915
+ },
+ "blueberries": {
+  "file": "blueberries.jpg",
+  "title": "File:Dish of blueberries.jpg",
+  "author": "Petar Milo\u0161evi\u0107",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dish_of_blueberries.jpg",
+  "searchTerm": "blueberries fruit",
+  "bytes": 46424
+ },
+ "fennel": {
+  "file": "fennel.jpg",
+  "title": "File:Fennel bulb from Brazil.jpg",
+  "author": "Mauro Cateb",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fennel_bulb_from_Brazil.jpg",
+  "searchTerm": "fennel bulb",
+  "bytes": 80445
+ },
+ "rice": {
+  "file": "rice.jpg",
+  "title": "File:Uncooked ST25 rice on bamboo surface.jpg",
+  "author": "VinhNguyen.1257",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Uncooked_ST25_rice_on_bamboo_surface.jpg",
+  "searchTerm": "white rice grains bowl",
+  "bytes": 117962
+ },
+ "dry-beans": {
+  "file": "dry-beans.jpg",
+  "title": "File:Dry beans, lentils etc.jpg",
+  "author": "E4024",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dry_beans,_lentils_etc.jpg",
+  "searchTerm": "dried beans lentils",
+  "bytes": 63617
+ },
+ "avocado": {
+  "file": "avocado.jpg",
+  "title": "File:Liat Portal for Foodie Disorder - Avocado halves.jpg",
+  "author": "HaJunkiyada",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Avocado_halves.jpg",
+  "searchTerm": "avocado halves",
+  "bytes": 61027
+ },
+ "pomegranate": {
+  "file": "pomegranate.jpg",
+  "title": "File:Pomegranate on white.jpg",
+  "author": "Rhododendrites",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pomegranate_on_white.jpg",
+  "searchTerm": "pomegranate fruit seeds",
+  "bytes": 30224
+ },
+ "carrots": {
+  "file": "carrots.jpg",
+  "title": "File:Pile of Carrots.jpg",
+  "author": "Adimora chidinma",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pile_of_Carrots.jpg",
+  "searchTerm": "carrots orange roots",
+  "bytes": 114874
+ },
+ "tomatoes": {
+  "file": "tomatoes.jpg",
+  "title": "File:Tomatoes plain and sliced.jpg",
+  "author": "\u00a9 2005 User:FoeNyx",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tomatoes_plain_and_sliced.jpg",
+  "searchTerm": "tomatoes vegetables",
+  "bytes": 126957
+ },
+ "garlic": {
+  "file": "garlic.jpg",
+  "title": "File:Garlic bulbs and cloves.jpg",
+  "author": "Ivar Leidus",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Garlic_bulbs_and_cloves.jpg",
+  "searchTerm": "garlic bulb",
+  "bytes": 42134
+ },
+ "root-veg": {
+  "file": "root-veg.jpg",
+  "title": "File:Beetroot Plants Hullathy Nov24 A7CR 05174.jpg",
+  "author": "Timothy A. Gonsalves",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beetroot_Plants_Hullathy_Nov24_A7CR_05174.jpg",
+  "searchTerm": "beetroots radishes",
+  "bytes": 105907
+ },
+ "pumpkin-butternut": {
+  "file": "pumpkin-butternut.jpg",
+  "title": "File:Cucurbita 2018 G1.jpg",
+  "author": "George Chernilevsky",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cucurbita_2018_G1.jpg",
+  "searchTerm": "butternut squash pumpkin",
+  "bytes": 72375
+ },
+ "peas": {
+  "file": "peas.jpg",
+  "title": "File:Green pea pods.jpg",
+  "author": "Fumikas Sagisavas",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Green_pea_pods.jpg",
+  "searchTerm": "green peas pod",
+  "bytes": 110458
+ },
+ "parsley": {
+  "file": "parsley.jpg",
+  "title": "File:Petroselinum crispum 003.JPG",
+  "author": "H. Zell",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Petroselinum_crispum_003.JPG",
+  "searchTerm": "parsley",
+  "bytes": 56225
+ },
+ "cilantro": {
+  "file": "cilantro.jpg",
+  "title": "File:Coriander Leaves.jpg",
+  "author": "Rupeshm364",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coriander_Leaves.jpg",
+  "searchTerm": "coriander leaves",
+  "bytes": 81598
+ },
+ "prewashed-bagged": {
+  "file": "prewashed-bagged.jpg",
+  "title": "File:Bagged salad mixes in a refrigerated case.jpg",
+  "author": "Tessa Bury",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bagged_salad_mixes_in_a_refrigerated_case.jpg",
+  "searchTerm": "bagged salad",
+  "bytes": 75592
+ },
+ "broccoli-stems": {
+  "file": "broccoli-stems.jpg",
+  "title": "File:Prepared broccoli stalk.jpg",
+  "author": "SaltySemanticSchmuck",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prepared_broccoli_stalk.jpg",
+  "searchTerm": "broccoli stalk",
+  "bytes": 56442
+ }
+}

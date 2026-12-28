@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Is It Kosher?</title>
+<meta name="description" content="Check kosher certification symbols: recommended, not recommended, or check needed — and who certifies it.">
+<meta name="theme-color" content="#0b3d2e" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101613" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="styles.css?v=249">
+<link rel="preload" as="script" href="app.js?v=249">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="hero">
+  <div class="hero-top">
+    <button id="menuBtn" class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mainMenu"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <div class="mark" aria-hidden="true">✓</div>
+    <!-- Hidden until app.js refreshInstall() sets the correct state:
+         web not-installed = Install app, web installed = Open app,
+         inside the installed app = stays hidden. Prevents a wrong-label
+         flash (and any flash inside the app where the CSS display-mode
+         backstop does not match, e.g. older iOS). -->
+    <button id="installBtn" class="install" type="button" hidden>Install app</button>
+  </div>
+  <h1>Is It Kosher?</h1>
+  <p class="sub">Check a kosher symbol and who certifies it</p>
+  <p id="installHint" class="install-hint" role="status" hidden></p>
+</header>
+
+<nav id="mainMenu" class="main-menu" aria-label="Menu" hidden>
+  <button type="button" class="menu-item" data-menu-tab="galleries">Symbol lists</button>
+  <button type="button" class="menu-item" data-menu-tab="agencies">Agencies list</button>
+  <button type="button" class="menu-item" id="menuHomeBtn">Check a photo (home)</button>
+  <button type="button" class="menu-item" id="menuDeleteSavedBtn">Delete saved photos</button>
+  <button type="button" class="menu-item" data-menu-section="modeB">Barcode lookup</button>
+  <button type="button" class="menu-item" data-menu-section="bulkSection">Bulk test</button>
+  <button type="button" class="menu-item" data-menu-section="slurpeeSection">Slurpee flavors</button>
+  <button type="button" class="menu-item" data-menu-section="noHechsherSection">No Hechsher Needed list</button>
+  <button type="button" class="menu-item" data-menu-section="eNumbersSection">E-numbers &amp; additives</button>
+  <button type="button" class="menu-item" data-menu-section="produceSection">Produce — insect checking</button>
+  <button type="button" class="menu-item" data-menu-section="localSection">Local kosher</button>
+  <button type="button" class="menu-item" data-menu-section="establishmentsSection">Establishments — kosher places</button>
+  <button type="button" class="menu-item" data-menu-section="resourcesSection">Resources</button>
+  <div class="menu-passover" id="menuPassoverSlot"><div class="passover-toggle"><button class="chip" id="passoverModeBtn" type="button" aria-pressed="false" onclick="togglePassoverMode()"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M8 8h.01M12 8h.01M16 8h.01M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg> Passover mode: OFF</button><span class="hint" id="passoverModeNote">Year-round verdicts only.</span></div></div>
+  <button type="button" class="menu-item" id="menuAskBtn">Ask a rabbi</button>
+  <p class="hint beta-notice menu-beta" id="betaTrainingNotice">Beta: photos you check help improve recognition. <a href="#" onclick="turnOffTraining();return false">Turn off</a></p>
+</nav>
+<!-- Tabs stay in DOM for switchTab/roving-tabindex logic; navigation is
+     via the hamburger menu above (Sholom video feedback Dec 20). -->
+<nav class="tabs" role="tablist" aria-label="Sections" hidden>
+  <button role="tab" type="button" id="tab-btn-scan" data-tab="scan" aria-selected="true" aria-controls="tab-scan" tabindex="0">Check photo</button>
+  <button role="tab" type="button" id="tab-btn-agencies" data-tab="agencies" aria-selected="false" aria-controls="tab-agencies" tabindex="-1">Agencies</button>
+  <button role="tab" type="button" id="tab-btn-galleries" data-tab="galleries" aria-selected="false" aria-controls="tab-galleries" tabindex="-1">Galleries</button>
+</nav>
+
+<main id="main" tabindex="-1">
+  <!-- SCAN -->
+  <section id="tab-scan" class="panel" role="tabpanel" aria-labelledby="tab-btn-scan">
+    <p class="meta" id="historyQueueNote" role="status"></p>
+
+    <p class="status" id="captureStatus" role="status" aria-live="polite"></p>
+    <div id="savedResultOffer" hidden></div>
+    <!-- Camera-handoff recovery (Dec 21 low-memory kill): shown only
+         when a photo did not come back. Gallery first, prominent —
+         the taken photo may already be in the gallery. Labels point
+         at the real inputs; app.js retargets them per entry point
+         (package / seal / barcode / alcohol / bulk). -->
+    <div class="capture-recovery" id="captureRecovery" hidden>
+      <label class="big-btn primary" id="captureRecoveryGallery" for="uploadInput" tabindex="0" role="button">Choose that photo from gallery</label>
+      <label class="big-btn" id="captureRecoveryRetake" for="cameraInput" tabindex="0" role="button">Take picture again</label>
+      <button class="big-btn" type="button" id="captureRecoveryInApp">Take picture in app</button>
+    </div>
+    <p class="hint update-notice" id="updateNotice" role="status" hidden></p>
+    <div class="scan-methods" id="captureMethods">
+      <div class="card method hero-method" aria-labelledby="foodPackageTitle">
+        <div class="mode-summary food-head">
+          <span class="mode-summary-text"><h2 class="mode-title food-title" id="foodPackageTitle">Food package</h2><span class="mode-sub">Photo of the package</span></span>
+          <button class="more-choices-btn" type="button" id="foodMoreBtn" aria-expanded="false" aria-controls="foodPackageChoices" aria-label="More food package choices: symbol close-up, barcode lookup, both, bulk test"><span class="row-chevron" aria-hidden="true"></span></button>
+        </div>
+        <!-- Explicit choices (Sholom Dec 20 10:31 PM): on his Android
+             phone the single no-capture input opened only the gallery,
+             never the camera. So: Take picture = capture="environment"
+             (native camera), Choose from gallery = no capture. Both
+             route into the same package check. -->
+        <div class="photo-choices">
+          <label class="big-btn primary" id="takePictureBtn"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Take picture
+            <input id="cameraInput" type="file" accept="image/*" capture="environment" class="visually-hidden-file" aria-label="Take picture of food package">
+          </label>
+          <label class="big-btn" id="chooseGalleryBtn"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="m5 17 4.5-4.5 3 3L17 11l2 2"/></svg>Choose from gallery
+            <input id="uploadInput" type="file" accept="image/*" class="visually-hidden-file" aria-label="Choose food package photo from gallery">
+          </label>
+        </div>
+        <div class="food-choices" id="foodPackageChoices" hidden>
+          <button class="big-btn" type="button" data-food-option="seal">Symbol close-up</button>
+          <button class="big-btn" type="button" data-food-option="barcode">Barcode lookup</button>
+          <button class="big-btn" type="button" data-food-option="both">Both — barcode, then seal</button>
+          <button class="big-btn" type="button" data-food-option="bulk">Bulk test — up to 20 photos</button>
+        </div>
+      </div>
+    </div>
+    <details class="card method mode-row secondary-section" id="modeB" hidden>
+        <summary class="mode-summary"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5v14M8 5v14M11 5v14M15 5v14M18 5v14M21 5v14"/></svg><span class="mode-summary-text"><span class="mode-title">Barcode lookup / symbol close-up</span><span class="mode-sub">If the package photo was not conclusive</span></span><span class="row-chevron" aria-hidden="true"></span></summary>
+        <div class="mode-body">
+        <p class="hint"><strong>Symbol close-up</strong> first if the seal was not identified. <strong>Barcode</strong> adds exact product context. Together: one result — the symbol verdict governs.</p>
+        <div class="modeb-step-row">
+          <p class="modeb-step" id="sealStep"><span class="step-circle" aria-hidden="true"></span>Symbol close-up <span class="step-state"></span></p>
+          <div class="step-actions">
+            <label class="step-btn primary" id="takeSealPictureBtn">Take symbol picture
+              <input id="sealCaptureInput" type="file" accept="image/*" capture="environment" class="visually-hidden-file" aria-label="Take symbol picture">
+            </label>
+            <label class="step-btn" id="chooseSealPictureBtn">Choose symbol from gallery
+              <input id="sealInput" type="file" accept="image/*" class="visually-hidden-file" aria-label="Choose symbol photo from gallery">
+            </label><button class="inapp-camera-link" type="button" id="sealInAppBtn">In-app camera with guide box</button><span class="hint">Keep the symbol in the small middle box; move closer instead of zooming a lot.</span>
+          </div>
+        </div>
+        <div class="modeb-step-row">
+          <p class="modeb-step" id="barcodeStep"><span class="step-circle" aria-hidden="true"></span>Barcode <span class="step-state">Optional</span></p>
+          <div class="step-actions">
+            <label class="step-btn primary" id="takeBarcodePictureBtn">Take barcode picture
+              <input id="barcodeCaptureInput" type="file" accept="image/*" capture="environment" class="visually-hidden-file" aria-label="Take barcode picture">
+            </label>
+            <label class="step-btn" id="chooseBarcodePictureBtn">Choose barcode from gallery
+              <input id="barcodeInput" type="file" accept="image/*" class="visually-hidden-file" aria-label="Choose barcode photo from gallery">
+            </label><button class="inapp-camera-link" type="button" id="barcodeInAppBtn">In-app guide</button>
+          </div>
+        </div>
+        </div>
+    </details>
+    <details class="card method bulk-card mode-row secondary-section" id="bulkSection" hidden>
+      <summary class="mode-summary"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 7V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2"/></svg><span class="mode-summary-text"><span class="mode-title">Bulk test</span><span class="mode-sub">Check up to 20 photos — one at a time, results as they finish</span></span><span class="row-chevron" aria-hidden="true"></span></summary>
+      <div class="mode-body">
+      <label class="big-btn"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 16V5m0 0-4 4m4-4 4 4"/><path d="M4 20h16"/></svg>Choose up to 20 from gallery
+        <input id="bulkInput" type="file" accept="image/*" multiple class="visually-hidden-file" aria-label="Choose up to 20 photos from gallery">
+      </label>
+      </div>
+    </details>
+    <!-- Alcohol list check: collapsed, data lazy-loaded by alcohol.js
+         only when used (cRc + STAR-K). Slurpee is link-only for now
+         (Sholom, Dec 20): no in-app search/photo check until the basics
+         are solid; the internal Slurpee data/matcher stay in the build
+         for a future return, but nothing user-facing reads them. -->
+    <!-- Alcohol (Sholom Dec 20 10:31 PM): direct picture buttons on
+         the homepage, same explicit camera/gallery split as the
+         package card, routing to the alcohol label check. The arrow
+         is its own button opening the typed-search choices; the
+         picture buttons are outside it and never toggle the choices. -->
+    <section class="card method drink-section mode-row alcohol-home" id="alcoholSection" aria-labelledby="alcoholTitle">
+      <div class="mode-summary alcohol-head">
+        <svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3h10v5a5 5 0 0 1-10 0z"/><path d="M12 13v7M8 21h8"/></svg>
+        <span class="mode-summary-text"><h2 class="mode-title" id="alcoholTitle">Alcohol</h2><span class="mode-sub">Picture of the bottle label</span></span>
+        <button class="more-choices-btn" type="button" id="alcoholMoreBtn" aria-expanded="false" aria-controls="alcoholChoices" aria-label="More alcohol choices: type brand and version"><span class="row-chevron" aria-hidden="true"></span></button>
+      </div>
+      <div class="photo-choices alcohol-photo-choices">
+        <label class="big-btn primary" id="takeAlcoholPictureBtn"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Take picture
+          <input id="alcoholCameraPhoto" type="file" accept="image/*" capture="environment" class="visually-hidden-file" aria-label="Take picture of alcohol bottle label">
+        </label>
+        <label class="big-btn" id="chooseAlcoholPictureBtn"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="m5 17 4.5-4.5 3 3L17 11l2 2"/></svg>Choose from gallery
+          <input id="alcoholPhoto" type="file" accept="image/*" class="visually-hidden-file" aria-label="Choose alcohol bottle label photo from gallery">
+        </label>
+      </div>
+      <p class="status alcohol-home-status" id="alcoholStatus" role="status" aria-live="polite"></p>
+      <div id="alcoholResult"></div>
+      <div class="mode-body alcohol-choices" id="alcoholChoices" hidden>
+      <p class="hint">cRc + STAR-K lists — type brand + version.</p>
+      <p class="result-warning" id="alcoholPassoverNotice" hidden><strong>Passover mode:</strong> the year-round alcohol list does not apply for Pesach — check the Pesach list or ask a rabbi.</p>
+      <input id="alcoholSearch" class="search" type="search" aria-label="Alcohol brand and version" placeholder="e.g. Blue Moon Belgian White" autocomplete="off" dir="auto">
+      <input id="alcoholSymbol" class="search" type="search" aria-label="Symbol on the bottle, if any" placeholder="Symbol on the bottle, if any (e.g. OU, circled K)" autocomplete="off" dir="auto">
+      <button class="big-btn primary" type="button" id="alcoholSearchBtn">Check alcohol list</button>
+      </div>
+    </section>
+    <details class="card method drink-section mode-row secondary-section" id="slurpeeSection" hidden>
+      <summary class="mode-summary"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 8h12l-1.5 12h-9z"/><path d="M5 8h14M13 8l2-5"/></svg><span class="mode-summary-text"><span class="mode-title">Slurpee flavors</span><span class="mode-sub">cRc flavor list</span></span><span class="row-chevron" aria-hidden="true"></span></summary>
+      <div class="mode-body">
+      <p class="hint">For now, check flavors directly on the cRc list (US 7-Eleven flavors; accurate until Dec 31, 2026 — after that date, check the cRc page for the current list).</p>
+      <a class="big-btn primary" href="https://consumer.crckosher.org/consumer/slurpee/" target="_blank" rel="noopener noreferrer">Open cRc Slurpee list</a>
+      <p class="meta">The list approves flavors, not the store or machine — verify the flavor-box hechsher where possible.</p>
+      </div>
+    </details>
+    <!-- No Hechsher Needed list (v140, Sholom Dec 20): browsable,
+         searchable, source-tagged list. Data/logic: no-hechsher.js,
+         shared with the barcode classifier. -->
+    <details class="card method mode-row secondary-section" id="noHechsherSection" hidden>
+      <summary class="mode-summary"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3c3 4 6 7.2 6 10.2A6 6 0 0 1 6 13.2C6 10.2 9 7 12 3z"/></svg><span class="mode-summary-text"><span class="mode-title">No Hechsher Needed list</span><span class="mode-sub">Plain foods, water &amp; produce list</span></span><span class="row-chevron" aria-hidden="true"></span></summary>
+      <div class="mode-body">
+      <p class="hint">Plain product <strong>types</strong> that usually need no certification — e.g. unflavored bottled water and fresh produce outside Israel. Conditions matter: plain/unflavored, additive-free, not from Israel, year-round only (not Pesach). Each item names its source.</p>
+      <input id="noHechsherSearch" class="search" type="search" aria-label="Search foods that usually need no hechsher" placeholder="Search e.g. bottled water, rice, honey…" autocomplete="off" dir="auto" enterkeyhint="search">
+      <p class="status" id="noHechsherMeta" role="status" aria-live="polite"></p>
+      <div id="noHechsherList"></div>
+      </div>
+    </details>
+
+    <!-- E-numbers / additives guide (pre-publish Dec 21): sourced,
+         searchable, display-only. Data/logic: e-numbers.js, lazy. -->
+    <details class="card method mode-row secondary-section" id="eNumbersSection" hidden>
+      <summary class="mode-summary"><span class="mode-summary-text"><span class="mode-title">E-numbers &amp; additives</span><span class="mode-sub">What KLBD, OU, STAR-K and cRc say</span></span><span class="row-chevron" aria-hidden="true"></span></summary>
+      <div class="mode-body">
+      <p class="hint">Flagged additives, with each source’s status, date and link. <strong>Not in this guide does not mean kosher, and does not mean not kosher.</strong> A reliable symbol governs; ingredients alone cannot settle source, equipment or supervision. Year-round only, not Pesach.</p>
+      <input id="eNumbersSearch" class="search" type="search" aria-label="Search E-numbers and additives" placeholder="Search e.g. E471, carmine, glycerin…" autocomplete="off" dir="auto" enterkeyhint="search">
+      <p class="status" id="eNumbersMeta" role="status" aria-live="polite"></p>
+      <div id="eNumbersList"></div>
+      </div>
+    </details>
+
+    <!-- Produce insect-checking (v143, Sholom Dec 20): searchable
+         picture index is the primary UX. Photo identification is
+         NOT offered: it has not proven reliable on lookalikes
+         (parsley/cilantro, lettuces, berries), so search/tap a
+         picture instead. Data/guidance: produce.js, source-backed
+         per item, agency differences shown. -->
+    <details class="card method mode-row secondary-section" id="produceSection" hidden>
+      <summary class="mode-summary"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21c-4 0-7-3-7-8 0-4 3-8 7-10 4 2 7 6 7 10 0 5-3 8-7 8z"/><path d="M12 21V9"/></svg><span class="mode-summary-text"><span class="mode-title">Produce — insect checking</span><span class="mode-sub">Search or tap a picture</span></span><span class="row-chevron" aria-hidden="true"></span></summary>
+      <div class="mode-body">
+      <p class="hint">Fresh produce outside Israel needs no hechsher, but many types need insect checking. Sources and disagreements shown.</p>
+      <input id="produceSearch" class="search" type="search" aria-label="Search produce by name" placeholder="Search e.g. scallions, cilantro, romaine…" autocomplete="off" dir="auto" enterkeyhint="search">
+      <div class="chips" id="produceCatChips" role="group" aria-label="Filter by checking category">
+        <button class="chip on" type="button" aria-pressed="true" data-produce-cat="all">All</button>
+        <button class="chip" type="button" aria-pressed="false" data-produce-cat="must">Must check</button>
+        <button class="chip" type="button" aria-pressed="false" data-produce-cat="depends">Check depends</button>
+        <button class="chip" type="button" aria-pressed="false" data-produce-cat="none">Generally no check</button>
+      </div>
+      <p class="status" id="produceMeta" role="status" aria-live="polite"></p>
+      <div id="produceDetail"></div>
+      <div id="produceGrid" class="produce-grid"></div>
+      <p class="hint">No photo ID yet — lookalikes (parsley/cilantro) are not reliable enough. A photo cannot show produce is insect-free.</p>
+      </div>
+    </details>
+
+    <!-- Local kosher (v152, Sholom Dec 21): location on tap only,
+         coordinates stay on device; or search a destination. -->
+    <details class="card method mode-row secondary-section" id="localSection" hidden>
+      <summary class="mode-summary"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="mode-summary-text"><span class="mode-title">Local kosher</span><span class="mode-sub">Near you, or a destination</span></span><span class="row-chevron" aria-hidden="true"></span></summary>
+      <div class="mode-body">
+      <button class="big-btn primary" type="button" id="localGeoBtn">Use my location</button>
+      <p class="status" id="localStatus" role="status" aria-live="polite"></p>
+      <input id="localQuery" class="search" type="search" list="localPlaces" aria-label="Destination: city or country" placeholder="Destination e.g. Cabo, Jerusalem, London" autocomplete="off" dir="auto" enterkeyhint="search">
+      <datalist id="localPlaces"></datalist>
+      <button class="big-btn" type="button" id="localGoBtn">Search destination</button>
+      <div class="est-filters">
+        <label>Type <select id="localType"><option value="">All types</option><option value="restaurant">Restaurant</option><option value="cafe">Cafe</option><option value="grocery">Grocery</option><option value="caterer">Caterer</option><option value="bakery">Bakery</option><option value="hotel">Hotel / events</option></select></label>
+        <label>Meat/dairy <select id="localMd"><option value="">Any</option><option value="meat">Meat</option><option value="dairy">Dairy</option><option value="pareve">Pareve</option></select></label>
+        <label>Radius <select id="localRadius"><option value="1">1 mile</option><option value="5">5 miles</option><option value="10" selected>10 miles</option><option value="25">25 miles</option><option value="50">50 miles</option></select></label>
+        <label>Status <select id="localColor"><option value="">All</option><option value="green">✓ Certified current</option><option value="yellow">? Not verified</option><option value="red">✕ Not certified</option></select></label>
+        <label>Sort <select id="localSort"><option value="distance">Nearest first</option><option value="green">✓ first</option></select></label>
+      </div>
+      <details class="research-how"><summary>How it works</summary>
+      <p class="hint">Location is asked only when you tap “Use my location”, and your coordinates stay on this device — nearby places are sorted here, nothing is sent to our server. Coverage is partial: not found here does not mean not kosher, or that no kosher options exist there. Verify the current certificate on site.</p>
+      <p class="hint"><span class="tl tl-green">✓</span> Certified — current certificate verified (expiry ahead, or agency current listing checked Dec 21, 2026) under a named certifier. <span class="tl tl-yellow">?</span> Listed, but current certification not verified — call to ask. <span class="tl tl-red">✕</span> Known not certified, with a source: kosher-style (does not claim kosher), decertified, certificate expired, or reported closed. A place missing from our data is never shown red. Distances are approximate (city-level) unless an exact address location is recorded.</p></details>
+      <div id="localResults"></div>
+      </div>
+    </details>
+    <!-- Establishments (v143, Sholom Dec 20): seed dataset from
+         official agency pages only, partial coverage stated.
+         Every fact shows its source link. -->
+    <details class="card method mode-row secondary-section" id="establishmentsSection" hidden>
+      <summary class="mode-summary"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg><span class="mode-summary-text"><span class="mode-title">Establishments — kosher places</span><span class="mode-sub">Restaurants, groceries, bakeries, caterers</span></span><span class="row-chevron" aria-hidden="true"></span></summary>
+      <div class="mode-body">
+      <p class="hint">From official agency lists; source link on every result. Coverage is partial — not found here does <strong>not</strong> mean not kosher. Branch-specific: verify the current certificate on site.</p>
+      <input id="estQuery" class="search" type="search" aria-label="Search by business name" placeholder="Business name e.g. pizza, bagels…" autocomplete="off" dir="auto" enterkeyhint="search">
+      <input id="estLocation" class="search" type="search" aria-label="Location: city, state, ZIP or country" placeholder="City / state / ZIP / country e.g. Chicago, TX, Seattle" autocomplete="off" dir="auto" enterkeyhint="search">
+      <button class="big-btn" type="button" id="estGeoBtn">Use my location</button>
+      <p class="status" id="estGeoStatus" role="status" aria-live="polite"></p>
+      <div class="est-filters">
+        <label>Type <select id="estType"><option value="">All types</option><option value="restaurant">Restaurant</option><option value="grocery">Grocery</option><option value="caterer">Caterer</option><option value="bakery">Bakery</option><option value="hotel">Hotel / events</option></select></label>
+        <label>Meat/dairy <select id="estMd"><option value="">Any</option><option value="meat">Meat</option><option value="dairy">Dairy</option><option value="pareve">Pareve</option></select></label>
+        <label>Certifier <select id="estCertifier"><option value="">Any certifier</option><option value="cRc">cRc</option><option value="Dallas Kosher">Dallas Kosher</option><option value="Seattle Vaad">Seattle Vaad</option></select></label>
+      </div>
+      <p class="status" id="estMeta" role="status" aria-live="polite"></p>
+      <div id="estResults"></div>
+      </div>
+    </details>
+    <!-- Resources (v137, Sholom Dec 20): source links the app's data
+         comes from, with scope/date notes. Identification vs approval
+         kept explicit; status can change, check the source. -->
+    <details class="card method mode-row secondary-section" id="resourcesSection" hidden>
+      <summary class="mode-summary"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span class="mode-summary-text"><span class="mode-title">Resources</span><span class="mode-sub">Source lists &amp; learn more</span></span><span class="row-chevron" aria-hidden="true"></span></summary>
+      <div class="mode-body">
+      <p class="hint">Sources for this app’s answers. Status can change — check the source; ask your rabbi for a final ruling.</p>
+      <input id="resourceSearch" class="search" type="search" aria-label="Search agency resources" placeholder="Search resources e.g. OU, France, alerts, yoshon…" autocomplete="off" dir="auto" enterkeyhint="search">
+      <p class="status" id="resourceSearchMeta" role="status" aria-live="polite"></p>
+      <div id="resourcesLazy"><p class="hint">Loading resources…</p></div>
+      </div>
+    </details>
+    <!-- Passover toggle de-emphasized (v114 candidate): below capture
+         methods, small text-button; ON state stays clearly visible. -->
+    <section id="bulkPanel" hidden>
+      <div class="modeb-head"><h3>Bulk results</h3>
+      <button id="bulkCancel" class="chip" type="button" hidden>Stop batch</button></div>
+      <p id="bulkTrimNotice" class="bulk-trim-notice" role="alert" hidden></p>
+      <p id="bulkProgress" class="status" role="status"></p>
+      <div class="bulk-bar" role="progressbar" aria-label="Batch progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="bulkBarFill"></div></div>
+      <div id="bulkResults"></div>
+    </section>
+    <section id="modeBPanel" hidden>
+      <div class="modeb-head"><h3>Barcode + symbol result</h3>
+      <button id="modeBClear" class="chip" type="button">Start over</button></div>
+      <p id="modeBStatus" class="status" role="status"></p>
+      <div id="modeBPreview"></div>
+      <div id="modeBResults"></div>
+    </section>
+    <div id="cameraOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="cameraTitle" aria-describedby="cameraHint">
+      <div class="camera-box">
+        <h3 id="cameraTitle">Frame the symbol</h3>
+        <p class="hint" id="cameraHint">Put the symbol in the small middle box. Move closer instead of zooming. Hold steady, avoid glare.</p>
+        <div class="camera-stage" id="cameraStage" aria-label="Camera preview. Tap to focus, double-tap to capture, pinch to zoom.">
+          <video id="cameraVideo" autoplay playsinline muted></video>
+          <div id="cameraFrame" class="camera-frame seal-frame" aria-hidden="true"><span></span><span class="camera-frame-label">Symbol in the small box</span></div>
+          <div id="cameraFocusRing" class="camera-focus-ring" hidden aria-hidden="true"></div>
+        </div>
+        <p class="hint camera-tap-hint">Tap the symbol to focus · double-tap to capture · pinch to zoom</p>
+        <div class="camera-controls">
+          <label class="camera-lens-label" for="cameraLensSelect">Lens</label>
+          <select id="cameraLensSelect" aria-label="Camera lens"></select>
+          <button id="cameraTorchBtn" class="chip" type="button" aria-pressed="false" disabled>Torch</button>
+        </div>
+        <div class="camera-zoom">
+          <button id="cameraZoomOutBtn" class="chip" type="button" aria-label="Zoom out" disabled>−</button>
+          <input id="cameraZoomSlider" type="range" min="1" max="1" step="0.1" value="1" aria-label="Camera zoom" disabled>
+          <button id="cameraZoomInBtn" class="chip" type="button" aria-label="Zoom in" disabled>+</button>
+          <output id="cameraZoomValue" for="cameraZoomSlider">1.0×</output>
+        </div>
+        <p class="status camera-controls-status" id="cameraControlsStatus" role="status" aria-live="polite"></p>
+        <div class="camera-actions">
+          <button id="cameraCaptureBtn" class="big-btn primary camera-shutter" type="button" aria-label="Take picture" aria-disabled="true">Opening camera…</button>
+          <button id="cameraCancelBtn" class="big-btn" type="button">Cancel</button>
+        </div>
+        <button id="cameraFallbackBtn" class="big-btn" type="button" hidden>Use phone camera app instead</button>
+        <p class="hint camera-footnote">Photo is taken inside the app, so it cannot get lost switching apps. No camera permission? Cancel and use Choose from gallery, or tap Use phone camera app instead.</p>
+      </div>
+    </div>
+    <div id="cropOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="cropTitle" aria-describedby="cropHint">
+      <div class="camera-box crop-box">
+        <h3 id="cropTitle">Select the symbol area</h3>
+        <p class="hint" id="cropHint">Whole photo shown. Pinch or tap + to zoom in, drag the photo to look around, then frame the exact symbol.</p>
+        <div class="crop-stage" id="cropStage">
+          <div class="crop-content" id="cropContent">
+            <img id="cropImg" alt="Your photo for cropping" draggable="false" decoding="async">
+            <div id="cropFrame" class="crop-frame" tabindex="0" aria-label="Crop frame. Drag to move, drag corners to resize. Pinch or plus and minus buttons zoom the whole photo. Keyboard: arrow keys move, Shift plus arrow keys resize, plus and minus zoom, 0 shows whole photo.">
+              <span class="crop-handle" data-handle="nw"></span><span class="crop-handle" data-handle="n"></span><span class="crop-handle" data-handle="ne"></span>
+              <span class="crop-handle" data-handle="w"></span><span class="crop-handle" data-handle="e"></span>
+              <span class="crop-handle" data-handle="sw"></span><span class="crop-handle" data-handle="s"></span><span class="crop-handle" data-handle="se"></span>
+            </div>
+          </div>
+        </div>
+        <div class="crop-zoom-bar" role="group" aria-label="Zoom the whole photo">
+          <button id="cropZoomOutBtn" class="big-btn" type="button" aria-label="Zoom out">−</button>
+          <output id="cropZoomValue" aria-live="polite">100%</output>
+          <button id="cropZoomInBtn" class="big-btn" type="button" aria-label="Zoom in">+</button>
+          <button id="cropZoomResetBtn" class="big-btn" type="button">Whole photo</button>
+        </div>
+        <p class="status" id="cropStatus" role="status" aria-live="polite"></p>
+        <button id="cropRotateBtn" class="big-btn crop-wide-btn" type="button"><span aria-hidden="true">⟳</span> Rotate 90°</button>
+        <button id="cropEnlargeBtn" class="big-btn crop-wide-btn" type="button" aria-pressed="false"><span aria-hidden="true">⤢</span> Enlarge selected area</button>
+        <div class="camera-actions">
+          <button id="cropCancelBtn" class="big-btn" type="button">Cancel</button>
+          <button id="cropScanBtn" class="big-btn primary" type="button">Check symbol</button>
+        </div>
+      </div>
+    </div>
+    
+    <div id="photoWrap" hidden>
+      <button id="scanAnother" class="chip scan-another" type="button" hidden><span aria-hidden="true">↺</span> Check another photo</button>
+      <div class="photo-preview-wrap"><img id="photoPreview" alt="Your photo of the kosher symbol" decoding="async"><button class="magnify-btn" id="photoMagnifyBtn" type="button" data-crop-action="symbol" aria-label="Zoom in and crop to the exact symbol" title="Zoom in and crop to the exact symbol" onclick="openMagnifyCrop(this)"><span class="magnify-icon" aria-hidden="true"></span></button></div>
+      <p id="ocrStatus" class="status" role="status"></p>
+      <div id="ocrResults"></div>
+    </div>
+
+    <div id="scanResult"></div>
+  </section>
+
+
+  <!-- AGENCIES -->
+  <section id="tab-agencies" class="panel" role="tabpanel" aria-labelledby="tab-btn-agencies" hidden>
+    <h2>All kosher agencies</h2>
+    <button class="big-btn cross-link" type="button" data-goto-tab="galleries">Symbol lists — seal pictures by source</button>
+    <p class="lede" id="agenciesMeta">Loading…</p>
+    <p class="hint"><strong>Kept separate:</strong> agencies where we have an actual seal image, and agencies where we only have the name and text information. A name-only entry has no seal picture to compare — do not treat its text description as the seal.</p>
+    <div class="chips" id="agencyImageChips" role="group" aria-label="Filter by seal image">
+      <button class="chip on" type="button" aria-pressed="true" data-agency-image="all">All agencies</button>
+      <button class="chip" type="button" aria-pressed="false" data-agency-image="seal">With seal image</button>
+      <button class="chip" type="button" aria-pressed="false" data-agency-image="name-only">Name &amp; info only</button>
+    </div>
+    <input id="agencySearch" class="search" type="search" aria-label="Search agencies by name, city or symbol" placeholder="Agency, city or symbol" autocomplete="off" dir="auto">
+    <p id="agencyCount" class="status" role="status" aria-live="polite"></p>
+    <div id="agencyResult"></div>
+    <div id="agencyResults" class="agency-list"></div>
+    <section id="notOnCrcSection" class="not-on-crc"></section>
+  </section>
+  <!-- GALLERIES -->
+  <section id="tab-galleries" class="panel" role="tabpanel" aria-labelledby="tab-btn-galleries" hidden>
+    <h2>Symbol galleries</h2>
+    <button class="big-btn primary cross-link" type="button" data-goto-tab="agencies">Full agencies list — including name-only agencies</button>
+    <p class="lede">Seal images only, grouped by source and scope — cRc, additional/Kosharot-recommended, and not-recommended. Agencies with no seal image are under Agencies/search, not here. Tap a tile for details and limits.</p>
+    <div class="chips" id="galleryChips">
+      <button class="chip on" type="button" aria-pressed="true" data-gallery="crc">cRc recommended symbols</button>
+      <button class="chip" type="button" aria-pressed="false" data-gallery="group">Additional recommended symbols</button>
+      <button class="chip" type="button" aria-pressed="false" data-gallery="kosharot">Kosharot-recommended symbols</button>
+      <button class="chip" type="button" aria-pressed="false" data-gallery="not-recommended">Symbols not recommended</button>
+      <button class="chip" type="button" aria-pressed="false" data-gallery="unknown">All other symbols — no ruling yet</button>
+    </div>
+    <input id="gallerySearch" class="search" type="search" aria-label="Filter symbols in this gallery" placeholder="Filter symbols" autocomplete="off" dir="auto">
+    <p class="hint" id="galleryMeta" role="status" aria-live="polite"></p>
+    <div id="galleryDetail"></div>
+    <div id="galleryGrid" class="symbol-grid gallery-grid"></div>
+  </section>
+</main>
+<p id="a11yAnnouncer" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
+<!-- Paste/drop audit Dec 19: shown only while a file drag is over the
+     page (body.file-dragging, app.js). aria-hidden + pointer-events:none
+     in CSS: it must never block the drop or be read as content. -->
+<div id="dropOverlay" aria-hidden="true"><span>Drop photo(s) to check</span></div>
+
+<footer>
+  <details class="footer-note"><summary>Status can change — ask your rabbi.</summary>
+  <p>Check the symbol on the package. Agency information includes the Chicago Rabbinical Council (cRc) acceptable-agencies list and, where a card names them, other sources (e.g. Kosharot, STAR-K liquor list, rulings on record); an agency not on the cRc list is not thereby substandard. A Check needed or symbol-picker result means the app could not confirm — it is not a ruling that the product is not kosher. Data as of: cRc agencies checked Dec 13, 2026 · Kosharot checked Dec 16, 2026 · Chief Rabbinate recognized-for-import list Aug 2026 (approved/recognized for import; restrictions apply) · COR symbol card and Seattle Vaad approved symbols checked Dec 20, 2026 · KA Australia approved agencies (page undated, checked Dec 20, 2026) · Kansas City Vaad recommended symbols 2018 · cRc alcohol list accurate until Dec 31, 2026 (after that date, check the cRc page for the current list) · Slurpee flavors link to the cRc list (accurate until Dec 31, 2026 — after that date, check the cRc page for the current list) · STAR-K liquor list extracted Dec 18, 2026, rechecked Dec 20, 2026.</p></details>
+<p class="meta">Is It Kosher? app v249</p></footer>
+
+<!-- v166: alcohol.js / no-hechsher.js / bulk.js are lazy-loaded by
+     app.js on first use (section open, photo return, paste/drop/share
+     bulk) — 154KB of parse/heap the home screen and the camera
+     handoff no longer carry. history.js lazy since v173 (menu open /
+     first recorded scan / picker update / recheck; SW lazy
+     precache keeps it offline).
+     produce.js / establishments.js / local.js likewise lazy (Dec 21).
+     ws4 v178: match.js / share.js lazy too — loaded when a photo
+     lands, a search tab/section opens, a share button is tapped, or
+     a share-target arrival lands (?shared=); SW lazy precache keeps
+     the first lazy load working offline. -->
+<!-- Barcode identity layer (v160 prep): flag DEFAULT OFF. When off,
+     barcode-identity.js/barcode-client.js are never loaded and the
+     existing direct Open Food Facts flow runs unchanged. Flip only
+     with server env BARCODE_PROXY_ENABLED=true + Sholom go. -->
+<script>window.BARCODE_IDENTITY_ENABLED = false;</script>
+<script defer src="app.js?v=249"></script>
+</body>
+</html>

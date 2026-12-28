@@ -1,0 +1,3529 @@
+{
+ "meta": {
+  "source": "Community WhatsApp group answers",
+  "imported": "2026-12-13",
+  "count": 313,
+  "concerns": [
+   {
+    "label": "Pas Yisroel",
+    "count": 40
+   },
+   {
+    "label": "Cholov Yisroel",
+    "count": 12
+   },
+   {
+    "label": "Bishul Yisroel",
+    "count": 6
+   },
+   {
+    "label": "Yoshon",
+    "count": 1
+   },
+   {
+    "label": "Insect checking",
+    "count": 3
+   },
+   {
+    "label": "Wine / mevushal",
+    "count": 8
+   },
+   {
+    "label": "Whisky / sherry casks",
+    "count": 10
+   },
+   {
+    "label": "Pareve / dairy status",
+    "count": 29
+   },
+   {
+    "label": "Pesach",
+    "count": 14
+   },
+   {
+    "label": "Hechsher reliability",
+    "count": 56
+   },
+   {
+    "label": "Anash standard",
+    "count": 4
+   },
+   {
+    "label": "Check package / date",
+    "count": 3
+   }
+  ]
+ },
+ "answers": [
+  {
+   "id": "a001",
+   "date": "Dec 2026",
+   "product": "Recanati Yasmin Red wine",
+   "verdict": "recommended",
+   "category": "Drinks",
+   "agency": "Orthodox Union",
+   "note": "Company and wine considered fine for Anash standard; OU-P on label.",
+   "concerns": [
+    "Wine / mevushal",
+    "Anash standard"
+   ]
+  },
+  {
+   "id": "a002",
+   "date": "Dec 2026",
+   "product": "Macallan whisky (sherry cask varieties)",
+   "verdict": "not-recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "All varieties were described as aged in sherry casks and not recommended.",
+   "concerns": [
+    "Whisky / sherry casks"
+   ]
+  },
+  {
+   "id": "a003",
+   "date": "Dec 2026",
+   "product": "Nescafé Gold Espresso Decaf instant coffee",
+   "verdict": "recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "Decaf instant coffee does not need a hechsher.",
+   "concerns": []
+  },
+  {
+   "id": "a004",
+   "date": "Dec 2026",
+   "product": "Lilly's Baking Company Chocolate Babka loaves (Costco)",
+   "verdict": "recommended",
+   "category": "Bakery",
+   "agency": "",
+   "note": "Pas Yisroel.",
+   "concerns": [
+    "Pas Yisroel"
+   ]
+  },
+  {
+   "id": "a005",
+   "date": "Dec 2026",
+   "product": "Lotus Biscoff biscuits",
+   "verdict": "recommended",
+   "category": "Snacks",
+   "agency": "",
+   "note": "Hechsher on package is acceptable for this product; pareve.",
+   "concerns": [
+    "Pareve / dairy status"
+   ]
+  },
+  {
+   "id": "a006",
+   "date": "Nov 2026",
+   "product": "Especias del Sol salt flakes and black pepper mills",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Fine without hashgacha.",
+   "concerns": []
+  },
+  {
+   "id": "a007",
+   "date": "Nov 2026",
+   "product": "Old Tyme Potato Rolls (sandwich)",
+   "verdict": "recommended",
+   "category": "Bakery",
+   "agency": "",
+   "note": "Pas Yisroel; Schmidt/H&S products are pas Yisroel except English muffins.",
+   "concerns": [
+    "Pas Yisroel",
+    "Check package / date"
+   ]
+  },
+  {
+   "id": "a008",
+   "date": "Nov 2026",
+   "product": "Sour Punch Filled Straws candy",
+   "verdict": "recommended",
+   "category": "Snacks",
+   "agency": "",
+   "note": "Okay.",
+   "concerns": []
+  },
+  {
+   "id": "a009",
+   "date": "Nov 2026",
+   "product": "Lotus cookies (US, served on Delta, KLBD)",
+   "verdict": "recommended",
+   "category": "Bakery",
+   "agency": "KLBD - London Beis Din",
+   "note": "Kosher certification was described as good, but the cookies are not pas Yisroel.",
+   "concerns": [
+    "Pas Yisroel"
+   ]
+  },
+  {
+   "id": "a010",
+   "date": "Nov 2026",
+   "product": "Mentos",
+   "verdict": "recommended",
+   "category": "Snacks",
+   "agency": "",
+   "note": "Stated to be fine, with an earlier status unchanged.",
+   "concerns": []
+  },
+  {
+   "id": "a011",
+   "date": "Nov 2026",
+   "product": "Chug Chasam Sofer hechsher",
+   "verdict": "not-recommended",
+   "category": "Other",
+   "agency": "",
+   "note": "Not recommended; the Dutch chief rabbinate was described as having no responsible rabbi for certification.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a012",
+   "date": "Nov 2026",
+   "product": "Botan Calrose rice",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Fine for this product.",
+   "concerns": []
+  },
+  {
+   "id": "a013",
+   "date": "Nov 2026",
+   "product": "We Just Bee Manuka Honey",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Hechsher shown is not recommended, but manuka honey does not need hashgacha.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a014",
+   "date": "Nov 2026",
+   "product": "Dover Tov hechsher",
+   "verdict": "recommended",
+   "category": "Other",
+   "agency": "",
+   "note": "Described as a reliable hechsher; details of what is certified should be checked with the certifying rabbi.",
+   "concerns": []
+  },
+  {
+   "id": "a015",
+   "date": "Nov 2026",
+   "product": "Plain frozen mango (Walmart)",
+   "verdict": "recommended",
+   "category": "Produce",
+   "agency": "",
+   "note": "No hechsher needed for plain frozen mango.",
+   "concerns": []
+  },
+  {
+   "id": "a016",
+   "date": "Nov 2026",
+   "product": "Coconut water (without a hechsher)",
+   "verdict": "not-recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "Coconut water needs a hechsher.",
+   "concerns": []
+  },
+  {
+   "id": "a017",
+   "date": "Nov 2026",
+   "product": "Frozen blueberries",
+   "verdict": "recommended",
+   "category": "Produce",
+   "agency": "",
+   "note": "May be eaten unblended.",
+   "concerns": []
+  },
+  {
+   "id": "a018",
+   "date": "Oct 2026",
+   "product": "Fratelli tomato sauce",
+   "verdict": "not-recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Hechsher on this tomato sauce is not recommended.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a019",
+   "date": "Oct 2026",
+   "product": "Marketside Marble Iced Cake",
+   "verdict": "recommended",
+   "category": "Bakery",
+   "agency": "",
+   "note": "Good hechsher, but not cholov Yisroel.",
+   "concerns": [
+    "Cholov Yisroel"
+   ]
+  },
+  {
+   "id": "a020",
+   "date": "Oct 2026",
+   "product": "Kühne Barrel Gherkins",
+   "verdict": "not-recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Hechsher shown is not recommended.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a021",
+   "date": "Oct 2026",
+   "product": "Vegetable oil with OU certification",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "Orthodox Union",
+   "note": "OU certification was described as good for vegetable oil.",
+   "concerns": []
+  },
+  {
+   "id": "a022",
+   "date": "Oct 2026",
+   "product": "KSA hechsher (non-meat products)",
+   "verdict": "recommended",
+   "category": "Other",
+   "agency": "Kosher Supervision of America",
+   "note": "Described as reliable, with meat and similar products excluded from the question.",
+   "concerns": []
+  },
+  {
+   "id": "a023",
+   "date": "Oct 2026",
+   "product": "South Shore Savory Chedda & Paprika puff snacks",
+   "verdict": "recommended",
+   "category": "Snacks",
+   "agency": "Orthodox Union",
+   "note": "OU Pareve; does not need to be pas Yisroel.",
+   "concerns": [
+    "Pas Yisroel",
+    "Pareve / dairy status"
+   ]
+  },
+  {
+   "id": "a024",
+   "date": "Oct 2026",
+   "product": "SaladMate Lite Caesar Dressing",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "Orthodox Union",
+   "note": "Hechsher is good for this product; OU Pareve.",
+   "concerns": [
+    "Pareve / dairy status"
+   ]
+  },
+  {
+   "id": "a025",
+   "date": "Oct 2026",
+   "product": "Trader Joe's Half Moon Cookies",
+   "verdict": "recommended",
+   "category": "Bakery",
+   "agency": "Orthodox Union",
+   "note": "Pas Yisroel (stated as certain until December); OU Pareve.",
+   "concerns": [
+    "Pas Yisroel",
+    "Pareve / dairy status",
+    "Check package / date"
+   ]
+  },
+  {
+   "id": "a026",
+   "date": "Oct 2026",
+   "product": "Mission Whole Wheat tortillas",
+   "verdict": "recommended",
+   "category": "Bakery",
+   "agency": "",
+   "note": "Made pas Yisroel when heated on a grill or in an oven.",
+   "concerns": [
+    "Pas Yisroel"
+   ]
+  },
+  {
+   "id": "a027",
+   "date": "Oct 2026",
+   "product": "Fard Noughle",
+   "verdict": "not-recommended",
+   "category": "Snacks",
+   "agency": "",
+   "note": "Not okay.",
+   "concerns": []
+  },
+  {
+   "id": "a028",
+   "date": "Oct 2026",
+   "product": "Barilla Chickpea Rotini and Red Lentil Penne pasta",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "Orthodox Union",
+   "note": "OU is good for these pastas.",
+   "concerns": []
+  },
+  {
+   "id": "a029",
+   "date": "Oct 2026",
+   "product": "Bulleit Bourbon",
+   "verdict": "recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "Described as acceptable.",
+   "concerns": [
+    "Whisky / sherry casks"
+   ]
+  },
+  {
+   "id": "a030",
+   "date": "Oct 2026",
+   "product": "Trader Joe's Branzino Fillets (European sea bass, skin on)",
+   "verdict": "recommended",
+   "category": "Other",
+   "agency": "",
+   "note": "Kosher with skin on.",
+   "concerns": []
+  },
+  {
+   "id": "a031",
+   "date": "Oct 2026",
+   "product": "Tarnopol Kashrus hechsher",
+   "verdict": "recommended",
+   "category": "Other",
+   "agency": "Tarnopol Kashrus",
+   "note": "Described as good.",
+   "concerns": []
+  },
+  {
+   "id": "a032",
+   "date": "Oct 2026",
+   "product": "Nature's Bakery Gluten Free Fig Bar, Raspberry",
+   "verdict": "not-recommended",
+   "category": "Snacks",
+   "agency": "",
+   "note": "Not okay.",
+   "concerns": []
+  },
+  {
+   "id": "a033",
+   "date": "Oct 2026",
+   "product": "Herbalife Herbal Tea Concentrate, raspberry flavor",
+   "verdict": "not-recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "Hechsher shown is not recommended for this product.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a034",
+   "date": "Oct 2026",
+   "product": "Southern Grove Dried Mango, no sugar added (Aldi)",
+   "verdict": "not-recommended",
+   "category": "Snacks",
+   "agency": "",
+   "note": "Only organic dried mango is fine without a hechsher; non-organic needs a hechsher.",
+   "concerns": []
+  },
+  {
+   "id": "a035",
+   "date": "Oct 2026",
+   "product": "Bolci Dubai Chocolate",
+   "verdict": "not-recommended",
+   "category": "Snacks",
+   "agency": "",
+   "note": "K Maor hechsher is not one to rely on.",
+   "concerns": []
+  },
+  {
+   "id": "a036",
+   "date": "Oct 2026",
+   "product": "Monte Alban Reposado 100% agave tequila",
+   "verdict": "recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "Kosher.",
+   "concerns": []
+  },
+  {
+   "id": "a037",
+   "date": "Oct 2026",
+   "product": "Trader Joe's ice cream sandwich",
+   "verdict": "not-recommended",
+   "category": "Dairy",
+   "agency": "",
+   "note": "Needs to be pas Yisroel and is not.",
+   "concerns": [
+    "Pas Yisroel"
+   ]
+  },
+  {
+   "id": "a038",
+   "date": "Oct 2026",
+   "product": "Garland Food Minced Garlic in water",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Good.",
+   "concerns": []
+  },
+  {
+   "id": "a039",
+   "date": "Oct 2026",
+   "product": "Trader Joe's Freeze Dried Apricots, unsweetened and unsulfured",
+   "verdict": "not-recommended",
+   "category": "Snacks",
+   "agency": "",
+   "note": "Not recommended.",
+   "concerns": []
+  },
+  {
+   "id": "a040",
+   "date": "Oct 2026",
+   "product": "Badatz Mekor Chaim hechsher",
+   "verdict": "not-recommended",
+   "category": "Meat",
+   "agency": "",
+   "note": "Not recommended in general, including for non-Lubavitch shechita.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a041",
+   "date": "Oct 2026",
+   "product": "MYX Fusions Moscato & Peach wine product",
+   "verdict": "recommended",
+   "category": "Drinks",
+   "agency": "Orthodox Union",
+   "note": "Good for Anash; not made for kiddush. OU kosher mevushal on label.",
+   "concerns": [
+    "Wine / mevushal",
+    "Anash standard"
+   ]
+  },
+  {
+   "id": "a042",
+   "date": "Oct 2026",
+   "product": "Pizza with Manchester Beis Din hechsher",
+   "verdict": "recommended",
+   "category": "Restaurant",
+   "agency": "Manchester Beis Din",
+   "note": "Described as good for community use.",
+   "concerns": []
+  },
+  {
+   "id": "a043",
+   "date": "Sep 2026",
+   "product": "Raw tuna slab with skin (local fish store)",
+   "verdict": "recommended",
+   "category": "Other",
+   "agency": "",
+   "note": "Acceptable to buy with the skin on, with washing mentioned.",
+   "concerns": []
+  },
+  {
+   "id": "a044",
+   "date": "Sep 2026",
+   "product": "K Maor hechsher",
+   "verdict": "not-recommended",
+   "category": "Other",
+   "agency": "",
+   "note": "Not a recommended hechsher.",
+   "concerns": []
+  },
+  {
+   "id": "a045",
+   "date": "Sep 2026",
+   "product": "Pelleh Poultry",
+   "verdict": "recommended",
+   "category": "Meat",
+   "agency": "Orthodox Union",
+   "note": "Chassidishe shechita; OU Meat.",
+   "concerns": []
+  },
+  {
+   "id": "a046",
+   "date": "Sep 2026",
+   "product": "Cleveland Kosher hechsher (dairy restaurant)",
+   "verdict": "recommended",
+   "category": "Restaurant",
+   "agency": "Cleveland Kosher",
+   "note": "Described as a good hechsher for a dairy place.",
+   "concerns": []
+  },
+  {
+   "id": "a047",
+   "date": "Sep 2026",
+   "product": "Tequila Reserva de MFM Reposado",
+   "verdict": "recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "Reliable hashgacha.",
+   "concerns": []
+  },
+  {
+   "id": "a048",
+   "date": "Sep 2026",
+   "product": "Grangestone Highland Single Malt Scotch Whisky, Bourbon Cask Finish",
+   "verdict": "recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "Kosher.",
+   "concerns": [
+    "Whisky / sherry casks"
+   ]
+  },
+  {
+   "id": "a049",
+   "date": "Sep 2026",
+   "product": "Trader Joe's Julienne Sliced Sun-Dried Tomatoes in Olive Oil",
+   "verdict": "not-recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Hechsher shown is not okay for this product.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a050",
+   "date": "Sep 2026",
+   "product": "Bad Bull Spicy Tamarindo tequila blanco",
+   "verdict": "recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "Okay for this product.",
+   "concerns": []
+  },
+  {
+   "id": "a051",
+   "date": "Sep 2026",
+   "product": "Canola oil spray (Monterey Kosher)",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "The oil was described as fine; it is made in a factory that also has OU certification.",
+   "concerns": []
+  },
+  {
+   "id": "a052",
+   "date": "Sep 2026",
+   "product": "Ocean Spray The Original Cranberry juice cocktail",
+   "verdict": "not-recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "Triangle K is not acceptable for this product. Bottles bearing OK were said to be fine; Triangle K cans are not acceptable.",
+   "concerns": []
+  },
+  {
+   "id": "a053",
+   "date": "Sep 2026",
+   "product": "Triangle K hechsher",
+   "verdict": "not-recommended",
+   "category": "Other",
+   "agency": "",
+   "note": "Not acceptable for the product discussed.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a054",
+   "date": "Sep 2026",
+   "product": "Jura Single Malt Scotch Whisky, Cask Editions American Bourbon Cask",
+   "verdict": "recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "Okay.",
+   "concerns": [
+    "Whisky / sherry casks"
+   ]
+  },
+  {
+   "id": "a055",
+   "date": "Sep 2026",
+   "product": "Hannaford Mixed Vegetables (frozen carrots, corn, green beans, peas)",
+   "verdict": "recommended",
+   "category": "Produce",
+   "agency": "",
+   "note": "Does not need a hechsher.",
+   "concerns": []
+  },
+  {
+   "id": "a056",
+   "date": "Sep 2026",
+   "product": "BulkSupplements.com Magnesium Malate powder",
+   "verdict": "recommended",
+   "category": "Other",
+   "agency": "",
+   "note": "Okay.",
+   "concerns": []
+  },
+  {
+   "id": "a057",
+   "date": "Sep 2026",
+   "product": "Trader Joe's Gnocchi",
+   "verdict": "not-recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Hashgacha shown is not good.",
+   "concerns": []
+  },
+  {
+   "id": "a058",
+   "date": "Sep 2026",
+   "product": "Specially Selected Small Batch Sourdough Round",
+   "verdict": "not-recommended",
+   "category": "Bakery",
+   "agency": "Truly Kosher Certification - TK Kosher",
+   "note": "Not pas Yisroel (scope of the ruling; hechsher itself was not impugned).",
+   "concerns": [
+    "Pas Yisroel"
+   ]
+  },
+  {
+   "id": "a059",
+   "date": "Sep 2026",
+   "product": "Nettuno Branzino (Mediterranean seabass)",
+   "verdict": "recommended",
+   "category": "Other",
+   "agency": "",
+   "note": "Confirmed kosher.",
+   "concerns": []
+  },
+  {
+   "id": "a060",
+   "date": "Sep 2026",
+   "product": "Trader Joe's Organic Raw Honey Infused with Cardamom",
+   "verdict": "not-recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Not recommended; the certification on the back was also described as not reliable.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a061",
+   "date": "Sep 2026",
+   "product": "Great Value Sliced Strawberries (frozen)",
+   "verdict": "recommended",
+   "category": "Produce",
+   "agency": "Orthodox Union",
+   "note": "Can be used without blending; no bug concern was raised for this OU product.",
+   "concerns": [
+    "Insect checking"
+   ]
+  },
+  {
+   "id": "a062",
+   "date": "Sep 2026",
+   "product": "Trader Joe's Black & White Cookies, Trader Joe's Babka, and Lilly's Bakery products",
+   "verdict": "recommended",
+   "category": "Bakery",
+   "agency": "Orthodox Union",
+   "note": "Pas Yisroel as of Sep 2026; cookies and Lilly's products guaranteed pas Yisroel through Dec 2026 and should be rechecked after that, while the babka was stated to remain pas Yisroel through 5787.",
+   "concerns": [
+    "Pas Yisroel",
+    "Check package / date"
+   ]
+  },
+  {
+   "id": "a063",
+   "date": "Sep 2026",
+   "product": "Raw unfiltered honey",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Raw unfiltered honey was described as fine.",
+   "concerns": []
+  },
+  {
+   "id": "a064",
+   "date": "Sep 2026",
+   "product": "ICEE Blue Cotton Candy syrup",
+   "verdict": "recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "Confirmed good.",
+   "concerns": []
+  },
+  {
+   "id": "a065",
+   "date": "Sep 2026",
+   "product": "Zolli Pops lollipops",
+   "verdict": "recommended",
+   "category": "Snacks",
+   "agency": "KOF-K Kosher Supervision",
+   "note": "Kof-K certification is acceptable for these lollipops.",
+   "concerns": []
+  },
+  {
+   "id": "a066",
+   "date": "Sep 2026",
+   "product": "Lollipops with KOF-K hechsher",
+   "verdict": "recommended",
+   "category": "Snacks",
+   "agency": "KOF-K Kosher Supervision",
+   "note": "KOF-K was described as a good hechsher for lollipops.",
+   "concerns": []
+  },
+  {
+   "id": "a067",
+   "date": "Sep 2026",
+   "product": "Glenfiddich 12 single malt Scotch whisky",
+   "verdict": "not-recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "Not recommended.",
+   "concerns": [
+    "Whisky / sherry casks"
+   ]
+  },
+  {
+   "id": "a068",
+   "date": "Sep 2026",
+   "product": "Twinings black tea with bergamot peel",
+   "verdict": "recommended",
+   "category": "Drinks",
+   "agency": "KLBD - London Beis Din",
+   "note": "KLBD certification on this tea is acceptable.",
+   "concerns": []
+  },
+  {
+   "id": "a069",
+   "date": "Sep 2026",
+   "product": "Baking powder",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Does not need a hechsher.",
+   "concerns": []
+  },
+  {
+   "id": "a070",
+   "date": "Sep 2026",
+   "product": "The Kosher Deli airline meal (Auckland)",
+   "verdict": "not-recommended",
+   "category": "Restaurant",
+   "agency": "",
+   "note": "The meal's certification was described as not recommended.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a071",
+   "date": "Sep 2026",
+   "product": "Plain rice flour",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Plain rice flour does not require a hechsher.",
+   "concerns": []
+  },
+  {
+   "id": "a072",
+   "date": "Sep 2026",
+   "product": "A&H Kosher Beef Hot Dogs",
+   "verdict": "recommended",
+   "category": "Meat",
+   "agency": "Orthodox Union",
+   "note": "Confirmed acceptable; OU glatt kosher.",
+   "concerns": []
+  },
+  {
+   "id": "a073",
+   "date": "Sep 2026",
+   "product": "Cup-K hechsher",
+   "verdict": "not-recommended",
+   "category": "Other",
+   "agency": "",
+   "note": "Described as not good.",
+   "concerns": []
+  },
+  {
+   "id": "a074",
+   "date": "Sep 2026",
+   "product": "Miami Onion Roll company products",
+   "verdict": "recommended",
+   "category": "Bakery",
+   "agency": "",
+   "note": "Described as good and mehudar.",
+   "concerns": []
+  },
+  {
+   "id": "a075",
+   "date": "Aug 2026",
+   "product": "Jade Leaf Organic Japanese Matcha (ceremonial grade)",
+   "verdict": "recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "Confirmed kosher.",
+   "concerns": []
+  },
+  {
+   "id": "a076",
+   "date": "Aug 2026",
+   "product": "Medjool dates from Israel (OU)",
+   "verdict": "recommended",
+   "category": "Produce",
+   "agency": "Orthodox Union",
+   "note": "Terumah and maaser may be assumed to have been taken care of.",
+   "concerns": []
+  },
+  {
+   "id": "a077",
+   "date": "Aug 2026",
+   "product": "Wrigley's Orbit Refreshers gum, strawberry-lemon",
+   "verdict": "recommended",
+   "category": "Snacks",
+   "agency": "KF Kosher & Kehillas Mehadrin; Beis Din of Kehillas Federation",
+   "note": "KF certification on this gum is recommended.",
+   "concerns": []
+  },
+  {
+   "id": "a078",
+   "date": "Aug 2026",
+   "product": "Toothpaste",
+   "verdict": "recommended",
+   "category": "Other",
+   "agency": "",
+   "note": "Toothpaste does not need a hechsher.",
+   "concerns": []
+  },
+  {
+   "id": "a079",
+   "date": "Aug 2026",
+   "product": "Pure Palm Coconut Date Bites",
+   "verdict": "recommended",
+   "category": "Snacks",
+   "agency": "",
+   "note": "Acceptable for this product.",
+   "concerns": []
+  },
+  {
+   "id": "a080",
+   "date": "Aug 2026",
+   "product": "Tubi 60",
+   "verdict": "recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "Looked into and described as acceptable.",
+   "concerns": []
+  },
+  {
+   "id": "a081",
+   "date": "Aug 2026",
+   "product": "liveGfree Gluten Free Whole Grain Wide Pan Bread",
+   "verdict": "recommended",
+   "category": "Bakery",
+   "agency": "",
+   "note": "Does not need to be pas Yisroel.",
+   "concerns": [
+    "Pas Yisroel"
+   ]
+  },
+  {
+   "id": "a082",
+   "date": "Aug 2026",
+   "product": "Trader Joe's Just Mango Slices (unsulfured, unsweetened)",
+   "verdict": "recommended",
+   "category": "Snacks",
+   "agency": "",
+   "note": "Confirmed acceptable.",
+   "concerns": []
+  },
+  {
+   "id": "a083",
+   "date": "Aug 2026",
+   "product": "Backsberg Kosher Pinotage 2018",
+   "verdict": "recommended",
+   "category": "Drinks",
+   "agency": "Orthodox Union",
+   "note": "Certification is acceptable for this South African wine.",
+   "concerns": [
+    "Wine / mevushal"
+   ]
+  },
+  {
+   "id": "a084",
+   "date": "Aug 2026",
+   "product": "Pizza Nosh (Agoura Hills)",
+   "verdict": "recommended",
+   "category": "Restaurant",
+   "agency": "",
+   "note": "Certification described as good; certificate states cholov Yisroel, pas Yisroel, and bishul Yisroel.",
+   "concerns": [
+    "Pas Yisroel",
+    "Cholov Yisroel",
+    "Bishul Yisroel"
+   ]
+  },
+  {
+   "id": "a085",
+   "date": "Aug 2026",
+   "product": "Creatine",
+   "verdict": "recommended",
+   "category": "Other",
+   "agency": "",
+   "note": "Does not require a full hechsher.",
+   "concerns": []
+  },
+  {
+   "id": "a086",
+   "date": "Aug 2026",
+   "product": "Ricola cough drops",
+   "verdict": "not-recommended",
+   "category": "Other",
+   "agency": "",
+   "note": "The hechsher was described as not recommended and all varieties not recommended by the answerer, while noting a disputed cRc research-based exception for five flavors.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a087",
+   "date": "Aug 2026",
+   "product": "Badatz Belz Israel hechsher",
+   "verdict": "not-recommended",
+   "category": "Other",
+   "agency": "",
+   "note": "This Israeli hechsher was said not to be recommended or accepted.",
+   "concerns": []
+  },
+  {
+   "id": "a088",
+   "date": "Aug 2026",
+   "product": "Tuscan 2% reduced fat milk",
+   "verdict": "not-recommended",
+   "category": "Dairy",
+   "agency": "",
+   "note": "Not cholov Yisroel (scope of the ruling).",
+   "concerns": [
+    "Cholov Yisroel"
+   ]
+  },
+  {
+   "id": "a089",
+   "date": "Aug 2026",
+   "product": "Reese's Pieces",
+   "verdict": "recommended",
+   "category": "Snacks",
+   "agency": "Orthodox Union",
+   "note": "Acceptable despite the OU-D marking, provided milk is not listed in the ingredients.",
+   "concerns": [
+    "Pareve / dairy status"
+   ]
+  },
+  {
+   "id": "a090",
+   "date": "Aug 2026",
+   "product": "מאפה נאמן assorted peanut-filled cookies (from Israel)",
+   "verdict": "not-recommended",
+   "category": "Bakery",
+   "agency": "",
+   "note": "Not acceptable.",
+   "concerns": []
+  },
+  {
+   "id": "a091",
+   "date": "Aug 2026",
+   "product": "Vaad of Northern California hechsher",
+   "verdict": "recommended",
+   "category": "Other",
+   "agency": "Vaad of Northern California/Sunrise Kosher",
+   "note": "This hechsher was confirmed as good.",
+   "concerns": []
+  },
+  {
+   "id": "a092",
+   "date": "Aug 2026",
+   "product": "Schweppes ginger ale",
+   "verdict": "recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "Does not need a hechsher on the can when from the USA.",
+   "concerns": []
+  },
+  {
+   "id": "a093",
+   "date": "Aug 2026",
+   "product": "Great Value All-Purpose Unbleached Flour",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Fine without a hechsher.",
+   "concerns": []
+  },
+  {
+   "id": "a094",
+   "date": "Aug 2026",
+   "product": "Misfits Caramel Fudge plant-based protein bar",
+   "verdict": "not-recommended",
+   "category": "Snacks",
+   "agency": "",
+   "note": "Certification is no longer recommended; no specific problem with this product itself was reported, but confidence in the certifier has declined.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a095",
+   "date": "Jul 2026",
+   "product": "Terrasoul Superfoods black chia seeds",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Chia seeds do not need a hechsher.",
+   "concerns": []
+  },
+  {
+   "id": "a096",
+   "date": "Jul 2026",
+   "product": "Benner green tea, lemon & ginseng",
+   "verdict": "not-recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "The SHK certification was described as not reliable.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a097",
+   "date": "Jul 2026",
+   "product": "Cold-Eeze Plus Defense lozenges (manuka honey lemon)",
+   "verdict": "recommended",
+   "category": "Other",
+   "agency": "",
+   "note": "Confirmed good.",
+   "concerns": []
+  },
+  {
+   "id": "a098",
+   "date": "Jul 2026",
+   "product": "Oreo Original cookies (Israeli packaging)",
+   "verdict": "recommended",
+   "category": "Bakery",
+   "agency": "",
+   "note": "Described as good; pas Yisroel status was not separately confirmed.",
+   "concerns": [
+    "Pas Yisroel"
+   ]
+  },
+  {
+   "id": "a099",
+   "date": "Jul 2026",
+   "product": "Red cabbage, European style",
+   "verdict": "recommended",
+   "category": "Produce",
+   "agency": "Star-K Kosher Certification",
+   "note": "Star-K certification is acceptable.",
+   "concerns": []
+  },
+  {
+   "id": "a100",
+   "date": "Jul 2026",
+   "product": "Kona Ice (truck)",
+   "verdict": "not-recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "The certification shown was described as not recommended.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a101",
+   "date": "Jul 2026",
+   "product": "Lee Kum Kee Pure Sesame Oil",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "Kosher Supervision of America",
+   "note": "Confirmed good; KSA certified.",
+   "concerns": []
+  },
+  {
+   "id": "a102",
+   "date": "Jul 2026",
+   "product": "Pella Greek Organic Tahini",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Acceptable for this tahini.",
+   "concerns": []
+  },
+  {
+   "id": "a103",
+   "date": "Jul 2026",
+   "product": "Manischewitz rugelach (plain OU)",
+   "verdict": "recommended",
+   "category": "Bakery",
+   "agency": "Orthodox Union",
+   "note": "Not pas Yisroel as packaged, but baking it following the package instructions makes it pas Yisroel.",
+   "concerns": [
+    "Pas Yisroel"
+   ]
+  },
+  {
+   "id": "a104",
+   "date": "Jul 2026",
+   "product": "Wegmans Organic baby arugula",
+   "verdict": "recommended",
+   "category": "Produce",
+   "agency": "",
+   "note": "Must be checked for bugs.",
+   "concerns": [
+    "Insect checking"
+   ]
+  },
+  {
+   "id": "a105",
+   "date": "Jul 2026",
+   "product": "Halva with KTR certification",
+   "verdict": "recommended",
+   "category": "Snacks",
+   "agency": "",
+   "note": "This certification is acceptable on halva.",
+   "concerns": []
+  },
+  {
+   "id": "a106",
+   "date": "Jul 2026",
+   "product": "Triple-washed kale",
+   "verdict": "recommended",
+   "category": "Produce",
+   "agency": "",
+   "note": "Still needs to be checked for bugs despite being triple-washed.",
+   "concerns": [
+    "Insect checking"
+   ]
+  },
+  {
+   "id": "a107",
+   "date": "Jul 2026",
+   "product": "Nescafé Gold Espresso Blonde instant coffee",
+   "verdict": "recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "Fine as an instant coffee.",
+   "concerns": []
+  },
+  {
+   "id": "a108",
+   "date": "Jul 2026",
+   "product": "Broccoli slaw vegetables",
+   "verdict": "recommended",
+   "category": "Produce",
+   "agency": "Star-K Kosher Certification",
+   "note": "Star-K certification was described as a good hechsher.",
+   "concerns": []
+  },
+  {
+   "id": "a109",
+   "date": "Jul 2026",
+   "product": "Crusters frozen desserts and challah dough",
+   "verdict": "recommended",
+   "category": "Bakery",
+   "agency": "",
+   "note": "Reliable overall, but some items are outsourced and hechsherim vary by product, so check each item.",
+   "concerns": []
+  },
+  {
+   "id": "a110",
+   "date": "Jul 2026",
+   "product": "Organic Italian green Bella di Cerignola olives",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Confirmed good.",
+   "concerns": []
+  },
+  {
+   "id": "a111",
+   "date": "Jul 2026",
+   "product": "Laurel Foods roasted Oregon hazelnuts (lightly salted)",
+   "verdict": "not-recommended",
+   "category": "Snacks",
+   "agency": "Oregon Kosher",
+   "note": "The dairy-equipment status was described as a problem (scope of the ruling).",
+   "concerns": []
+  },
+  {
+   "id": "a112",
+   "date": "Jul 2026",
+   "product": "Plain unflavored tea leaves",
+   "verdict": "recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "Tea consisting only of plain leaves, with no other ingredients, was said to be kosher.",
+   "concerns": []
+  },
+  {
+   "id": "a113",
+   "date": "Jul 2026",
+   "product": "Kashi Chocolate Crunch Cluster Cereal",
+   "verdict": "recommended",
+   "category": "Snacks",
+   "agency": "",
+   "note": "Does not need to be pas Yisroel.",
+   "concerns": [
+    "Pas Yisroel"
+   ]
+  },
+  {
+   "id": "a114",
+   "date": "Jul 2026",
+   "product": "Trader Joe's Pretzel Buns (4 pack)",
+   "verdict": "recommended",
+   "category": "Bakery",
+   "agency": "",
+   "note": "Pas Yisroel.",
+   "concerns": [
+    "Pas Yisroel"
+   ]
+  },
+  {
+   "id": "a115",
+   "date": "Jul 2026",
+   "product": "Dalton Canaan Red 2024 (Galilee)",
+   "verdict": "recommended",
+   "category": "Drinks",
+   "agency": "Orthodox Union",
+   "note": "The supervision on this wine was confirmed acceptable; OU-P.",
+   "concerns": [
+    "Wine / mevushal"
+   ]
+  },
+  {
+   "id": "a116",
+   "date": "Jul 2026",
+   "product": "Hu Almond Butter + Puffed Quinoa dark chocolate bar",
+   "verdict": "recommended",
+   "category": "Snacks",
+   "agency": "",
+   "note": "Confirmed acceptable.",
+   "concerns": []
+  },
+  {
+   "id": "a117",
+   "date": "Jul 2026",
+   "product": "Manuka honey chocolate patties",
+   "verdict": "not-recommended",
+   "category": "Snacks",
+   "agency": "",
+   "note": "Certification shown is not recommended.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a118",
+   "date": "Jul 2026",
+   "product": "Organic corn flakes cereal",
+   "verdict": "not-recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Hechsher not acceptable; dairy, not cholov Yisroel.",
+   "concerns": [
+    "Cholov Yisroel",
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a119",
+   "date": "Jul 2026",
+   "product": "Prime Hydration Berry Freeze",
+   "verdict": "recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "Berry Freeze flavor is acceptable.",
+   "concerns": []
+  },
+  {
+   "id": "a120",
+   "date": "Jul 2026",
+   "product": "Kashi Organic Cinnamon Harvest cereal",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "Orthodox Union",
+   "note": "Fine regarding pas Yisroel concerns for this cereal.",
+   "concerns": [
+    "Pas Yisroel"
+   ]
+  },
+  {
+   "id": "a121",
+   "date": "Jun 2026",
+   "product": "SeaBear Smokehouse Ready to Eat Wild Salmon, Pink",
+   "verdict": "not-recommended",
+   "category": "Other",
+   "agency": "",
+   "note": "Square K certification is not recommended.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a122",
+   "date": "Jun 2026",
+   "product": "Cazadores Tequila Reposado",
+   "verdict": "not-recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "Reposado tequila is not recommended.",
+   "concerns": []
+  },
+  {
+   "id": "a123",
+   "date": "Jun 2026",
+   "product": "Golani Distillery Vino Single Cask Whisky",
+   "verdict": "recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "Aged in wine casks; no mevushal requirement and pareve.",
+   "concerns": [
+    "Wine / mevushal",
+    "Whisky / sherry casks",
+    "Pareve / dairy status"
+   ]
+  },
+  {
+   "id": "a124",
+   "date": "Jun 2026",
+   "product": "Flavored K-Cups with HKA hechsher",
+   "verdict": "recommended",
+   "category": "Drinks",
+   "agency": "Houston Kashruth Association",
+   "note": "The HKA hechsher was confirmed as good for flavored coffee K-Cups.",
+   "concerns": []
+  },
+  {
+   "id": "a125",
+   "date": "Jun 2026",
+   "product": "Del Monte Golden Sweet Whole Kernel Corn with Sea Salt",
+   "verdict": "not-recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Cooked corn needs a reliable hechsher; triangle K not accepted.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a126",
+   "date": "Jun 2026",
+   "product": "O'Creme Rainbow Sprinkles",
+   "verdict": "not-recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Sprinkles certification is not acceptable.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a127",
+   "date": "Jun 2026",
+   "product": "Izzio San Francisco Style Sourdough",
+   "verdict": "recommended",
+   "category": "Bakery",
+   "agency": "",
+   "note": "Good and pas Yisroel.",
+   "concerns": [
+    "Pas Yisroel"
+   ]
+  },
+  {
+   "id": "a128",
+   "date": "Jun 2026",
+   "product": "All Dressed potato chips",
+   "verdict": "recommended",
+   "category": "Snacks",
+   "agency": "Kashruth Council of Canada COR",
+   "note": "COR dairy-equipment; not cholov Yisroel.",
+   "concerns": [
+    "Cholov Yisroel"
+   ]
+  },
+  {
+   "id": "a129",
+   "date": "Jun 2026",
+   "product": "Publix Sliced Peaches (frozen)",
+   "verdict": "recommended",
+   "category": "Produce",
+   "agency": "",
+   "note": "Frozen sliced peaches do not need a hechsher.",
+   "concerns": []
+  },
+  {
+   "id": "a130",
+   "date": "Jun 2026",
+   "product": "Graza 'Super Sizzle' Extra Virgin Olive Oil",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Extra virgin olive oil is fine without a hechsher.",
+   "concerns": []
+  },
+  {
+   "id": "a131",
+   "date": "Jun 2026",
+   "product": "Kvuzat Yavne Whole Baby Corn in Brine",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Acceptable.",
+   "concerns": []
+  },
+  {
+   "id": "a132",
+   "date": "Jun 2026",
+   "product": "Ouzo of Plomari Isidoros Arvanitis",
+   "verdict": "not-recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "Not recommended.",
+   "concerns": []
+  },
+  {
+   "id": "a133",
+   "date": "Jun 2026",
+   "product": "Trader Joe's Quartered Marinated Artichokes",
+   "verdict": "not-recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Not acceptable.",
+   "concerns": []
+  },
+  {
+   "id": "a134",
+   "date": "Jun 2026",
+   "product": "Rice noodles with KLBD hechsher",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "KLBD - London Beis Din",
+   "note": "The KLBD hechsher on rice noodles was confirmed as good.",
+   "concerns": []
+  },
+  {
+   "id": "a135",
+   "date": "Jun 2026",
+   "product": "Taste of Asia Rice Paper",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "KF Kosher & Kehillas Mehadrin; Beis Din of Kehillas Federation",
+   "note": "KF certification is adequate for this rice paper; pareve.",
+   "concerns": [
+    "Pareve / dairy status"
+   ]
+  },
+  {
+   "id": "a136",
+   "date": "Jun 2026",
+   "product": "Greek organic tahini",
+   "verdict": "not-recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "BK pareve certification is not a recommended hechsher.",
+   "concerns": [
+    "Pareve / dairy status"
+   ]
+  },
+  {
+   "id": "a137",
+   "date": "Jun 2026",
+   "product": "KOA Kosher hechsher (Brazil)",
+   "verdict": "not-recommended",
+   "category": "Other",
+   "agency": "",
+   "note": "This hechsher was said not to be acceptable.",
+   "concerns": []
+  },
+  {
+   "id": "a138",
+   "date": "Jun 2026",
+   "product": "Trader Joe's Unsweetened Organic Acai Puree Packets",
+   "verdict": "not-recommended",
+   "category": "Produce",
+   "agency": "",
+   "note": "Hechsher not recommended, though one view allowed this product.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a139",
+   "date": "Jun 2026",
+   "product": "Trader Joe's Organic Yellow Corn Tortilla Chip Rounds",
+   "verdict": "recommended",
+   "category": "Snacks",
+   "agency": "Orthodox Union",
+   "note": "Acceptable; check each bag, as OU pareve and OU-DE bags appear side by side.",
+   "concerns": [
+    "Pareve / dairy status"
+   ]
+  },
+  {
+   "id": "a140",
+   "date": "May 2026",
+   "product": "Trader Joe's Cold Brew Coffee Concentrate",
+   "verdict": "not-recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "Hechsher shown is not acceptable for this product.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a141",
+   "date": "May 2026",
+   "product": "Acai Roots Organic Acai Puree, Original",
+   "verdict": "recommended",
+   "category": "Produce",
+   "agency": "",
+   "note": "Acceptable for this product only, not in general.",
+   "concerns": []
+  },
+  {
+   "id": "a142",
+   "date": "May 2026",
+   "product": "Earth Kosher hechsher",
+   "verdict": "recommended",
+   "category": "Other",
+   "agency": "Earth Kosher Certification Agency",
+   "note": "Identified as Earth Kosher and confirmed as good.",
+   "concerns": []
+  },
+  {
+   "id": "a143",
+   "date": "May 2026",
+   "product": "Rolled oats (not oat flour)",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Rolled oats do not need to be pas Yisroel.",
+   "concerns": [
+    "Pas Yisroel"
+   ]
+  },
+  {
+   "id": "a144",
+   "date": "May 2026",
+   "product": "The Cheese Guy Cranberry Cheddar, Raw Milk",
+   "verdict": "recommended",
+   "category": "Dairy",
+   "agency": "Orthodox Union",
+   "note": "Cholov Yisroel; not a six-hour cheese and fine to use.",
+   "concerns": [
+    "Cholov Yisroel"
+   ]
+  },
+  {
+   "id": "a145",
+   "date": "May 2026",
+   "product": "Ball Park Hot Dog Buns",
+   "verdict": "recommended",
+   "category": "Bakery",
+   "agency": "",
+   "note": "Pas Yisroel only from bakery codes 1336 or 1340; check the code.",
+   "concerns": [
+    "Pas Yisroel"
+   ]
+  },
+  {
+   "id": "a146",
+   "date": "May 2026",
+   "product": "Shuky Kosher establishment (Mexico)",
+   "verdict": "recommended",
+   "category": "Restaurant",
+   "agency": "",
+   "note": "Kosher certificate is reliable; mehadrin meat, dairy and pareve.",
+   "concerns": [
+    "Pareve / dairy status"
+   ]
+  },
+  {
+   "id": "a147",
+   "date": "May 2026",
+   "product": "Pepsi in El Salvador",
+   "verdict": "recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "Pepsi in El Salvador was said to be fine.",
+   "concerns": []
+  },
+  {
+   "id": "a148",
+   "date": "May 2026",
+   "product": "Supernatural Rainbow Softies sprinkles",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "OK Kosher Certification",
+   "note": "Reliable hechsher.",
+   "concerns": []
+  },
+  {
+   "id": "a149",
+   "date": "May 2026",
+   "product": "Organic Normandy Vegetables (frozen)",
+   "verdict": "not-recommended",
+   "category": "Produce",
+   "agency": "",
+   "note": "Hechsher shown is not good for this product.",
+   "concerns": []
+  },
+  {
+   "id": "a150",
+   "date": "May 2026",
+   "product": "NW Kosher (UK) hechsher",
+   "verdict": "not-recommended",
+   "category": "Other",
+   "agency": "",
+   "note": "This UK hechsher was said not to be good.",
+   "concerns": []
+  },
+  {
+   "id": "a151",
+   "date": "May 2026",
+   "product": "Nori seaweed sheets with OU hechsher",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "Orthodox Union",
+   "note": "OU-certified nori does not need additional checking for seahorse parts.",
+   "concerns": []
+  },
+  {
+   "id": "a152",
+   "date": "May 2026",
+   "product": "Carbone Spicy Vodka Sauce",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "Orthodox Union",
+   "note": "OU-certified sauce is good.",
+   "concerns": []
+  },
+  {
+   "id": "a153",
+   "date": "May 2026",
+   "product": "Bob's Red Mill Unbleached White All-Purpose Organic Flour",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "Kehilla Kosher Heart K Igud Hakashrus of Los Angeles",
+   "note": "Fine to use.",
+   "concerns": []
+  },
+  {
+   "id": "a154",
+   "date": "May 2026",
+   "product": "Liel Mazdamer cheese slices",
+   "verdict": "not-recommended",
+   "category": "Dairy",
+   "agency": "",
+   "note": "Certification is not reliable.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a155",
+   "date": "May 2026",
+   "product": "Trader Joe's alkaline water",
+   "verdict": "recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "Does not need a hechsher.",
+   "concerns": []
+  },
+  {
+   "id": "a156",
+   "date": "May 2026",
+   "product": "Basmati rice",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Does not need a hechsher; flavored or par-cooked rice was raised separately in the discussion.",
+   "concerns": []
+  },
+  {
+   "id": "a157",
+   "date": "May 2026",
+   "product": "Nut Cravings Raw Hazelnuts",
+   "verdict": "recommended",
+   "category": "Snacks",
+   "agency": "Beth Din Minchas Chinuch",
+   "note": "Good hechsher; raw hazelnuts.",
+   "concerns": []
+  },
+  {
+   "id": "a158",
+   "date": "May 2026",
+   "product": "Miami Olive Oil Extra Virgin Olive Oil",
+   "verdict": "not-recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Samech K certification not recommended, though one view allowed extra virgin olive oil.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a159",
+   "date": "May 2026",
+   "product": "Sweet Plantain Crisps",
+   "verdict": "not-recommended",
+   "category": "Snacks",
+   "agency": "",
+   "note": "Gallows K certification is not recommended.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a160",
+   "date": "May 2026",
+   "product": "Baked in Brooklyn Pita Chips, Black Truffle",
+   "verdict": "recommended",
+   "category": "Snacks",
+   "agency": "Orthodox Union",
+   "note": "OU pareve, but not pas Yisroel.",
+   "concerns": [
+    "Pas Yisroel",
+    "Pareve / dairy status"
+   ]
+  },
+  {
+   "id": "a161",
+   "date": "May 2026",
+   "product": "Milagro Silver Tequila",
+   "verdict": "recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "Hechsherim shown are good enough on this silver tequila.",
+   "concerns": []
+  },
+  {
+   "id": "a162",
+   "date": "May 2026",
+   "product": "Patient One GastroOne Gut Health Formula",
+   "verdict": "not-recommended",
+   "category": "Other",
+   "agency": "",
+   "note": "This supplement needs a hechsher.",
+   "concerns": []
+  },
+  {
+   "id": "a163",
+   "date": "May 2026",
+   "product": "Baker's Choice Hot Dog Buns",
+   "verdict": "recommended",
+   "category": "Bakery",
+   "agency": "Vaad Hair of Montreal",
+   "note": "Pas Yisroel; pareve.",
+   "concerns": [
+    "Pas Yisroel",
+    "Pareve / dairy status"
+   ]
+  },
+  {
+   "id": "a164",
+   "date": "May 2026",
+   "product": "Founders Street Hamburger Enriched Buns",
+   "verdict": "recommended",
+   "category": "Bakery",
+   "agency": "",
+   "note": "Pas Yisroel.",
+   "concerns": [
+    "Pas Yisroel"
+   ]
+  },
+  {
+   "id": "a165",
+   "date": "May 2026",
+   "product": "Whole Foods Market Organic Lemonade, Cold-Pressed",
+   "verdict": "not-recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "Certification shown is not reliable.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a166",
+   "date": "May 2026",
+   "product": "Dark chocolate with vanilla",
+   "verdict": "not-recommended",
+   "category": "Snacks",
+   "agency": "",
+   "note": "Hechsher shown is not recommended for this chocolate.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a167",
+   "date": "May 2026",
+   "product": "Plain sugar",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Plain sugar is fine without a hechsher.",
+   "concerns": []
+  },
+  {
+   "id": "a168",
+   "date": "May 2026",
+   "product": "Trader Joe's Shelled Soybeans Edamame with Sea Salt",
+   "verdict": "recommended",
+   "category": "Produce",
+   "agency": "",
+   "note": "Good without a hechsher.",
+   "concerns": []
+  },
+  {
+   "id": "a169",
+   "date": "Apr 2026",
+   "product": "Mead",
+   "verdict": "recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "Mead was said not to need a hechsher.",
+   "concerns": []
+  },
+  {
+   "id": "a170",
+   "date": "Apr 2026",
+   "product": "Great Value Chunky Mixed Fruit in Fruit Juice",
+   "verdict": "not-recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Hechsher shown is not reliable.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a171",
+   "date": "Apr 2026",
+   "product": "Cohen potato gnocchi",
+   "verdict": "not-recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Not acceptable, despite pareve and bishul Yisroel labeling.",
+   "concerns": [
+    "Bishul Yisroel",
+    "Pareve / dairy status"
+   ]
+  },
+  {
+   "id": "a172",
+   "date": "Apr 2026",
+   "product": "Frozen tilapia without a hechsher",
+   "verdict": "not-recommended",
+   "category": "Other",
+   "agency": "",
+   "note": "Frozen tilapia bought without a hechsher was said not to be OK to use.",
+   "concerns": []
+  },
+  {
+   "id": "a173",
+   "date": "Apr 2026",
+   "product": "Trader Joe's Raspberry Oat Bites",
+   "verdict": "recommended",
+   "category": "Bakery",
+   "agency": "",
+   "note": "Kosher; pas Yisroel not confirmed.",
+   "concerns": [
+    "Pas Yisroel"
+   ]
+  },
+  {
+   "id": "a174",
+   "date": "Apr 2026",
+   "product": "A Kosher Touch Albacore Tuna sandwich",
+   "verdict": "recommended",
+   "category": "Other",
+   "agency": "",
+   "note": "Good hechsher, with uncertainty about constant supervision for the tuna.",
+   "concerns": []
+  },
+  {
+   "id": "a175",
+   "date": "Apr 2026",
+   "product": "Froot Thief fruit snack, red bag",
+   "verdict": "recommended",
+   "category": "Snacks",
+   "agency": "",
+   "note": "Confirmed good; marked pareve.",
+   "concerns": [
+    "Pareve / dairy status"
+   ]
+  },
+  {
+   "id": "a176",
+   "date": "Apr 2026",
+   "product": "Falafel balls with Machpud certification",
+   "verdict": "not-recommended",
+   "category": "Other",
+   "agency": "",
+   "note": "This certification was not accepted for falafel balls.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a177",
+   "date": "Apr 2026",
+   "product": "Lotus Foods Traditional Pad Thai Rice Noodles",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Hechsher confirmed reliable.",
+   "concerns": []
+  },
+  {
+   "id": "a178",
+   "date": "Apr 2026",
+   "product": "Antimo Caputo gluten-free flour from Italy",
+   "verdict": "not-recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Italian flour certification was said to be unacceptable.",
+   "concerns": []
+  },
+  {
+   "id": "a179",
+   "date": "Apr 2026",
+   "product": "Ready-to-use espresso coffee with Ko pareve",
+   "verdict": "not-recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "Ko certification not accepted for this coffee.",
+   "concerns": [
+    "Pareve / dairy status",
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a180",
+   "date": "Apr 2026",
+   "product": "LOX at Café Bergson restaurant",
+   "verdict": "recommended",
+   "category": "Restaurant",
+   "agency": "Orthodox Union",
+   "note": "OU-certified glatt kosher dairy restaurant; confirmed good.",
+   "concerns": []
+  },
+  {
+   "id": "a181",
+   "date": "Apr 2026",
+   "product": "Trader Joe's Vanilla Cold Brew Coffee Concentrate",
+   "verdict": "not-recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "Not okay to consume; Ko certification not accepted.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a182",
+   "date": "Apr 2026",
+   "product": "BK Kosher certification",
+   "verdict": "not-recommended",
+   "category": "Other",
+   "agency": "",
+   "note": "Generally not recommended.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a183",
+   "date": "Apr 2026",
+   "product": "Jason Seasoned Bread Crumbs",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "Orthodox Union",
+   "note": "Pas Yisroel according to the back label; OU pareve, not for Passover.",
+   "concerns": [
+    "Pas Yisroel",
+    "Pareve / dairy status",
+    "Pesach"
+   ]
+  },
+  {
+   "id": "a184",
+   "date": "Apr 2026",
+   "product": "Spring Valley cheese blintzes",
+   "verdict": "recommended",
+   "category": "Dairy",
+   "agency": "Orthodox Union",
+   "note": "Marked cholov Yisroel and considered up to the group's standards.",
+   "concerns": [
+    "Cholov Yisroel"
+   ]
+  },
+  {
+   "id": "a185",
+   "date": "Apr 2026",
+   "product": "Hakubaku organic soba noodles",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Confirmed good; marked kosher pareve.",
+   "concerns": [
+    "Pareve / dairy status"
+   ]
+  },
+  {
+   "id": "a186",
+   "date": "Apr 2026",
+   "product": "California sun-dried tomatoes, julienne cut",
+   "verdict": "recommended",
+   "category": "Produce",
+   "agency": "Vaad of Northern California/Sunrise Kosher",
+   "note": "Confirmed good; marked pareve.",
+   "concerns": [
+    "Pareve / dairy status"
+   ]
+  },
+  {
+   "id": "a187",
+   "date": "Apr 2026",
+   "product": "Alpine Kosher catering",
+   "verdict": "recommended",
+   "category": "Restaurant",
+   "agency": "Vaad Harabonim of Metro West",
+   "note": "Certification confirmed, with a caveat that standards may not meet Anash standards in certain areas.",
+   "concerns": [
+    "Anash standard"
+   ]
+  },
+  {
+   "id": "a188",
+   "date": "Apr 2026",
+   "product": "Little Salad Bar Garden Salad",
+   "verdict": "not-recommended",
+   "category": "Produce",
+   "agency": "",
+   "note": "Current hechsher is not recommended after the certification changed.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a189",
+   "date": "Apr 2026",
+   "product": "Trader Joe's Single Origin Organic Dark Chocolate with Vanilla Bean",
+   "verdict": "not-recommended",
+   "category": "Snacks",
+   "agency": "",
+   "note": "Hechsher not accepted.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a190",
+   "date": "Apr 2026",
+   "product": "Smoked cod liver in its own oil",
+   "verdict": "not-recommended",
+   "category": "Other",
+   "agency": "",
+   "note": "Hechsher not accepted.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a191",
+   "date": "Apr 2026",
+   "product": "Manischewitz Mani'z BBQ Kettle Chips",
+   "verdict": "recommended",
+   "category": "Snacks",
+   "agency": "Orthodox Union",
+   "note": "Bishul Yisroel confirmed; OU pareve, kosher for Passover.",
+   "concerns": [
+    "Bishul Yisroel",
+    "Pareve / dairy status",
+    "Pesach"
+   ]
+  },
+  {
+   "id": "a192",
+   "date": "Apr 2026",
+   "product": "Joyva Marshmallow Twists with Passover sticker",
+   "verdict": "not-recommended",
+   "category": "Pesach",
+   "agency": "",
+   "note": "Passover hechsher not accepted.",
+   "concerns": [
+    "Pesach",
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a193",
+   "date": "Apr 2026",
+   "product": "Holyland Hand Made Shmura Matzo",
+   "verdict": "recommended",
+   "category": "Pesach",
+   "agency": "Orthodox Union",
+   "note": "Hechsherim on the box confirmed good for matzah.",
+   "concerns": []
+  },
+  {
+   "id": "a194",
+   "date": "Apr 2026",
+   "product": "Colgate Whitening Crystal Mint toothpaste",
+   "verdict": "recommended",
+   "category": "Pesach",
+   "agency": "",
+   "note": "Confirmed good for Pesach.",
+   "concerns": [
+    "Pesach"
+   ]
+  },
+  {
+   "id": "a195",
+   "date": "Apr 2026",
+   "product": "Unflavored gas station coffee on Pesach",
+   "verdict": "not-recommended",
+   "category": "Pesach",
+   "agency": "",
+   "note": "Avoid on Pesach, even without flavors.",
+   "concerns": [
+    "Pesach"
+   ]
+  },
+  {
+   "id": "a196",
+   "date": "Apr 2026",
+   "product": "Joyva chocolate-covered Jelly Rings",
+   "verdict": "not-recommended",
+   "category": "Pesach",
+   "agency": "",
+   "note": "Passover sticker not trusted; not certified for Pesach by its year-round certification.",
+   "concerns": [
+    "Pesach"
+   ]
+  },
+  {
+   "id": "a197",
+   "date": "Apr 2026",
+   "product": "Aldi bread with Scroll K certification",
+   "verdict": "recommended",
+   "category": "Bakery",
+   "agency": "Vaad Hakashrus of Denver",
+   "note": "Pas Yisroel; may be purchased right after Pesach with no grace-period issue.",
+   "concerns": [
+    "Pas Yisroel",
+    "Pesach"
+   ]
+  },
+  {
+   "id": "a198",
+   "date": "Mar 2026",
+   "product": "Canned Rosé Light wine specialty",
+   "verdict": "not-recommended",
+   "category": "Pesach",
+   "agency": "Orthodox Union",
+   "note": "OU mevushal but not kosher for Pesach.",
+   "concerns": [
+    "Wine / mevushal",
+    "Pesach"
+   ]
+  },
+  {
+   "id": "a199",
+   "date": "Mar 2026",
+   "product": "Nice! honey roasted cashews",
+   "verdict": "recommended",
+   "category": "Snacks",
+   "agency": "",
+   "note": "MK pareve hechsher confirmed good.",
+   "concerns": [
+    "Pareve / dairy status"
+   ]
+  },
+  {
+   "id": "a200",
+   "date": "Mar 2026",
+   "product": "Non-stick genuine vegetable parchment paper",
+   "verdict": "recommended",
+   "category": "Pesach",
+   "agency": "",
+   "note": "Confirmed good for Pesach.",
+   "concerns": [
+    "Pesach"
+   ]
+  },
+  {
+   "id": "a201",
+   "date": "Mar 2026",
+   "product": "Non-iodized salt without additives",
+   "verdict": "recommended",
+   "category": "Pesach",
+   "agency": "",
+   "note": "No special kosher-for-Pesach certification needed.",
+   "concerns": [
+    "Pesach"
+   ]
+  },
+  {
+   "id": "a202",
+   "date": "Mar 2026",
+   "product": "Kirkland Signature Blended Scotch Whisky",
+   "verdict": "not-recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "Not acceptable.",
+   "concerns": [
+    "Whisky / sherry casks"
+   ]
+  },
+  {
+   "id": "a203",
+   "date": "Mar 2026",
+   "product": "Keebler Chocolate Ready Crust",
+   "verdict": "not-recommended",
+   "category": "Bakery",
+   "agency": "",
+   "note": "Not pas Yisroel.",
+   "concerns": [
+    "Pas Yisroel"
+   ]
+  },
+  {
+   "id": "a204",
+   "date": "Mar 2026",
+   "product": "Citrus Springs Juices 100% Orange Juice",
+   "verdict": "not-recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "Not kosher to use.",
+   "concerns": []
+  },
+  {
+   "id": "a205",
+   "date": "Mar 2026",
+   "product": "Sydney Back Chardonnay",
+   "verdict": "recommended",
+   "category": "Drinks",
+   "agency": "Orthodox Union",
+   "note": "Confirmed good; mevushal and kosher for Passover.",
+   "concerns": [
+    "Wine / mevushal",
+    "Pesach"
+   ]
+  },
+  {
+   "id": "a206",
+   "date": "Mar 2026",
+   "product": "Aviv Passover Matzo",
+   "verdict": "recommended",
+   "category": "Pesach",
+   "agency": "Orthodox Union",
+   "note": "Pas Yisroel confirmed.",
+   "concerns": [
+    "Pas Yisroel",
+    "Pesach"
+   ]
+  },
+  {
+   "id": "a207",
+   "date": "Mar 2026",
+   "product": "Imperial Sugar Pure Cane Sugar, granulated",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Confirmed good.",
+   "concerns": []
+  },
+  {
+   "id": "a208",
+   "date": "Mar 2026",
+   "product": "Jack Daniel's Tennessee Apple liqueur",
+   "verdict": "not-recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "Not kosher.",
+   "concerns": []
+  },
+  {
+   "id": "a209",
+   "date": "Mar 2026",
+   "product": "Kroger Crushed Pineapple in pineapple juice",
+   "verdict": "not-recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Hechsher not accepted.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a210",
+   "date": "Mar 2026",
+   "product": "No-salt-added canned black beans with MK pareve",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "MK hechsher confirmed good.",
+   "concerns": [
+    "Pareve / dairy status"
+   ]
+  },
+  {
+   "id": "a211",
+   "date": "Mar 2026",
+   "product": "365 Whole Foods Market Thick & Chunky Cantina Style Salsa, medium",
+   "verdict": "not-recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Not acceptable.",
+   "concerns": []
+  },
+  {
+   "id": "a212",
+   "date": "Mar 2026",
+   "product": "Dakota's Pride Great Northern Beans",
+   "verdict": "not-recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Canned beans need a hechsher; none is shown.",
+   "concerns": []
+  },
+  {
+   "id": "a213",
+   "date": "Mar 2026",
+   "product": "Recanati Special Reserve wine, heter mechira bottle",
+   "verdict": "not-recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "Heter mechira bottle has no OU and is not recommended; 2022 bottles were flagged as the issue.",
+   "concerns": [
+    "Wine / mevushal"
+   ]
+  },
+  {
+   "id": "a214",
+   "date": "Mar 2026",
+   "product": "Mother's Broccoli Florets",
+   "verdict": "not-recommended",
+   "category": "Produce",
+   "agency": "",
+   "note": "Israeli certification on this product was said not to be a good hechsher.",
+   "concerns": []
+  },
+  {
+   "id": "a215",
+   "date": "Mar 2026",
+   "product": "Bobo's chocolate chip oat bar",
+   "verdict": "recommended",
+   "category": "Snacks",
+   "agency": "Earth Kosher Certification Agency",
+   "note": "Earth Kosher hechsher confirmed good.",
+   "concerns": []
+  },
+  {
+   "id": "a216",
+   "date": "Mar 2026",
+   "product": "Fortune cookies",
+   "verdict": "not-recommended",
+   "category": "Bakery",
+   "agency": "",
+   "note": "Must be pas Yisroel; non-pas-Yisroel fortune cookies are not acceptable.",
+   "concerns": [
+    "Pas Yisroel"
+   ]
+  },
+  {
+   "id": "a217",
+   "date": "Mar 2026",
+   "product": "Campbell's Tomato Juice",
+   "verdict": "not-recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "No longer has a hechsher and is not acceptable without one.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a218",
+   "date": "Mar 2026",
+   "product": "Trader Joe's Kosher Dill Pickles",
+   "verdict": "not-recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Triangle K certification not acceptable.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a219",
+   "date": "Mar 2026",
+   "product": "Season's Choice Steamed Super Sweet Corn",
+   "verdict": "recommended",
+   "category": "Produce",
+   "agency": "",
+   "note": "Steamed corn confirmed okay.",
+   "concerns": []
+  },
+  {
+   "id": "a220",
+   "date": "Mar 2026",
+   "product": "Boiron frozen raspberry puree",
+   "verdict": "recommended",
+   "category": "Produce",
+   "agency": "",
+   "note": "KLF hechsher confirmed good.",
+   "concerns": []
+  },
+  {
+   "id": "a221",
+   "date": "Feb 2026",
+   "product": "Candifi Lemonade Rings soft candy",
+   "verdict": "recommended",
+   "category": "Snacks",
+   "agency": "Minnesota Kosher (MNK)",
+   "note": "Minnesota Kosher hechsher confirmed good.",
+   "concerns": []
+  },
+  {
+   "id": "a222",
+   "date": "Feb 2026",
+   "product": "Maraschino cherry liqueur",
+   "verdict": "not-recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "Certification not reliable.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a223",
+   "date": "Feb 2026",
+   "product": "Kent Jelibon Sour Patch Karpuz candy",
+   "verdict": "not-recommended",
+   "category": "Snacks",
+   "agency": "",
+   "note": "Not kosher; approval shown was said not to be legitimate.",
+   "concerns": []
+  },
+  {
+   "id": "a224",
+   "date": "Feb 2026",
+   "product": "Member's Mark Original Stone Baked Naan",
+   "verdict": "not-recommended",
+   "category": "Bakery",
+   "agency": "Kashruth Council of Canada COR",
+   "note": "Not pas Yisroel; COR pareve.",
+   "concerns": [
+    "Pas Yisroel",
+    "Pareve / dairy status"
+   ]
+  },
+  {
+   "id": "a225",
+   "date": "Feb 2026",
+   "product": "Sweet Eva's Metallic Silver Star Sprinkles",
+   "verdict": "not-recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Hechsher not recommended.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a226",
+   "date": "Feb 2026",
+   "product": "Playo Tower Gumball Machine with Dubble Bubble gum",
+   "verdict": "recommended",
+   "category": "Snacks",
+   "agency": "",
+   "note": "Gum okay without a hechsher on this specific product.",
+   "concerns": []
+  },
+  {
+   "id": "a227",
+   "date": "Feb 2026",
+   "product": "Violife Supreme Cream Cheese alternative",
+   "verdict": "not-recommended",
+   "category": "Dairy",
+   "agency": "",
+   "note": "No longer recommended, despite older approvals.",
+   "concerns": []
+  },
+  {
+   "id": "a228",
+   "date": "Feb 2026",
+   "product": "Trader Joe's Organic Cacao Powder",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "Orthodox Union",
+   "note": "OU-certified cacao powder is fine.",
+   "concerns": []
+  },
+  {
+   "id": "a229",
+   "date": "Feb 2026",
+   "product": "Birds Eye Steamfresh Edamame in the Pod",
+   "verdict": "recommended",
+   "category": "Produce",
+   "agency": "",
+   "note": "Frozen edamame in the pod is okay to use.",
+   "concerns": []
+  },
+  {
+   "id": "a230",
+   "date": "Feb 2026",
+   "product": "Sun-dried tomatoes packed in oil",
+   "verdict": "not-recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Sun-dried tomatoes packed in oil are not acceptable.",
+   "concerns": []
+  },
+  {
+   "id": "a231",
+   "date": "Feb 2026",
+   "product": "Patrón Citrónge Orange Liqueur",
+   "verdict": "not-recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "Certification on this liqueur is listed as not recommended.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a232",
+   "date": "Feb 2026",
+   "product": "Lidl cooking spray (MK pareve)",
+   "verdict": "not-recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Certification on this spray is not recommended.",
+   "concerns": [
+    "Pareve / dairy status",
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a233",
+   "date": "Feb 2026",
+   "product": "Strongbow Gold Apple Hard Cider",
+   "verdict": "recommended",
+   "category": "Drinks",
+   "agency": "KF Kosher & Kehillas Mehadrin; Beis Din of Kehillas Federation",
+   "note": "KF-certified hard cider is okay.",
+   "concerns": []
+  },
+  {
+   "id": "a234",
+   "date": "Feb 2026",
+   "product": "Trader Joe's Cranberry Pecan Muffins",
+   "verdict": "recommended",
+   "category": "Bakery",
+   "agency": "",
+   "note": "Reliable certification, but not pas Yisroel and not cholov Yisroel.",
+   "concerns": [
+    "Pas Yisroel",
+    "Cholov Yisroel"
+   ]
+  },
+  {
+   "id": "a235",
+   "date": "Feb 2026",
+   "product": "Health-Ade Kombucha, Pink Lady Apple",
+   "verdict": "not-recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "Certification on this kombucha is not a recommended hechsher.",
+   "concerns": []
+  },
+  {
+   "id": "a236",
+   "date": "Feb 2026",
+   "product": "Premium Gouda slices, cholov Yisroel",
+   "verdict": "recommended",
+   "category": "Dairy",
+   "agency": "",
+   "note": "Reliable certification; labeled cholov Yisroel and kosher for Passover.",
+   "concerns": [
+    "Cholov Yisroel",
+    "Pesach"
+   ]
+  },
+  {
+   "id": "a237",
+   "date": "Feb 2026",
+   "product": "Melba Toast Thins",
+   "verdict": "recommended",
+   "category": "Bakery",
+   "agency": "",
+   "note": "Okay; labeled mezonot and kemach yoshon, kosher pareve.",
+   "concerns": [
+    "Yoshon",
+    "Pareve / dairy status"
+   ]
+  },
+  {
+   "id": "a238",
+   "date": "Feb 2026",
+   "product": "Cheese with OR4NL certification",
+   "verdict": "not-recommended",
+   "category": "Dairy",
+   "agency": "",
+   "note": "Not recommended under current standards.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a239",
+   "date": "Jan 2026",
+   "product": "Cavendish & Harvey Mixed Fruit Drops",
+   "verdict": "not-recommended",
+   "category": "Snacks",
+   "agency": "",
+   "note": "Certification on these fruit drops is not a recommended hechsher.",
+   "concerns": []
+  },
+  {
+   "id": "a240",
+   "date": "Jan 2026",
+   "product": "Oban Little Bay",
+   "verdict": "recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "Considered fine.",
+   "concerns": []
+  },
+  {
+   "id": "a241",
+   "date": "Jan 2026",
+   "product": "Leonessa Sandwich Cookies, oatmeal with chocolate filling",
+   "verdict": "recommended",
+   "category": "Bakery",
+   "agency": "",
+   "note": "Pas Yisroel.",
+   "concerns": [
+    "Pas Yisroel"
+   ]
+  },
+  {
+   "id": "a242",
+   "date": "Jan 2026",
+   "product": "Hellmann's mayonnaise produced in Canada",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "The Canadian product with the certification named in the question was considered acceptable.",
+   "concerns": []
+  },
+  {
+   "id": "a243",
+   "date": "Jan 2026",
+   "product": "Madecasse chocolate bar with roasted almonds",
+   "verdict": "not-recommended",
+   "category": "Snacks",
+   "agency": "",
+   "note": "Certification on this chocolate is not recommended.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a244",
+   "date": "Jan 2026",
+   "product": "The GFB Oatmeal, Apple + Cinnamon",
+   "verdict": "not-recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Certification on this oatmeal is not recommended.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a245",
+   "date": "Jan 2026",
+   "product": "Chili-lime seasoning blend",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Certification is okay for a spice blend.",
+   "concerns": []
+  },
+  {
+   "id": "a246",
+   "date": "Jan 2026",
+   "product": "Olives (KM pareve)",
+   "verdict": "not-recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Certification on these olives is not recommended.",
+   "concerns": [
+    "Pareve / dairy status",
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a247",
+   "date": "Jan 2026",
+   "product": "Natural Delights dates",
+   "verdict": "recommended",
+   "category": "Produce",
+   "agency": "",
+   "note": "Dates are acceptable.",
+   "concerns": []
+  },
+  {
+   "id": "a248",
+   "date": "Jan 2026",
+   "product": "Retina Clear Vision Support supplement capsules",
+   "verdict": "not-recommended",
+   "category": "Other",
+   "agency": "",
+   "note": "Not okay without a hechsher.",
+   "concerns": []
+  },
+  {
+   "id": "a249",
+   "date": "Jan 2026",
+   "product": "Della Natura Pitted Green Olives",
+   "verdict": "not-recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Certification on these olives is not recommended.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a250",
+   "date": "Jan 2026",
+   "product": "Cinnamon Toast Crunch Loaded cereal",
+   "verdict": "recommended",
+   "category": "Snacks",
+   "agency": "",
+   "note": "Fine; does not need to be pas Yisroel.",
+   "concerns": [
+    "Pas Yisroel"
+   ]
+  },
+  {
+   "id": "a251",
+   "date": "Jan 2026",
+   "product": "MadeGood Mornings Organic Baked Oat Cups, berry vanilla",
+   "verdict": "not-recommended",
+   "category": "Bakery",
+   "agency": "",
+   "note": "Needs to be pas Yisroel and is not pas Yisroel.",
+   "concerns": [
+    "Pas Yisroel"
+   ]
+  },
+  {
+   "id": "a252",
+   "date": "Jan 2026",
+   "product": "Hardbite Mango and Habanero Pepper potato chips",
+   "verdict": "recommended",
+   "category": "Snacks",
+   "agency": "",
+   "note": "Good hechsher; not bishul Yisroel.",
+   "concerns": [
+    "Bishul Yisroel"
+   ]
+  },
+  {
+   "id": "a253",
+   "date": "Jan 2026",
+   "product": "Roasted peanuts in the shell",
+   "verdict": "not-recommended",
+   "category": "Snacks",
+   "agency": "",
+   "note": "Needs a hechsher; not recommended without one.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a254",
+   "date": "Jan 2026",
+   "product": "Trader Joe's Maple Pecan Cold Brew Coffee Concentrate",
+   "verdict": "not-recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "Certification on this coffee concentrate is not reliable.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a255",
+   "date": "Jan 2026",
+   "product": "Upouria coffee syrup variety pack (French Vanilla, Mocha, Caramel)",
+   "verdict": "recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "HKA certification is good.",
+   "concerns": []
+  },
+  {
+   "id": "a256",
+   "date": "Jan 2026",
+   "product": "Fresh fish from a fish market or boat, cut with the vendor's knife",
+   "verdict": "recommended",
+   "category": "Other",
+   "agency": "",
+   "note": "Wash well before eating.",
+   "concerns": []
+  },
+  {
+   "id": "a257",
+   "date": "Jan 2026",
+   "product": "Canned fruit cocktail in light syrup",
+   "verdict": "not-recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Plain-K certification on this fruit cocktail is not reliable.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a258",
+   "date": "Jan 2026",
+   "product": "Satin Ice Brown food colour gel",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Certification is generally not recommended, but fine for this product.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a259",
+   "date": "Jan 2026",
+   "product": "Guava jam (KA pareve)",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "KA-certified guava jam is okay.",
+   "concerns": [
+    "Pareve / dairy status"
+   ]
+  },
+  {
+   "id": "a260",
+   "date": "Jan 2026",
+   "product": "Président cheese (KD)",
+   "verdict": "not-recommended",
+   "category": "Dairy",
+   "agency": "",
+   "note": "Not acceptable even for those who do not keep cholov Yisroel; gevinas akum.",
+   "concerns": [
+    "Cholov Yisroel"
+   ]
+  },
+  {
+   "id": "a261",
+   "date": "Jan 2026",
+   "product": "Shabbos blech on a non-kosher electric stovetop",
+   "verdict": "recommended",
+   "category": "Other",
+   "agency": "",
+   "note": "Using a regular Shabbos blech on top was said to be no problem.",
+   "concerns": []
+  },
+  {
+   "id": "a262",
+   "date": "Jan 2026",
+   "product": "Minute Maid orange juice with Triangle K",
+   "verdict": "not-recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "Not recommended with Triangle K certification.",
+   "concerns": []
+  },
+  {
+   "id": "a263",
+   "date": "Dec 2025",
+   "product": "Tartikov hechsher for dairy restaurants",
+   "verdict": "not-recommended",
+   "category": "Restaurant",
+   "agency": "Rabbi Yechiel Babad (Tartikover Rav)",
+   "note": "Not recommended for dairy restaurants.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a264",
+   "date": "Dec 2025",
+   "product": "Vegetable Collection Diced Red Potatoes, frozen",
+   "verdict": "recommended",
+   "category": "Produce",
+   "agency": "",
+   "note": "Fine without a hechsher if raw and uncooked.",
+   "concerns": []
+  },
+  {
+   "id": "a265",
+   "date": "Dec 2025",
+   "product": "Peeled garlic",
+   "verdict": "recommended",
+   "category": "Produce",
+   "agency": "",
+   "note": "No hechsher needed, but only buy when the root end is not totally cut off and very short root hairs are visible.",
+   "concerns": []
+  },
+  {
+   "id": "a266",
+   "date": "Dec 2025",
+   "product": "La Bri Osh French Chocolate Croissants",
+   "verdict": "not-recommended",
+   "category": "Bakery",
+   "agency": "",
+   "note": "Certification on these croissants is not a recommended hechsher.",
+   "concerns": []
+  },
+  {
+   "id": "a267",
+   "date": "Dec 2025",
+   "product": "Boiron Camilia teething relief liquid doses",
+   "verdict": "recommended",
+   "category": "Other",
+   "agency": "",
+   "note": "Okay to use.",
+   "concerns": []
+  },
+  {
+   "id": "a268",
+   "date": "Dec 2025",
+   "product": "Aldi sourdough round",
+   "verdict": "not-recommended",
+   "category": "Bakery",
+   "agency": "",
+   "note": "Certification is not reliable; pas Yisroel is not the issue.",
+   "concerns": [
+    "Pas Yisroel",
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a269",
+   "date": "Dec 2025",
+   "product": "Vital Proteins Beef Gelatin, unflavored",
+   "verdict": "not-recommended",
+   "category": "Other",
+   "agency": "",
+   "note": "Not kosher.",
+   "concerns": []
+  },
+  {
+   "id": "a270",
+   "date": "Dec 2025",
+   "product": "Charras Original Flavor tostadas",
+   "verdict": "recommended",
+   "category": "Snacks",
+   "agency": "",
+   "note": "Certification is good for this product.",
+   "concerns": []
+  },
+  {
+   "id": "a271",
+   "date": "Dec 2025",
+   "product": "Canada Dry Tonic Water",
+   "verdict": "recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "Kosher.",
+   "concerns": []
+  },
+  {
+   "id": "a272",
+   "date": "Dec 2025",
+   "product": "Wholesome Earth Only Oats Gluten Free Granola",
+   "verdict": "not-recommended",
+   "category": "Snacks",
+   "agency": "",
+   "note": "Certification on this granola is not recommended.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a273",
+   "date": "Dec 2025",
+   "product": "Sombrero Pasilla dry chili peppers",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Okay without a hechsher as shown, despite being from Mexico.",
+   "concerns": []
+  },
+  {
+   "id": "a274",
+   "date": "Dec 2025",
+   "product": "Tuscanini Italian Spelt Grissini Breadsticks, rosemary",
+   "verdict": "recommended",
+   "category": "Bakery",
+   "agency": "",
+   "note": "Confirmed pas Yisroel.",
+   "concerns": [
+    "Pas Yisroel"
+   ]
+  },
+  {
+   "id": "a275",
+   "date": "Dec 2025",
+   "product": "Frozen vegetables (blanched)",
+   "verdict": "recommended",
+   "category": "Produce",
+   "agency": "",
+   "note": "No hechsher needed; blanched rather than fully cooked, so no bishul Yisroel issue. Check for infestation problems.",
+   "concerns": [
+    "Bishul Yisroel"
+   ]
+  },
+  {
+   "id": "a276",
+   "date": "Dec 2025",
+   "product": "Trader Joe's latkes",
+   "verdict": "recommended",
+   "category": "Other",
+   "agency": "",
+   "note": "Bishul Yisroel.",
+   "concerns": [
+    "Bishul Yisroel"
+   ]
+  },
+  {
+   "id": "a277",
+   "date": "Nov 2025",
+   "product": "First Street Peas & Carrots (frozen)",
+   "verdict": "recommended",
+   "category": "Produce",
+   "agency": "",
+   "note": "No hechsher needed for this plain peas-and-carrots product as shown.",
+   "concerns": []
+  },
+  {
+   "id": "a278",
+   "date": "Nov 2025",
+   "product": "FlavCity Vanilla Cream All-in-One Protein Smoothie Powder",
+   "verdict": "not-recommended",
+   "category": "Other",
+   "agency": "",
+   "note": "The hechsher shown was said not to be acceptable.",
+   "concerns": []
+  },
+  {
+   "id": "a279",
+   "date": "Nov 2025",
+   "product": "Chocolate Puffs sweetened corn cereal (K-Maor)",
+   "verdict": "not-recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "The K-Maor hechsher shown was not recommended.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a280",
+   "date": "Nov 2025",
+   "product": "Great Value Mixed Fruit, frozen (pineapple, strawberries, peaches and mango)",
+   "verdict": "recommended",
+   "category": "Produce",
+   "agency": "",
+   "note": "Okay without hashgacha, including for smoothies, even though larger bags may bear a hechsher.",
+   "concerns": []
+  },
+  {
+   "id": "a281",
+   "date": "Nov 2025",
+   "product": "Ricola Honey Herb cough lozenges",
+   "verdict": "not-recommended",
+   "category": "Other",
+   "agency": "",
+   "note": "Not recommended in the discussion, despite some flavors appearing on a recommended list; certification was not accepted there.",
+   "concerns": [
+    "Hechsher reliability"
+   ]
+  },
+  {
+   "id": "a282",
+   "date": "Nov 2025",
+   "product": "Chasadim Tovim chocolate coins, orange flavor, pareve",
+   "verdict": "recommended",
+   "category": "Snacks",
+   "agency": "",
+   "note": "The pareve hechsher shown was confirmed acceptable.",
+   "concerns": [
+    "Pareve / dairy status"
+   ]
+  },
+  {
+   "id": "a283",
+   "date": "Nov 2025",
+   "product": "Happy Belly Chunked Mango and Sliced Strawberries (frozen)",
+   "verdict": "recommended",
+   "category": "Produce",
+   "agency": "",
+   "note": "Fine for smoothies where the ingredients are only mango and only strawberry respectively.",
+   "concerns": []
+  },
+  {
+   "id": "a284",
+   "date": "Nov 2025",
+   "product": "JFC Hakubai sweet rice (raw)",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Raw rice as shown does not need a hechsher.",
+   "concerns": []
+  },
+  {
+   "id": "a285",
+   "date": "Nov 2025",
+   "product": "Kuhne dill pickles (SHK)",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Confirmed good with the SHK hechsher shown. Note: an earlier answer days before said the opposite; this is the later ruling.",
+   "concerns": []
+  },
+  {
+   "id": "a286",
+   "date": "Nov 2025",
+   "product": "Basil Hayden Kentucky Straight Bourbon Whiskey",
+   "verdict": "recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "This variety was confirmed kosher; other varieties may not be, so check the specific bottle.",
+   "concerns": [
+    "Whisky / sherry casks"
+   ]
+  },
+  {
+   "id": "a287",
+   "date": "Nov 2025",
+   "product": "Garlic scapes",
+   "verdict": "recommended",
+   "category": "Produce",
+   "agency": "",
+   "note": "No hechsher needed.",
+   "concerns": []
+  },
+  {
+   "id": "a288",
+   "date": "Nov 2025",
+   "product": "Great Value Cold Brew Coffee Concentrate, Donut Shop, medium roast",
+   "verdict": "not-recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "The hechsher shown was said to be no good.",
+   "concerns": []
+  },
+  {
+   "id": "a289",
+   "date": "Nov 2025",
+   "product": "Sprats in spicy brine (K-Maor, product of Latvia)",
+   "verdict": "not-recommended",
+   "category": "Other",
+   "agency": "",
+   "note": "The K-Maor hechsher shown was said not to be good.",
+   "concerns": []
+  },
+  {
+   "id": "a290",
+   "date": "Nov 2025",
+   "product": "Trader Joe's Split Top Hot Dog Buns",
+   "verdict": "not-recommended",
+   "category": "Bakery",
+   "agency": "",
+   "note": "The BDK hechsher shown was said not to be recommended; pas Yisroel was not confirmed.",
+   "concerns": [
+    "Pas Yisroel"
+   ]
+  },
+  {
+   "id": "a291",
+   "date": "Nov 2025",
+   "product": "Simply Lemonade with Raspberry",
+   "verdict": "not-recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "Triangle K was not accepted for this lemonade; it was described as only for things that do not need a hechsher.",
+   "concerns": []
+  },
+  {
+   "id": "a292",
+   "date": "Nov 2025",
+   "product": "Givat Whipped Cream Cheese",
+   "verdict": "recommended",
+   "category": "Dairy",
+   "agency": "",
+   "note": "Confirmed good; marked kosher cholov Yisroel.",
+   "concerns": [
+    "Cholov Yisroel"
+   ]
+  },
+  {
+   "id": "a293",
+   "date": "Nov 2025",
+   "product": "Fish sold without skin",
+   "verdict": "not-recommended",
+   "category": "Other",
+   "agency": "",
+   "note": "Only acceptable with the skin on.",
+   "concerns": []
+  },
+  {
+   "id": "a294",
+   "date": "Nov 2025",
+   "product": "The Matzo Project Matzo Chips, salted",
+   "verdict": "not-recommended",
+   "category": "Snacks",
+   "agency": "",
+   "note": "Described as treif and not pas Yisroel; the listing also says not kosher for Passover.",
+   "concerns": [
+    "Pas Yisroel",
+    "Pesach"
+   ]
+  },
+  {
+   "id": "a295",
+   "date": "Nov 2025",
+   "product": "Prunes with Triangle K",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Triangle K is acceptable for prunes.",
+   "concerns": []
+  },
+  {
+   "id": "a296",
+   "date": "Nov 2025",
+   "product": "Trader Joe's Pitted Prunes",
+   "verdict": "recommended",
+   "category": "Produce",
+   "agency": "",
+   "note": "Confirmed good; Triangle K was accepted for these prunes.",
+   "concerns": []
+  },
+  {
+   "id": "a297",
+   "date": "Nov 2025",
+   "product": "Cacao HaGalil white chocolate bar",
+   "verdict": "not-recommended",
+   "category": "Snacks",
+   "agency": "",
+   "note": "Not accepted for Anash, despite the Nahariya marking and chalav Yisroel designation shown.",
+   "concerns": [
+    "Cholov Yisroel",
+    "Anash standard"
+   ]
+  },
+  {
+   "id": "a298",
+   "date": "Nov 2025",
+   "product": "Ballantine's Gold Seal 12-year Scotch whisky",
+   "verdict": "recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "Confirmed okay.",
+   "concerns": [
+    "Whisky / sherry casks"
+   ]
+  },
+  {
+   "id": "a299",
+   "date": "Nov 2025",
+   "product": "Marketside Tri-Color Coleslaw (green cabbage, carrots and red cabbage)",
+   "verdict": "recommended",
+   "category": "Produce",
+   "agency": "",
+   "note": "Okay without a hechsher as shown.",
+   "concerns": []
+  },
+  {
+   "id": "a300",
+   "date": "Nov 2025",
+   "product": "Marketside Organic Spring Mix (baby lettuce and baby greens)",
+   "verdict": "recommended",
+   "category": "Produce",
+   "agency": "",
+   "note": "The greens still need to be checked, despite being washed and ready to eat.",
+   "concerns": []
+  },
+  {
+   "id": "a301",
+   "date": "Nov 2025",
+   "product": "Sushiko, Los Angeles (sushi restaurant)",
+   "verdict": "recommended",
+   "category": "Restaurant",
+   "agency": "Rabbinical Council of California",
+   "note": "Confirmed as having a good hechsher under RCC supervision.",
+   "concerns": []
+  },
+  {
+   "id": "a302",
+   "date": "Nov 2025",
+   "product": "Applesauce with OU on the outer package and a K on the cup",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "Orthodox Union",
+   "note": "Acceptable as packaged.",
+   "concerns": []
+  },
+  {
+   "id": "a303",
+   "date": "Nov 2025",
+   "product": "Native Forest Organic Coconut Milk, unsweetened simple",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "Confirmed good; marked pareve.",
+   "concerns": [
+    "Pareve / dairy status"
+   ]
+  },
+  {
+   "id": "a304",
+   "date": "Nov 2025",
+   "product": "The Glenlivet Caribbean Reserve single malt Scotch whisky",
+   "verdict": "recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "Confirmed good as shown, including its Caribbean rum-cask finish.",
+   "concerns": [
+    "Whisky / sherry casks"
+   ]
+  },
+  {
+   "id": "a305",
+   "date": "Nov 2025",
+   "product": "Izzio Ciabatta Artisan Rolls",
+   "verdict": "recommended",
+   "category": "Bakery",
+   "agency": "",
+   "note": "Confirmed reliable and pas Yisroel.",
+   "concerns": [
+    "Pas Yisroel"
+   ]
+  },
+  {
+   "id": "a306",
+   "date": "Nov 2025",
+   "product": "Glatt Ranch Argentine beef",
+   "verdict": "not-recommended",
+   "category": "Meat",
+   "agency": "",
+   "note": "Confirmed not chassidishe shechita.",
+   "concerns": []
+  },
+  {
+   "id": "a307",
+   "date": "Nov 2025",
+   "product": "Gardein plant-based f'sh filets",
+   "verdict": "recommended",
+   "category": "Other",
+   "agency": "",
+   "note": "The hechsher was confirmed good.",
+   "concerns": []
+  },
+  {
+   "id": "a308",
+   "date": "Nov 2025",
+   "product": "Goya Chipotle Peppers in Adobo Sauce",
+   "verdict": "recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "KMD was confirmed okay for this product.",
+   "concerns": []
+  },
+  {
+   "id": "a309",
+   "date": "Nov 2025",
+   "product": "La Preferida Chipotle Peppers with Adobo Sauce",
+   "verdict": "not-recommended",
+   "category": "Pantry",
+   "agency": "",
+   "note": "The hechsher shown was said not to be okay for this product.",
+   "concerns": []
+  },
+  {
+   "id": "a310",
+   "date": "Oct 2025",
+   "product": "La Brea Bakery Pretzel Buns",
+   "verdict": "recommended",
+   "category": "Bakery",
+   "agency": "Kosher Supervision of America",
+   "note": "Kosher under KSA, but fully baked and not pas Yisroel.",
+   "concerns": [
+    "Pas Yisroel"
+   ]
+  },
+  {
+   "id": "a311",
+   "date": "Oct 2025",
+   "product": "GreenWise Bake at Home Everything Sourdough Bread",
+   "verdict": "recommended",
+   "category": "Bakery",
+   "agency": "",
+   "note": "Good hechsher and pas Yisroel, as marked pareve P.Y.",
+   "concerns": [
+    "Pas Yisroel",
+    "Pareve / dairy status"
+   ]
+  },
+  {
+   "id": "a312",
+   "date": "Oct 2025",
+   "product": "Ouzo 12",
+   "verdict": "not-recommended",
+   "category": "Drinks",
+   "agency": "",
+   "note": "Not recommended.",
+   "concerns": []
+  },
+  {
+   "id": "k1",
+   "date": "Dec 2026",
+   "product": "Alma Gouda cheese (גבינות גאודה עלמה), imported from Poland",
+   "verdict": "recommended",
+   "category": "Dairy",
+   "agency": "",
+   "note": "Listed by Kosharot on its world list as mehadrin — product-specific: Alma Gouda imported from Poland only, not a general agency approval. Source: kosharot.co.il/world",
+   "concerns": [
+    "Hechsher reliability",
+    "Pareve / dairy status"
+   ]
+  }
+ ]
+}

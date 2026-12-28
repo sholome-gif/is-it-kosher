@@ -1,0 +1,12 @@
+{
+  "name": "is-it-kosher",
+  "owner": { "name": "NYCandrun" },
+  "metadata": { "description": "Is It Kosher for Claude" },
+  "plugins": [
+    {
+      "name": "is-it-kosher",
+      "source": "./claude-plugin",
+      "description": "Reads the kosher symbols on a photo of a package and looks them up; also alcohol, Slurpee, produce and ingredient lists."
+    }
+  ]
+}

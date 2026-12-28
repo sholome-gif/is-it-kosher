@@ -1,0 +1,310 @@
+# How seals are really printed: each line is read off the pictures bundled for that agency, at full size. Wording
+# that cannot be read there is left out. harvest.py asks the app about each one; build_data.py makes real-seals.json.
+#
+# agency id | letters | outline (star5, star6 with the points) | English wording | Hebrew wording | mark
+orthodox-union | U | circle
+ok-kosher-certification | K | circle
+star-k-kosher-certification | K | star5
+star-k-kosher-certification | K | star5 | | ועד הכשרות בלטימאר
+kof-k-kosher-supervision | K | other | | | hebrew-letter-shape
+kof-k-kosher-supervision | K | none | | | hebrew-letter-shape
+crc-chicago-rabbinical-council | CRC | triangle | KOSHER
+crc-chicago-rabbinical-council | CRC | triangle
+crc-chicago-rabbinical-council | CRC | triangle | KOSHER PAREVE
+kashruth-council-of-canada-cor | COR | oval | | כשר
+kashruth-council-of-canada-cor | COR | oval | 112 | כשר
+kashruth-council-of-canada-cor | COR | oval | DAIRY LAITIER | כשר
+vaad-hair-of-montreal | MK | circle
+vaad-hair-of-montreal | MK | circle | YOUR KASHRUTH GUARANTEE VOTRE GARANTIE DE KASHRUTH
+vaad-hair-of-montreal | MK | circle | | מאנטריאל מהדרין | ribbon
+klbd-london-beis-din | KLBD | none
+klbd-london-beis-din | KLBD | other
+klbd-london-beis-din | KLBD | circle | | בהכשר בית דין צדק דקהילה קדושה לונדון והמדינה
+manchester-beis-din | MK | circle | MANCHESTER BETH DIN | בית דין צדק מנשסתר
+manchester-beis-din | MK | oval | Under Strict Supervision of The Manchester Beis Din Mehadrin | בד״ץ מנשסתר מהדרין בהשגחת הרב יהודה אשר שטיינער
+kedassia-union-of-orthodox-hebrew-congs-uohc | | circle | KEDASSIA Under the supervision of the Rabbinate of the Union of Orthodox Hebrew Congregations London | כשר כדתיא
+kedassia-union-of-orthodox-hebrew-congs-uohc | | circle | | בהשגחת הבד״ץ דהתאחדות קהלות החרדים לונדון כשר למהדרין כדתיא
+vaad-hakashrus-of-denver | K | scroll
+kehilla-kosher-heart-k-igud-hakashrus-of-los-angeles | K | heart
+kehilla-kosher-heart-k-igud-hakashrus-of-los-angeles | K | other
+rabbinical-council-of-california | RCC | none
+rabbinical-council-of-california | KRCC | none
+kosher-supervision-of-america | KSA | box
+kosher-supervision-of-america | KSA | box | KOSHER
+kosher-supervision-of-america | KSA | box | | כשר למהדרין
+truly-kosher-certification-tk-kosher | TK | square | KOSHER
+vaad-of-northern-california-sunrise-kosher | K | other | VAAD OF NORTHERN CALIFORNIA
+earth-kosher-certification-agency | K | globe
+earth-kosher-certification-agency | K | circle | www.earthkosher.com | | globe
+vaad-hakashrus-of-greater-waterbury | VK | circle | VAAD HAKASHRUS OF GREATER WATERBURY | ועד הכשרות דוואטערבערי
+diamond-k-industrial-division-of-the-orb | K | diamond
+orthodox-rabbinical-board-orb | ORB | diamond
+orthodox-rabbinical-board-orb | ORB | diamond | | | ribbon
+sunshine-state-kosher | | other | SUNSHINE STATE KOSHER
+gesher-k | K | star6 | Gesher
+kosher-miami-dade-vaad | KM | none
+kosher-miami-dade-vaad | KM | double-circle
+miami-kosher-non-cholov-yisroel-division | KDM | oval | NON CHOLOV YISROEL
+orthodox-vaad-of-orlando | OVO | circle | Orthodox Vaad of Orlando | ועד הרבנים ד׳אורלנדו
+vaad-hakashrus-of-atlanta | AKC | circle | | | leaf
+vaad-hakashrus-of-atlanta | AKC | other
+texas-k | K | map
+blue-ribbon-kosher | K | rosette | | | ribbon
+midwest-kosher | MK | square | MIDWEST KOSHER
+vaad-hakashrus-of-kansas-city | KCK | square | Vaad HaKashruth KANSAS CITY
+louisiana-kashrut-committee-chabad | LKC | map
+vaad-hakashrus-of-eastern-canada-and-maine | EK | circle
+star-d-kosher-supervision | D | other | DAIRY | | star
+star-s | S | star5
+rabbinical-council-of-greater-washington | K | other | CAPITOL KASHRUTH Rabbinical Council of Greater Washington
+vaad-harabonim-of-new-england | KVH | none
+vaad-harabonim-of-new-england | KVH | box | KVH KOSHER
+massachusetts-kosher-commission | K | circle | MASSACHUSETTS KOSHER COMMISSION | | map
+council-of-orthodox-rabbis-of-greater-detroit | KR | none | COUNCIL OF ORTHODOX RABBIS OF GREATER DETROIT
+minnesota-kosher-mnk | K | map | MINNESOTA KOSHER
+united-mehadrin-kosher | MK | other
+united-mehadrin-kosher | K | other
+united-mehadrin-kosher | K | oval
+vaad-hoeir-of-st-louis | OVK | oval
+vaad-hoeir-of-st-louis | V | circle | | כשר
+vaad-hakashrus-of-montana | K | diamond | Vaad HaKashrus of Montana
+kashrus-council-of-lakewood-nj | KCL | oval | KEHILLOS CHAREIDIM LAKEWOOD & CENTRAL JERSEY
+lakewood-kashrus-organization-lko | LK | circle | LAKEWOOD KASHRUS ORGANIZATION
+kashrus-council-of-lakewood-nj | | oval | | ועד הכשרות קהילות חרדים ליקוואוד וסענטרל דזשערזי
+jersey-shore-orthodox-rabbinate-jsor | JSOR | box | JERSEY SHORE ORTHODOX RABBINATE KOSHER
+jersey-shore-orthodox-rabbinate-jsor | JSOR | star6 | | | map
+vaad-hakashruth-of-raritan-valley | RV | circle | VAAD HARABBONIM OF RARITAN VALLEY | ועד הרבנים דראריטן וולי
+rabbi-aaron-mendelson | | other | RABBI AARON MENDELSON | תחת השגחת הרב אהרן מנדלסון
+chelkas-hakashrus-of-zichron-yaakov | | oval | Lakewood NJ | כשר למהדרין חלקת הכשרות זכרון יעקב ליקוואוד נגז
+vaad-harabonim-of-metro-west | | circle | VAAD HARABONIM METROWEST, NJ | ועד הרבנים | map
+vaad-harabanim-rab-council-of-bergen-cnty-rcbc | RCBC | oval | | כשר ועד הרבנים
+vaad-hakashrus-of-the-capital-district | VCD | star6
+vaad-hakashrus-mishmeres-l-mishmeres | | other | | בהשגחת וועד הכשרות וביד״ץ משמרת למשמרת
+rabbi-nussen-naftali-horowitz | | circle | | נעשה בהשגחת הרב נתן נפתלי הורוויץ רב דביהמ״ד אור יחזקאל בארא פארק
+tarnopol-kashrus | | other | KOSHER TARNOPOL
+tarnopol-kashrus | TK | other | TARNOPOL KASHRUS
+tarnopol-kashrus | | other | | וועד הכשרות טארנאפאל
+tarnopol-kashrus | | other | | בהשגחת הרה״ג רבי נפתלי מאיר באב״ד שליט״א אבד״ק טארנאפאל
+beth-din-minchas-chinuch | BDMC | circle | BETH DIN MINCHAS CHINUCH TARTIKOV KASHRUS DIVISION KOSHER
+beth-din-minchas-chinuch | | other | | בהשגחת בית דין מנחת חינוך טארטיקוב מחלקת הכשרות
+beth-din-minchas-chinuch | | other | | בהשגחת בית דין צדק דקהל מנחת חינוך טארטיקוב
+vaad-hakashrus-crown-heights-inc | CHK | none | | | crown
+beth-din-hameyuchud-l-inyonei-kashrus | CRC | oval | OF THE UNITED STATES AND CANADA
+beth-din-hameyuchud-l-inyonei-kashrus | CRC | circle | EST 1953 KASHRUS
+beth-din-hameyuchud-l-inyonei-kashrus | | rosette | | בהשגחת בי״ד המיוחד לעניני כשרות | ribbon
+rabbi-yechiel-babad-tartikover-rav | | rosette | TARTIKOV Rabbi Yechiel Babad | הרה״ג יחיאל באב״ד אב״ד בהשגחת טארטיקוב | ribbon
+rabbi-yechiel-babad-tartikover-rav | K | rosette | | | ribbon
+rabbi-shlomo-zvi-stern-debrecener-rav | D | other | | בהשגחת הרה״ג ר׳ שלמה צבי שטערן שליט״א אב״ד דעברעצין
+nirbater-rav-rabbi-aaron-teitelbaum | | circle | | נעשה תחת השגחת הרה״ג אהרן טייטעלבוים אבדק״ק נירבאטור
+rabbi-nuchem-efraim-teitelbaum-volover-rav | VK | circle | VOLOVE KASHRUS
+rabbi-nuchem-efraim-teitelbaum-volover-rav | | circle | | נעשה תחת השגחת הרה״ג נחום אפרים טייטלבוים אבדק״ק וואלאווע
+vaad-hakashrus-belz-usa | | diamond | BELZ KOSHER SUPERVISION RABBI ASHER ECKSTEIN | וועד הכשרות מחזיקי הדת בפיקוח הרב אשר עקשטיין שליט״א
+vaad-harabanim-of-flatbush | VHF | oval | | בהשגחת ועד הכשרות דפלטבוש כשר למהדרין
+vaad-harabanim-of-flatbush | | circle | | ועד הרבנים דפלטבוש מחלקת כשרות
+vaad-hakashrus-of-five-towns-and-far-rockaway | | none | VAAD HAKASHRUS Five Towns Far Rockaway
+vaad-harabonim-of-queens | VHQ | box
+vaad-harabonim-of-queens | VHQ | box | VAAD HARABONIM OF QUEENS
+vaad-hakashrus-of-buffalo | BVK | none
+vaad-hakashrus-of-buffalo | BK | box
+rabbi-menachem-meir-weissmandel | | circle | | מנחם מאיר ווייסמאנדל אב״ד דקהל תורת חמ״ד נייטרא מאנסי
+rabbi-chaim-meir-wagshal | | box | UNDER THE STRICT SUPERVISION OF RABBI C. M. WAGSHAL MONSEY, NY | בהשגחת הרב חיים מאיר וואגשאהל אבדק״ק שינאווא שליט״א
+new-square-beth-din-of-kashrus | NSK | oval | New Square Kashrus
+new-square-beth-din-of-kashrus | NSKC | diamond | | בהשגחת בד״ץ סקווירא לעניני כשרות
+new-square-beth-din-of-kashrus | | diamond | | בהשגחת בד״ץ סקווירא לעניני כשרות
+khal-adath-jeshurun-breuer-s | KAJ | box
+khal-adath-jeshurun-breuer-s | | circle | | בהשגחת בד״ץ דקהל עדת ישורון וואשינגטאן הייטס נ.י.
+vkr | VKR | oval
+rochester-kehillah-kosher-rkk | RKK | circle | Rochester Kehillah Kosher
+cincinnati-vaad-hoier-cincinnati-central-kosher | CK | circle | CINCINNATI KOSHER
+cleveland-kosher | | square | CLEVELAND KOSHER | | crown
+ches-kosher | K | other | | | hebrew-letter-shape
+oregon-kosher | K | map
+oregon-kosher | K | circle | Oregon Kosher Certified | | map
+lancaster-county-kosher | KPA | other | KosherPA.com Local Service National Reputation
+keystone-k-philadelphia | K | other
+rabbi-yitzchok-m-leizerowski | KORS | circle | KOSHER ORTHODOX SUPERVISION
+rabbi-yitzchok-m-leizerowski | K | circle | KOSHER ORTHODOX SUPERVISION
+rhode-island-kosher | RI | circle | | כשר
+vaad-hakashrus-of-charleston | KCC | circle | Kosher Commission of Charleston South Carolina | ועד הכשרות דטשארלסטאן
+dallas-kosher-vaad-hakashrus-of-dallas | DK | none
+dallas-kosher-vaad-hakashrus-of-dallas | K | other | D
+houston-kashruth-association | HKA | scroll
+mehadrin-kashrus-of-texas-mkt | MK | map | mehadrin kashrus Texas | כשר למהדרין
+vaad-hakashrus-of-tidewater | HVT | circle | VAAD HAKASHRUS OF TIDEWATER
+vaad-hakashrus-of-tidewater | HVT | circle
+vaad-harabanim-of-greater-seattle | K | other | VKS
+vaad-harabanim-of-greater-seattle | K | other
+kosher-supervisors-of-wisconsin | K | circle | KOSHER SUPERVISORS OF WISCONSIN | | map
+kosher-supervisors-of-wisconsin | KSW | circle | KOSHER SUPERVISORS OF WISCONSIN
+orthodox-rabbinical-council-of-british-columbia | BCK | box
+orthodox-rabbinical-council-of-british-columbia | BCK | circle | Orthodox Rabbinical Council of British Columbia | ועד הרבנים
+orthodox-rabbinical-council-of-british-columbia | KV | none | KOSHER CHECK
+orthodox-rabbinical-council-of-british-columbia | | box | KOSHER CHECK
+ottawa-vaad-hakashrut | VH | circle
+ottawa-vaad-hakashrut | | circle | UNDER THE SUPERVISION OF THE OTTAWA VAAD HAKASHRUTH KOSHER
+ajdut-israel-kosher-asociacion-religiosa-educative | AK | circle
+yeshiva-and-kolel-jafetz-jaim | | other | VAAD HAKASHRUT MEHADRIN YESHIVAT JAFETZ JAIM ARGENTINA | יהדות התורה
+chabad-of-aruba | | circle | KOSHER ARUBA www.JewishAruba.com
+chabad-of-aruba | | circle | KOSHER ARUBA Under the supervision of Rabbi Ahron Blasberg Chabad Aruba www.JewishAruba.com | כשר למהדרין בהשגחת הרב אהרן הכהן בלסברג
+kosher-authority-of-australia-and-nz | KA | diamond | | כשר
+kosher-australia-pty-inc-melbourne-kosher | K | map
+kosher-australia-pty-inc-melbourne-kosher | K | circle | KOSHER PAREVE | | map
+kosher-australia-pty-inc-melbourne-kosher | K | circle | | | map
+chabad-of-the-bahamas-kosher-bahamas | BK | box | CHABAD BAHAMAS KOSHER
+gateshead-kashrus-authority | GKA | oval | GATESHEAD KASHRUS AUTHORITY
+gateshead-kashrus-authority | GKA | oval | Gateshead Kashrus Authority | ועד הכשרות גייטסהעד | ribbon
+kf-kosher-kehillas-mehadrin-beis-din-of-kehillas-federation | KF | hexagon
+kf-kosher-kehillas-mehadrin-beis-din-of-kehillas-federation | | hexagon | | הרב שרגא פייבל זיממערמאן רב אב״ד קהילת פעדעריישן לונדון בד״ץ קהילת מהדרין
+bir-badatz-iggud-rabbonim | BIR | other
+bir-badatz-iggud-rabbonim | | shield | | מיסודו של הרב אשר יעקב וועסטהיים זצ״ל בהשגחת הרב שלום לנדאו שליט״א
+bir-badatz-iggud-rabbonim | | other | | מיסודו של הרב אשר יעקב וועסטהיים זצ״ל מנשסתר בד״צ איגוד רבנים בנשיאות הרב שלום לנדאו שליט״א
+kosher-supervision-c-i-o-p | | oval | RAV M. ROTTENBERG Produit AGREE Par la C.I.O.P. PARIS | באישור קהילת החרדים פאריש כשר הרה״ג מ ראטטענבערג
+kosher-supervision-c-i-o-p | | circle | RAV M. ROTTENBERG C.I.O.P. PARIS | הרה״ג מ ראטטענבערג כשר | scroll
+rabbinate-kehal-yereim-paris | | circle | Rabbinat Orthodoxe Kehal Yereim Paris | קהל יראים פאריס
+rabbi-chaim-yitzchok-eizik-landau | | oval | | בהשגחת משה יהודא ליב לנדא רב אב״ד דבני ברק
+rabbi-chaim-yitzchok-eizik-landau | | oval | | בהשגחת חיים יצחק אייזיק לנדא שבח צבי רוזנבלט
+badatz-she-eris-yisroel | | other | | בהשגחת בד״ץ שארית ישראל
+beth-din-zedek-of-eda-hacharedith-of-jerusalem | | other | | בהשגחת הבד״ץ של העדה החרדית ירושלים
+badatz-mehadrin | | circle | | בהשגחת בד״ץ מהדרין הרב אברהם רובין
+badatz-mehadrin | | circle | Under the supervision of B.D.Z. Mehadrin Horav Avraham Rubin
+badatz-agudas-ashkenazim-ikc-italy-kosher-cert | IKC | oval | ITALY KOSHER CERTIFICATION
+jay-kosher-chabad-of-guadalajara | K | circle | JAY-KOSHER CERTIFICATION | אש
+jay-kosher-chabad-of-guadalajara | K | box | KOSHER-PAREVE | אש
+hashgacha-charedis-of-mexico-koshermex | | other | KOSHERMEX
+kosher-east | KE | circle
+caribbean-kosher | K | circle | caribbean kosher | | palm
+singapore-kashruth-services-asia-kosher | SK | circle
+singapore-kashruth-services-asia-kosher | | circle | M. ABERGEL RABBI OF THE JEWISH COMMUNITY OF SINGAPORE | הרב מרדכי אבירגל רב דק״ק סינגפור
+johannesburg-beis-din-union-of-orthodox-syn-sa | BD | diamond | UOS SA
+vaad-hakashrus-of-ukraine-uk | UK | hexagon | UKRAINIAN KOSHER
+vaad-hakashrus-of-ukraine-uk | UK | circle | KOSHER UKRAINE
+emirates-agency-for-kosher-certificate-eakc | | other | Emirates Agency For Kosher Certificate (EAKC)
+kosher-vietnam | KV | circle
+badatz-amsterdam | | circle | Beth Din Tzedek Amsterdam | בית דין צדק דק״ק אמשטרדם
+badatz-beit-yosef | | other | | בהשגחת בד״צ בית יוסף הגאון רבי עובדיה יוסף שליט״א | crown
+badatz-yoreh-deah | | oval | | בהשגחת בד״ץ יורה דעה הרה״ג שלמה מחפוד שליט״א
+badatz-chatam-sofer-bnei-brak | | circle | | בהשגחת הבד״ץ חוג חתם סופר בני ברק כשר למהדרין
+kashrut-lemehadrin-efrati | | other | | כשרות למהדרין בראשות הגר״י אפרתי שליט״א שע״י מרכז החקלאות ע״פ התורה
+badatz-agudat-israel | | other | | בהשגחת הבד״צ של אגודת ישראל | leaf
+central-california-kosher | CCK | none
+central-california-kosher | CK | none
+diamond-k-non-cholov-yisroel-division-orb | K | diamond | | | ribbon
+florida-k-kashrus-service | K | map
+florida-k-kashrus-service | K | circle | Florida
+florida-k-kashrus-service | K | circle | | | map
+rcf-rabbinate-of-central-north-florida | RCF | box | Rabbinate of Central & North Florida | ועד הרבנים דמרכז פלורידה | building
+rcf-rabbinate-of-central-north-florida | RCF | rosette | VAAD KOSHER
+kosher-savannah | KSAV | square
+kosher-savannah | SAVK | box
+indianapolis-beth-din-lubavitch-of-indiana | K | map
+indianapolis-beth-din-lubavitch-of-indiana | K | map | Indianapolis Beth Din
+indianapolis-beth-din-lubavitch-of-indiana | | map | INDIANAPOLIS BETH DIN | | scroll
+passaic-clifton-kashrus-inc | PCK | none
+rabbi-avrohom-y-h-friedlander-rav-kahal-d-hivnov | KHC | circle | | הרה״ג אברהם יהושע העשיל פריעדלאנדער בהשגחת אבד״ק היבנוב
+kehilah-kashrus-flatbush-community-kashrus | | circle | | קהלות המאוחדות למען הכשרות קהלה כשרות
+vaad-hakashrus-of-mechon-l-hoyroa | | circle | | בהשגחת ועד הכשרות שע״י מכון להוראה
+rabbi-yitzchok-lebovitz-k-hal-yeriem | | circle | | בהשגחת הרב ר׳ יצחק לעבאוויטש שליט״א רב דקהל עדת יראים וואודריטש
+vaad-harabbonim-hachareidis-kashrus-cleveland-oh | | circle | | הרב יצחק יהודה בלום שליט״א הרב שמואל שפיץ שליט״א וועד הרבנים החרדית המיוחד לעניני כשרות ד׳קליוולאנד
+rabbi-yosef-feigelstock | | circle | | בהשגחת הרב יוסף יצחק פייגעלשטאק שליט״א
+israelitische-orthodoxe-gemeente-machzikei-hadass | AK | circle
+machzikei-hadas-brussels | | circle | | בהשגחת הרבנות ובית הדין לקהילת מחזיקי הדת בריסל כשר
+machzichei-hadass-communities-manchester | | box | MEHADRIN MACHZIKEI HADASS MANCHESTER | מהדרין כשר
+office-du-kosher-adath-yereim-igoud-h-aredi | FK | other
+office-du-kosher-adath-yereim-igoud-h-aredi | | other | ADATH-YEREIM | עדת יראים | scroll
+beit-midrash-gavoha-halacha-agricultural-sett | | other | | כשרות למהדרין בראשות הגר״י אפרתי שליט״א שע״י מרכז החקלאות ע״פ התורה
+rabbi-moshe-seckbach | SK | circle
+shevet-ahim-comunidad-hebrea-de-panama | K | none | | כשר | crown
+chabad-lubavitch-of-puerto-rico | | none | CHABAD OF PUERTO RICO The Rohr Jewish Center Serving the Caribbean | | palm
+israelit-religiongesellschaft-irgz-adas-jeshurun | | circle | RABBINAT ISR. R.G. ZURICH | בהשגחת בית דין עדת ישורון ציריך
+eu-k-eurokosher | EUK | oval | KOSHER BADATZ MEHADRIN MILAN, ITALY RABBI AVRAHAM HAZAN | כשר בהשגחת הרב אברהם חזן בד״צ מהדרין מילנו, איטליה
+ksh-shomrei-hadas-antwerp | | rosette | | תחת השגחת בד״צ שומרי הדת אנטווערפען | ribbon
+lamed-k | K | tablet | LUBAVITCH | בית דין מיוחד לכשרות מרבני ליובאוויטש
+rabbinat-agudas-achim-zurich | | circle | RABBINAT AGUDAS ACHIM ZURICH Unter Aufsicht | בהשגחת האב״ד דק״ק א״א ציריך
+rcoc | K | other | | | leaf
+rcoc | K | circle | | | leaf
+mk | MK | circle | MKosher | כשר
+merco-kosher-mk | MK | globe | Merco Kosher
+top-k | K | other | | | stripes
+rome-rabbinate | | circle | KOSHER UNDER THE SUPERVISION OF THE RABBINATE OF ROME | בהשגחת בד״צ דק״ק רומא יע״א
+milan-rabbinate | K | other | | | crown
+beth-din-de-lyon | K | circle | BDL | בהשגחת בד״ץ ליאון | crown
+chief-rabbinate-of-denmark | K | rosette | VAAD HAKASHRUS OF BETH DIN COPENHAGEN DENMARK | ועד הכשרות של ק״ק קופנהגן דנמרק
+bka | BKA | circle | KOSHER PARVE
+asian-kosher-services | K | circle | ASIAN KOSHER SERVICES | ועד הכשרות דאסיה
+machon-l-kashrus-rabbi-unger | | circle | RABBI M. UNGAR NEW SQUARE N.Y. | ניו סקווירא | building
+berlin-rabbinate | | circle | RABBINER Y EHRENBERG BERLIN | הרב יצחק אב״ד דק״ק ברלין
+schleswig-holstein-rabbinate | SHK | circle | Rabbi D.T. Barsilay Schleswig-Holstein | רבנות שלעסוויג הולשטיין הרב דב לוי ברזילי כשר
+nk | NK | none
+vaad-hakashrus-chai-k | K | map | | חי
+agudat-israel-argentina | | triangle | | אגי ועד הכשרות
+rabbi-binyamin-gruber | | circle | KOSHER | בנימין הלוי גרובער בהשגחת
+chief-rabbinate-of-the-netherlands-nik | | tablet | UNDER SUPERVISION OF THE CHIEF RABBINATE OF HOLLAND | בהשגחת הרבנות הראשית לנעדרלאנד
+chief-rabbinate-of-russia | KR | circle
+chief-rabbinate-of-russia | | oval | | בהשגחת הבד״ץ אגודת הרבנים רוסי׳א הרה״ר בערל לאזאר אב״ד
+rabbanut-lachish | | circle | | הרב נח וז׳ונסקי רבנות מ.א. לכיש
+badatz-bnei-zion | | other | | בהשגחת בד״צ בני ציון ירושלים הגאון הגדול רבנו בן ציון מוצפי שליט״א | crown
+padua-rabbinate | K | other | Under supervision of Rabbi A. Locci Chief Rabbi of Padua | כשר | crown
+cyprus-kosher | CK | scroll | Cyprus kosher Rabbi Arie Zeev Raskin
+bd-cape-town | BD | diamond | UOS SA KASHRUT | בית דין צדק דק״ק קייפטאון והמדינה
+badatz-chug-chatam-sofer-petach-tikva | | other | | המהדרין מן המהדרין בהשגחת הבד״ץ חוג חתם סופר פתח תקוה בארה״ק
+bais-din-tzedek-of-agudath-israel-moetzes-hakashrus | | other | | בהשגחת הבד״צ של אגודת ישראל | leaf
+k-rabbi-schlesinger | K | circle | RABBI SCHLESINGER STRASBOURG
+badatz-hidur-hakashrut-petach-tikva | | other | | כשר למהדרין בד״ץ בהידור הכשרות ע״י הרבנות הראשית פ״ת
+chief-rabbinate-chalak-red-sticker | | box | | חלק באישור הרבנות הראשית
+crc-chicago-rabbinical-council | CRC | triangle | KOSHER DAIRY
+ok-kosher-certification | K | circle | KOSHER
+triangle-k | K | triangle
+# Other printed forms of the same agencies, read off COR's and Dallas Kosher's own symbol cards and kashrut.com at full size.
+beit-midrash-gavoha-halacha-agricultural-sett | | other | | כשרות למהדרין הגר״י אפרתי שליט״א
+kashrut-lemehadrin-efrati | | other | | כשרות למהדרין הגר״י אפרתי שליט״א
+florida-k-kashrus-service | | circle | UNDER THE SUPERVISION OF Rabbi Sholom B. Dubov ORLANDO ORTHODOX RABBINATE Kosher | הרב שלום דובער דובאוו כשר
+florida-k-kashrus-service | K | circle | UNDER STRICT ORTHODOX SUPERVISION OF RABBI SHOLOM B. DUBOV
+florida-k-kashrus-service | K | circle | UNDER STRICT ORTHODOX SUPERVISION OF THE FLORIDA K KOSHER | | map
+prague-rabbinate | | circle | | אפרים סידון הרב הראשי הרבנות הראשית ק״ק פראג | building
+diamond-k | K | diamond
+rabbi-sholom-tzvi-adler-toronto | | oval | | נעשה תחת השגחת מהדרין טאראנטא הרב שלום צבי אדלער שליט״א
+rabbi-yehoshua-katz | | oval | | נעשה תחת השגחת אבד״ק מאגרוב הרה״ג רבי יהושע כ״ץ שליט״א
+bka | | oval | | כשר בהשגחת הרב מ.א. איליאוויטש שליט״א אב״ד דקהלת החרדים ס. פאולו בראזיל
+rabbi-nuchem-efraim-teitelbaum-volover-rav | VK | rosette | VOLOVE KASHRUS
+new-square-beth-din-of-kashrus | | diamond | | בהשגחת בית דין לעניני כשרות דשיכון סקווירא יע״א
+rabbi-binyamin-gruber | | circle | RABBI BINYUMIN GRUBER | בנימין הלוי גרובער
+rabbi-yechiel-babad-tartikover-rav | | circle | UNDER SUPERVISION OF RABBI YECHIEL BABAD TARTIKOVER RAV
+khal-adath-jeshurun-breuer-s | KAJ | circle | | בהשגחת בד״ץ דקהל עדת ישורון
+rabbinical-council-of-california | | circle | VAAD HAKASHRUT RABBINICAL COUNCIL OF CALIFORNIA | ועד הכשרות ועד הרבנים דקליפארניא
+lancaster-county-kosher | K | map | Lancaster County Kosher
+kosher-australia-pty-inc-melbourne-kosher | K | circle | KOSHER AUSTRALIA PTY. LTD. WWW.KOSHER.ORG.AU | | map
+kosher-australia-pty-inc-melbourne-kosher | K | circle | Under the Strict Supervision of Kosher Australia | | map
+kosher-australia-pty-inc-melbourne-kosher | MK | circle | MELBOURNE KASHRUT AUSTRALIA
+kashruth-council-of-canada-cor | COR | circle
+ottawa-vaad-hakashrut | | oval | Produced under the Supervision of the Ottawa Vaad HaKashrut
+kosher-east | KE | circle | KOSHER EAST
+jay-kosher-chabad-of-guadalajara | K | other | JAY KOSHER
+coordinated-kosher-supervision | CK | oval
+
+# Agencies recommended by other lists than cRc's: read off the bundled picture, the agency's own site, or kashrut.com's directory.
+louisville-vaad-hakashrut | LVH | oval | KOSHER
+korc | KORC | square
+kmd | KMD | oval | MEXICO KOSHER | ועד הכשרות של ק״ק מגן דוד ת״ו
+rabbanut-ariel | | other | | מועצה דתית אריאל
+rabbanut-afula | | other | | מועצה דתית עפולה מחוברים למסורת
+kosher-madrid | KM | square | MADRID | הראשית למדריד
+vaad-hakashrut-portugal | K | circle | COMITE KOSHER DE PORTUGAL VAAD HAKASHRUT PORTUGAL | ועד הכשרות פורטוגל | 
+vaad-hakashrut-portugal | | other | Comite de Cashrut Portugal | ועד הכשרות פורטוגל | star
+beth-din-de-marseille | | other | CONSISTOIRE ISRAELITE COMMUNAUTE JUIVE DE MARSEILLE
+ikg-wien | | circle | Israelitische Kultusgemeinde Wien RABBINAT RABBINER SCHLOMO E. HOFMEISTER | שלמה אליעזר הופמייסטער רבה דק״ק ווינא
+cig | | circle | Kosher | כשר רבנות ג׳נבה בהשגחת הרב מיכאל בן אדמון
+chile-kosher | CLK | circle | | בהשגחת ועד הכשרות שע״י ק״ק אש התורה צ׳ילה הרב אליהו תמים שליט״א
+kehilat-zion | | circle | KEHILAT ZION HONG KONG KOSHER Kashrut Supervision by Rabbi Netanel Meoded
+udvarer-rav | | circle | STRICTLY KOSHER VAAD HAKASHRUS D'UDVARY | בהשגחת הרה״ג רבי שמואל דוד קרויז שליט״א אב״ד דק״ק אודווארי
+aleph-kosher | | circle | ALEPH KOSHER | א
+kjk-kiryas-joel | KJK | oval | Kiryas Joel Kashrus Division
+k-o-a-koa | KOA | map | | | usa-map
+k-o-a-koa | KOA | map | | על שם אבי מורי הרב שלמה בן הרב מאיר אייזיקזאהן ע״ה | usa-map
+dover-tov | | other | RABBI BERACH STEINFELD DOVER TOV | ר׳ חיים ברך שטיינפעלד רב דקהילת דובר טוב
+ck-calgary-kosher-ck-calgary | CK | other | CALGARY KOSHER | ועד הכשרות דקלגרי
+adass-israel-logo | | circle | CONGREGATION ADASS ISRAEL MELBOURNE RABBI A.Z. BECK KOSHER | כשר בהשגחת הרב אברהם צבי הלוי בעק אב״ד דק״ק עדת ישראל מעלבארן יצ״ו | ribbon
+badatz-kehilot | | rosette | | בהשגחת הבד״ץ קהילות שע״י קהילות החרדים בארה״ק
+prague-rabbinate | | circle | ZIDOVSKA OBEC V PRAZE RABINAT | רבנות ק״ק פראג | star
+badatz-she-eris-yisroel | | other | | בהשגחת בד״ץ שארית ישראל מיסודו של הגרח״ש קרליץ זצוק״ל
+badatz-beit-yosef | | other | | בהשגחת בד״צ בית יוסף בנשיאות מרן הראש״ל הגאון רבי עובדיה יוסף שליט״א | crown
+badatz-chug-chatam-sofer-petach-tikva | | other | | למהדרין מן המהדרין בהשגחת הבד״ץ חוג חתם סופר פתח תקוה הכשרות בפיקוח הרב

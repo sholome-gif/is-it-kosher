@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+.netlify/
+node_modules/
+*.log
+private/
+source/
+work/
+*.zip
+.DS_Store
+__pycache__/
+*.skill
+dist/

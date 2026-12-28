@@ -1,0 +1,623 @@
+{
+ "about": "Agencies that one of the app's own source lists shows and the app had not marked. Nothing is taken off a list here and no listing is changed. Each line: the app's row, its name there, and what the list shows.",
+ "marks": [
+  {
+   "list": "Chief Rabbinate of Israel, recognized for import, August 2026",
+   "url": "https://matchilim.kosharot.co.il/kosher-symbols.html",
+   "checked": "2026-12-28",
+   "set": {
+    "chiefRabbinateImport2026": true
+   },
+   "rows": {
+    "a6": [
+     "Earth Kosher Certification Agency",
+     "EARTHKOSHER, הרב שלום צבי אדלר"
+    ],
+    "a7": [
+     "Vaad Hakashrus of Denver",
+     "ועד הכשרות דנוואר Scroll k"
+    ],
+    "a24": [
+     "cRc Chicago Rabbinical Council",
+     "מועצת הרבנים שיקגו - cRc"
+    ],
+    "a29": [
+     "Star D Kosher Supervision",
+     "סטאר D"
+    ],
+    "a30": [
+     "Star-K Kosher Certification",
+     "סטאר K"
+    ],
+    "a38": [
+     "Vaad Hoeir of St. Louis",
+     "OV, הרב צבי זורבין"
+    ],
+    "a57": [
+     "Beth Din Hameyuchud L'inyonei Kashrus",
+     "התאחדות הרבנים דארה\"ב וקנדה - CRC"
+    ],
+    "a58": [
+     "OK Kosher Certification",
+     "OK"
+    ],
+    "a61": [
+     "Nirbater Rav - Rabbi Aaron Teitelbaum",
+     "בית דין נירבאטור"
+    ],
+    "a69": [
+     "Rabbi Menachem Meir Weissmandel",
+     "הרב מ.מ וויסמנדל"
+    ],
+    "a91": [
+     "Orthodox Rabbinical Council of British Columbia",
+     "BCK בית דין בריטיש קולומביה"
+    ],
+    "a94": [
+     "Vaad Hair of Montreal",
+     "MK הקהילה היהודית בית ישראל מונטראל"
+    ],
+    "a95": [
+     "Ajdut Israel Kosher Asociacion Religiosa Educative",
+     "אחדות ישראל"
+    ],
+    "a99": [
+     "Kosher Authority of Australia and NZ",
+     "ועד הכשרות סידני KA"
+    ],
+    "a104": [
+     "KF Kosher & Kehillas Mehadrin; Beis Din of Kehillas Federation",
+     "KF לונדון - קהילת פעדעריישן"
+    ],
+    "a105": [
+     "KLBD - London Beis Din",
+     "בית דין לונדון"
+    ],
+    "a113": [
+     "Rabbi Chaim Yitzchok Eizik Landau",
+     "הרב לנדא ב\"ב"
+    ],
+    "a114": [
+     "Badatz She`eris Yisroel",
+     "בד\"ץ שארית ישראל"
+    ],
+    "a115": [
+     "Beth Din Zedek of Eda HaCharedith of Jerusalem",
+     "בד\"צ העדה החרדית"
+    ],
+    "a127": [
+     "Johannesburg Beis Din Union of Orthodox Syn SA",
+     "בית דין יוהנסבורג"
+    ],
+    "n4": [
+     "EU-K / EuroKosher",
+     "הרב אברהם חזן, מילאנו"
+    ],
+    "n5": [
+     "KA Kosher (Mexico)",
+     "ועד הכשרות הקהילה האשכנזית"
+    ],
+    "n6": [
+     "KB (Bulgaria)",
+     "רבנות בולגריה - סופיה"
+    ],
+    "n11": [
+     "KSH Shomrei Hadas Antwerp",
+     "שומרי הדת - אנטווערפען"
+    ],
+    "n15": [
+     "North American Kosher",
+     "North American Kosher supervision"
+    ],
+    "n21": [
+     "Badatz Belz Israel",
+     "בד\"צ בעלז, בד\"ץ מחזיקי הדת"
+    ],
+    "n26": [
+     "EEK",
+     "ועד הכשרות שע\"י רבני מזרח אירופה E.E.K"
+    ],
+    "n34": [
+     "KS",
+     "רבנות שטרסבורג"
+    ],
+    "n97": [
+     "Kentucky Kosher International",
+     "Kentucky Kosher (KKY), Louisville; ועד הכשרות לויסוויל KKY"
+    ],
+    "n120": [
+     "KORC",
+     "רבנות סאן פרנסיסקו"
+    ],
+    "n144": [
+     "KMD",
+     "מגן דוד (KMD)"
+    ],
+    "n209": [
+     "EK",
+     "מרכז רבני אירופה, ועד הכשרות EK"
+    ],
+    "n212": [
+     "Kosher Madrid",
+     "רבנות מדריד"
+    ],
+    "n214": [
+     "Vaad HaKashrut Portugal",
+     "ועד הכשרות פורטוגל"
+    ],
+    "n219": [
+     "Beth Din de Marseille",
+     "רבנות מרסיי"
+    ],
+    "n225": [
+     "IKG Wien",
+     "רבנות וינה"
+    ],
+    "n226": [
+     "CIG",
+     "רבנות ג'נבה"
+    ],
+    "n230": [
+     "DMT Oslo",
+     "רבנות נורבגיה"
+    ],
+    "n238": [
+     "Liverpool Kashrut Commission",
+     "רבנות ליברפול"
+    ],
+    "n242": [
+     "Adass Israel logo",
+     "בד\"ץ עדת ישראל"
+    ],
+    "n247": [
+     "BKA",
+     "קהילת החרדים - ס.פאולו"
+    ],
+    "n258": [
+     "Chile Kosher",
+     "צ'ילה כושר - AISH CHLE"
+    ],
+    "n277": [
+     "Kehilat Zion",
+     "רבנות הונג קונג בד\"ץ קהילת ציון"
+    ],
+    "n350": [
+     "Udvarer Rav",
+     "RAV UDVARER"
+    ],
+    "n379": [
+     "NK",
+     "NK, הרב ליפשיץ"
+    ],
+    "n430": [
+     "ICZ Rabbinate",
+     "רבנות ציריך"
+    ],
+    "n448": [
+     "Va'ad Le'inyane Kashruth of Singapore",
+     "רבנות סינגפור"
+    ],
+    "n676": [
+     "Maayan Chai",
+     "מעין חי בריסל"
+    ],
+    "n708": [
+     "Rabbi Belinow Milan",
+     "מילאנו, הרב יצחק בעלינוב"
+    ],
+    "n818": [
+     "Badatz Chug Chatam Sofer Petach Tikva",
+     "בד\"צ חתם סופר פ\"ת"
+    ],
+    "n1144": [
+     "Vaad Kashrut Hague / Kosher Certification Europe",
+     "בד\"צ כשרות האג"
+    ]
+   }
+  },
+  {
+   "list": "Chief Rabbinate of Israel, recognized for import, Tishrei 5778 (2017)",
+   "url": "https://www.chamber.org.il/media/157504/list.pdf",
+   "checked": "2026-12-28",
+   "set": {
+    "chiefRabbinateImport": true
+   },
+   "rows": {
+    "a57": [
+     "Beth Din Hameyuchud L'inyonei Kashrus",
+     "התאחדות הרבנים דארה\"ב וקנדה"
+    ]
+   }
+  },
+  {
+   "list": "COR Kosher Symbol Card",
+   "url": "https://cor.ca/consumers/kosher-symbol-card/",
+   "checked": "2026-12-28",
+   "approval": {
+    "date": "checked 2026-12-28",
+    "label": "Approved by COR",
+    "scope": "COR Kosher Symbol Card — most popular symbols on kosher products in Canada; not a complete list, absence does not mean unacceptable",
+    "source": "COR",
+    "url": "https://cor.ca/consumers/kosher-symbol-card/"
+   },
+   "rows": {
+    "a37": [
+     "United Mehadrin Kosher",
+     "UMK mark"
+    ],
+    "n247": [
+     "BKA",
+     "בהשגחת הרב מ.א. איליאוויטש שליט״א אב״ד דקהלת החרדים, ס. פאולו - בראזיל"
+    ],
+    "n424": [
+     "Rabbi Yehoshua Katz",
+     "נעשה תחת השגחת אבד״ק מאגרוב הרה״ג רבי יהושע כ״ץ שליט״א"
+    ]
+   }
+  },
+  {
+   "list": "Dallas Kosher, acceptable agencies",
+   "url": "https://www.dallaskosher.org/acceptable-kosher-agencies",
+   "checked": "2026-12-28",
+   "approval": {
+    "date": "checked 2026-12-28",
+    "label": "Approved by Dallas Kosher",
+    "scope": "Dallas Kosher (Vaad Hakashrus of Dallas) acceptable-agencies list — partial list of reliable certifications available locally, not exhaustive, subject to change; absence does not mean unacceptable",
+    "source": "Dallas Kosher",
+    "url": "https://www.dallaskosher.org/acceptable-kosher-agencies"
+   },
+   "rows": {
+    "n210": [
+     "TOP-K",
+     "K on a flag"
+    ]
+   }
+  },
+  {
+   "list": "Kosharot, recommended supervisions",
+   "url": "https://www.kosharot.co.il/index2.php?id=281&lang=HEB",
+   "checked": "2026-12-28",
+   "set": {
+    "kosharotRecommended": true,
+    "kosharotList": "core",
+    "kosharotScope": "blanket",
+    "kosharotSourceUrl": "https://www.kosharot.co.il/index2.php?id=281&lang=HEB",
+    "kosharotNote": "Kosharot year-round list: all products recommended except tomato paste, raisins, leafy greens and date spreads. In restaurants, Kosharot advises checking the leafy greens source.",
+    "kosharotLimits": [
+     "leafy-greens",
+     "date-spreads"
+    ]
+   },
+   "rows": {
+    "n596": [
+     "Rabbanut Modi'in Illit (Kiryat Sefer)",
+     "רבנות ועד הכשרות מודיעין עילית / קרית ספר"
+    ],
+    "n606": [
+     "Netanya Badatz Behiddur HaKashrut",
+     "בד\"צ בהידור הכשרות - רבנות נתניה"
+    ]
+   }
+  },
+  {
+   "list": "Kosharot, recommended supervisions",
+   "url": "https://www.kosharot.co.il/index2.php?id=281&lang=HEB",
+   "checked": "2026-12-28",
+   "set": {
+    "kosharotRecommended": true,
+    "kosharotList": "core",
+    "kosharotScope": "blanket",
+    "kosharotSourceUrl": "https://www.kosharot.co.il/index2.php?id=281&lang=HEB",
+    "kosharotNote": "Kosharot year-round list: all products recommended except tomato paste, leafy greens and date spreads. In restaurants, Kosharot advises checking the leafy greens source.",
+    "kosharotLimits": [
+     "leafy-greens",
+     "date-spreads"
+    ]
+   },
+   "rows": {
+    "n549": [
+     "Rabbanut Beitar Illit",
+     "רבנות ביתר עלית"
+    ]
+   }
+  },
+  {
+   "list": "Kosharot, recommended supervisions",
+   "url": "https://www.kosharot.co.il/index2.php?id=281&lang=HEB",
+   "checked": "2026-12-28",
+   "set": {
+    "kosharotRecommended": true,
+    "kosharotList": "core",
+    "kosharotScope": "mehadrin",
+    "kosharotSourceUrl": "https://www.kosharot.co.il/index2.php?id=281&lang=HEB",
+    "kosharotNote": "Kosharot year-round list: all products recommended except leafy greens and date spreads.",
+    "kosharotLimits": [
+     "leafy-greens",
+     "date-spreads"
+    ]
+   },
+   "rows": {
+    "n205": [
+     "Rabbanut Afula",
+     "בד\"צ רבנות עפולה"
+    ]
+   }
+  },
+  {
+   "list": "Kosharot, recommended supervisions",
+   "url": "https://www.kosharot.co.il/index2.php?id=281&lang=HEB",
+   "checked": "2026-12-28",
+   "set": {
+    "kosharotRecommended": true,
+    "kosharotList": "core",
+    "kosharotScope": "mehadrin",
+    "kosharotSourceUrl": "https://www.kosharot.co.il/index2.php?id=281&lang=HEB",
+    "kosharotNote": "Kosharot year-round list: all products recommended except tomato paste, raisins, leafy greens and date spreads. In restaurants, Kosharot advises checking the leafy greens source.",
+    "kosharotLimits": [
+     "leafy-greens",
+     "date-spreads"
+    ]
+   },
+   "rows": {
+    "n199": [
+     "Rabbanut Ariel",
+     "רבנות אריאל מהדרין"
+    ]
+   }
+  },
+  {
+   "list": "Kosharot, recommended supervisions",
+   "url": "https://www.kosharot.co.il/index2.php?id=281&lang=HEB",
+   "checked": "2026-12-28",
+   "set": {
+    "kosharotRecommended": true,
+    "kosharotList": "core",
+    "kosharotScope": "mehadrin",
+    "kosharotSourceUrl": "https://www.kosharot.co.il/index2.php?id=281&lang=HEB",
+    "kosharotNote": "Kosharot year-round list: all products recommended except tomato paste, leafy greens and date spreads. In restaurants, Kosharot advises checking the leafy greens source.",
+    "kosharotLimits": [
+     "leafy-greens",
+     "date-spreads"
+    ]
+   },
+   "rows": {
+    "n523": [
+     "Rabbanut Kiryat Motzkin",
+     "רבנות קרית מוצקין מהדרין"
+    ],
+    "n1059": [
+     "Rabbanut Rechovot Mehadrin",
+     "רבנות רחובות מהדרין"
+    ]
+   }
+  },
+  {
+   "list": "AKO members (membership, not an approval)",
+   "url": "https://www.akokosher.org/members",
+   "checked": "2026-12-21, the 111 names in site/data/recommended-lists-agencies.json",
+   "set": {
+    "akoMember": true
+   },
+   "rows": {
+    "a2": [
+     "Truly Kosher Certification - TK Kosher",
+     "Truly Kosher"
+    ],
+    "a4": [
+     "Kehilla Kosher Heart K Igud Hakashrus of Los Angeles",
+     "Kehilla Kosher / Igud HaKashrus of Los Angeles"
+    ],
+    "a5": [
+     "Vaad of Northern California/Sunrise Kosher",
+     "Northern California Vaad/Sunrise Kosher"
+    ],
+    "a8": [
+     "Vaad Hakashrus of Greater Waterbury",
+     "Waterbury Vaad Hakashrus"
+    ],
+    "a13": [
+     "Gesher K",
+     "Jacksonville Vaad - Gesher K"
+    ],
+    "a15": [
+     "RCF - Rabbinate of Central & North Florida",
+     "Rabbinate of Central Florida – RCF"
+    ],
+    "a16": [
+     "Kosher Miami Dade Vaad",
+     "Miami Dade Vaad"
+    ],
+    "a18": [
+     "Orthodox Vaad of Orlando",
+     "Orlando Vaad"
+    ],
+    "a19": [
+     "Vaad Hakashrus of Atlanta",
+     "Atlanta Kashrus – Peach Kosher"
+    ],
+    "a26": [
+     "Vaad Hakashrus of Kansas City",
+     "Kansas City Vaad"
+    ],
+    "a27": [
+     "Louisiana Kashrut Committee - Chabad",
+     "Louisiana Kashrut Committee"
+    ],
+    "a28": [
+     "Vaad HaKashrus of Eastern Canada and Maine",
+     "Eastern Canada and Maine Vaad"
+    ],
+    "a33": [
+     "Vaad Harabonim of New England",
+     "Rabbinical Council of New England - KVH"
+    ],
+    "a39": [
+     "Vaad HaKashrus of Montana",
+     "Montana Vaad Hakashrus"
+    ],
+    "a45": [
+     "Vaad Harabonim of Metro West",
+     "Metro West NJ"
+    ],
+    "a46": [
+     "Passaic-Clifton Kashrus Inc",
+     "Passaic Clifton Kashrus – PCK"
+    ],
+    "a48": [
+     "Vaad Harabanim - Rab Council of Bergen Cnty - RCBC",
+     "Rabbinical Council of Bergen County - RCBC"
+    ],
+    "a51": [
+     "Rabbi Nussen Naftali Horowitz",
+     "Horowitz, Rabbi Nussen Naftoli"
+    ],
+    "a53": [
+     "Kehilah Kashrus- Flatbush Community Kashrus",
+     "Kehilah Kashrus (Flatbush)"
+    ],
+    "a55": [
+     "Beth Din Minchas Chinuch",
+     "Minchas Chinuch - Tartikov Bais Din"
+    ],
+    "a58": [
+     "OK Kosher Certification",
+     "OK Labs"
+    ],
+    "a59": [
+     "Rabbi Yechiel Babad (Tartikover Rav)",
+     "Tartikover Rav"
+    ],
+    "a61": [
+     "Nirbater Rav - Rabbi Aaron Teitelbaum",
+     "Nirbater Rav"
+    ],
+    "a64": [
+     "Vaad Harabanim of Flatbush",
+     "Flatbush Vaad"
+    ],
+    "a66": [
+     "Vaad Harabonim of Queens",
+     "Queens Va'ad"
+    ],
+    "a69": [
+     "Rabbi Menachem Meir Weissmandel",
+     "Weissmandel, Rabbi Menachem"
+    ],
+    "a71": [
+     "New Square Beth Din of Kashrus",
+     "New Square Kashrus Council"
+    ],
+    "a73": [
+     "Orthodox Union",
+     "Union of Orthodox Congregations - OU"
+    ],
+    "a76": [
+     "Cincinnati Vaad Hoier, Cincinnati & Central Kosher",
+     "Cincinnati Vaad"
+    ],
+    "a78": [
+     "Vaad Harabbonim Hachareidis Kashrus Cleveland, OH",
+     "Vaad Harabbonim Hachareidis for Kashrus of Cleveland Ohio"
+    ],
+    "a81": [
+     "Lancaster County Kosher",
+     "Lancaster County Kosher / Kosher PA"
+    ],
+    "a84": [
+     "Vaad Hakashrus of Charleston",
+     "Charleston Vaad"
+    ],
+    "a87": [
+     "Mehadrin Kashrus of Texas (MKT)",
+     "Mehadrin Kosher of Texas"
+    ],
+    "a88": [
+     "Vaad Hakashrus of Tidewater",
+     "Tidewater Vaad"
+    ],
+    "a91": [
+     "Orthodox Rabbinical Council of British Columbia",
+     "British Columbia BC Kosher - Kosher Check"
+    ],
+    "a94": [
+     "Vaad Hair of Montreal",
+     "Montreal Vaad – MK"
+    ],
+    "a99": [
+     "Kosher Authority of Australia and NZ",
+     "Kashrut Authority of Australia and NZ"
+    ],
+    "a100": [
+     "Kosher Australia Pty Inc - Melbourne Kosher",
+     "Kosher Australia and New Zealand"
+    ],
+    "a104": [
+     "KF Kosher & Kehillas Mehadrin; Beis Din of Kehillas Federation",
+     "KF Kosher / Kehillas Mehadrin"
+    ],
+    "a105": [
+     "KLBD - London Beis Din",
+     "London Beth Din/ KLBD"
+    ],
+    "a109": [
+     "BIR Badatz Iggud Rabbonim",
+     "BIR Badatz Igud Rabbonim"
+    ],
+    "a119": [
+     "Badatz Agudas Ashkenazim; IKC Italy Kosher Cert",
+     "Italy Kosher Certification/Badatz Agudas Ashkenazim"
+    ],
+    "a127": [
+     "Johannesburg Beis Din Union of Orthodox Syn SA",
+     "Beth-Din of Johannesburg"
+    ],
+    "n12": [
+     "KTR",
+     "Denet Gida - KTR"
+    ],
+    "n34": [
+     "KS",
+     "Kosher Strasbourg"
+    ],
+    "n104": [
+     "Buckeye Kosher",
+     "Columbus Vaad - Buckeye Kosher"
+    ],
+    "n130": [
+     "Va'ad HaKashrus of Las Vegas",
+     "Las Vegas Vaad"
+    ],
+    "n296": [
+     "KHC",
+     "Kashrus for HealthCare - KHC"
+    ],
+    "n299": [
+     "Rabbi Ben Zion Chanowitz",
+     "Chanowitz, Rabbi Ben Zion"
+    ]
+   }
+  }
+ ],
+ "new": [
+  {
+   "symbol": "Rabbi Sholom Tzvi Adler (Toronto)",
+   "symbolDescription": "Oval seal with Hebrew text: נעשה תחת השגחת מהדרין טאראנטא הרב שלום צבי אדלער שליט״א",
+   "agency": "Mehadrin Toronto — Rabbi Sholom Tzvi Adler, Toronto, Ontario, Canada",
+   "groupVerdict": "unknown",
+   "groupNote": "Not on the cRc list, and no ruling in our WhatsApp group yet — ask the group / your rabbi before relying on it.",
+   "aliases": [
+    "הרב שלום צבי אדלער"
+   ],
+   "sourceUrl": "https://cor.ca/consumers/kosher-symbol-card/",
+   "sourceApprovals": [
+    {
+     "date": "checked 2026-12-28",
+     "label": "Approved by COR",
+     "scope": "COR Kosher Symbol Card — most popular symbols on kosher products in Canada; not a complete list, absence does not mean unacceptable",
+     "source": "COR",
+     "url": "https://cor.ca/consumers/kosher-symbol-card/"
+    }
+   ]
+  }
+ ]
+}

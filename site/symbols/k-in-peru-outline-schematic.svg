@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" role="img" aria-label="Schematic drawing: letter K inside an outline map of Peru">
+  <rect width="200" height="240" fill="#ffffff"/>
+  <!-- Schematic redrawn from the shape seen on the package (Napoleon
+       artichokes, Dec 16 2026). Not the agency's own artwork. -->
+  <path d="M70 25 L95 38 L120 48 L145 70 L152 95 L132 115 L140 140 L128 168 L105 195 L78 185 L62 150 L52 110 L55 70 L62 42 Z"
+        fill="none" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+  <text x="98" y="130" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#111111">K</text>
+  <text x="100" y="228" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#555555">schematic</text>
+</svg>

@@ -1,0 +1,5360 @@
+{
+ "version": "seal-hashes-v178-candidate",
+ "built": "2026-12-21",
+ "note": "Candidate retrieval ONLY. A hash match never authorizes a verdict; picker/check unless other gates pass. Multi-seal agencies have one entry per cropped variant; any variant may match. v161: +8 official seals (TOP-K, Lighthouse, NKC, NHK/New Haven, VKM, IKM, MSP pareve variant, K-Aleph Phoenix), hashes computed with the app.js pHash/dHash algorithm; candidate retrieval only, no verdict change. v168: +3 Eckstein/EKB variants from user photo Dec 21, 2026; candidate retrieval only, no verdict change. v169: +2 Machzikei Hadas Edgware variants (marshmallow + Shneider small white-on-blue, user photos Dec 21, 2026); candidate retrieval only, no verdict change. v176 ws3: 9 template names canonicalized to their catalog entry (picker tile resolves; same body/verdict), 3 exact-duplicate hash entries dropped (586->583). Candidate retrieval only, no verdict change. v177 ws4 candidate: +22 templates from existing local seal photos (12 gap entries + 10 variant photos), BIR variant-4 dhash recomputed (was bit-flipped), 3 template names canonicalized after same-body merge; candidate retrieval only, no verdict change. v178 ws3 candidate: +29 trimmed-cleaned templates from existing local seal photos (cleaned photos far from every same-body template; HEBREW_TEMPLATE picker-only); candidate retrieval only, no verdict change. v179 wsB: +6 photo-crop templates (Triangle K x2, Peru-outline K, BDK, KSA, TK) from existing labeled photos, HEBREW_TEMPLATE picker-only; candidate retrieval only, no verdict change. v180 ws2 candidate: quarantined 1 exact-duplicate generic-name NOT_RECOMMENDED template (agency-identity-not-verified-5, hash-identical to KS Kosher Strasbourg RECOGNIZED_UNKNOWN) -- template retrieval only, catalog verdicts unchanged, no merge. Candidate retrieval only, no verdict change.",
+ "entries": [
+  {
+   "id": "central-california-kosher",
+   "name": "Central California Kosher",
+   "status": "APPROVED_CRC",
+   "phash": "bc2dc3b29ec74c8c",
+   "dhash": "9268c9c0c0c87000"
+  },
+  {
+   "id": "rabbinical-council-of-california",
+   "name": "Rabbinical Council of California",
+   "status": "APPROVED_CRC",
+   "phash": "afe0680fc49bb13f",
+   "dhash": "3870312299848494"
+  },
+  {
+   "id": "truly-kosher-certification-tk-kosher",
+   "name": "Truly Kosher Certification - TK Kosher",
+   "status": "APPROVED_CRC",
+   "phash": "a834174b6ea65ac9",
+   "dhash": "966569696d645304"
+  },
+  {
+   "id": "kosher-supervision-of-america",
+   "name": "Kosher Supervision of America",
+   "status": "APPROVED_CRC",
+   "phash": "ab8ac065fe5b21ae",
+   "dhash": "041154b6d0251900"
+  },
+  {
+   "id": "vaad-of-northern-california-sunrise-kosher",
+   "name": "Vaad of Northern California/Sunrise Kosher",
+   "status": "APPROVED_CRC",
+   "phash": "b3c8cc375aea3934",
+   "dhash": "0030f08633d56800"
+  },
+  {
+   "id": "earth-kosher-certification-agency",
+   "name": "Earth Kosher Certification Agency",
+   "status": "APPROVED_CRC",
+   "phash": "ba73858ccfc33634",
+   "dhash": "9261f0b6dad271b2"
+  },
+  {
+   "id": "vaad-hakashrus-of-denver",
+   "name": "Vaad Hakashrus of Denver",
+   "status": "APPROVED_CRC",
+   "phash": "f733cccc3333cccc",
+   "dhash": "0086aa32328a9600"
+  },
+  {
+   "id": "vaad-hakashrus-of-greater-waterbury",
+   "name": "Vaad Hakashrus of Greater Waterbury",
+   "status": "APPROVED_CRC",
+   "phash": "eea1b1d7e49a951c",
+   "dhash": "70f48e92b28ace70"
+  },
+  {
+   "id": "diamond-k-industrial-division-of-the-orb",
+   "name": "Diamond-K Industrial Division of the ORB",
+   "status": "APPROVED_CRC",
+   "phash": "b3b1e45693e9cc54",
+   "dhash": "b269ccb6b2cc69b2"
+  },
+  {
+   "id": "orthodox-rabbinical-board-orb",
+   "name": "Orthodox Rabbinical Board (ORB)",
+   "status": "APPROVED_CRC",
+   "phash": "8b96f0690b96f463",
+   "dhash": "8a10c19e9e6c108c"
+  },
+  {
+   "id": "sunshine-state-kosher",
+   "name": "Sunshine State Kosher",
+   "status": "APPROVED_CRC",
+   "phash": "ab64d48e637c9f81",
+   "dhash": "72e8ccf0b086e830"
+  },
+  {
+   "id": "diamond-k-non-cholov-yisroel-division-orb",
+   "name": "Diamond-K Non Cholov Yisroel Division ORB",
+   "status": "APPROVED_CRC",
+   "phash": "db1ea4e91b966c6c",
+   "dhash": "86109e9696dc1084"
+  },
+  {
+   "id": "kosher-miami-dade-vaad",
+   "name": "Kosher Miami Dade Vaad",
+   "status": "APPROVED_CRC",
+   "phash": "f970ce8f333c6a68",
+   "dhash": "2144cc6575cccc11"
+  },
+  {
+   "id": "miami-kosher-non-cholov-yisroel-division",
+   "name": "Miami Kosher (non-cholov Yisroel division)",
+   "status": "APPROVED_CRC",
+   "phash": "bb39d0e64e199b9a",
+   "dhash": "10e0a6dc96d46982"
+  },
+  {
+   "id": "orthodox-vaad-of-orlando",
+   "name": "Orthodox Vaad of Orlando",
+   "status": "APPROVED_CRC",
+   "phash": "b3cdcc3333ccc632",
+   "dhash": "2000706171300030"
+  },
+  {
+   "id": "vaad-hakashrus-of-atlanta",
+   "name": "Vaad Hakashrus of Atlanta",
+   "status": "APPROVED_CRC",
+   "phash": "b299c5269bcdcc86",
+   "dhash": "a260e8eaa2e87192"
+  },
+  {
+   "id": "texas-k",
+   "name": "Texas K",
+   "status": "APPROVED_CRC",
+   "phash": "ec93936b4eccd960",
+   "dhash": "046068dada741822"
+  },
+  {
+   "id": "blue-ribbon-kosher",
+   "name": "Blue Ribbon Kosher",
+   "status": "APPROVED_CRC",
+   "phash": "e1369a698c986dc7",
+   "dhash": "00b2696969697000"
+  },
+  {
+   "id": "midwest-kosher",
+   "name": "Midwest Kosher",
+   "status": "APPROVED_CRC",
+   "phash": "bd34c34996b6c9cd",
+   "dhash": "d8c4ecd2e8e4d4c8"
+  },
+  {
+   "id": "crc-chicago-rabbinical-council",
+   "name": "cRc Chicago Rabbinical Council",
+   "status": "APPROVED_CRC",
+   "phash": "b3d2cf2bd029d23c",
+   "dhash": "00b2aa69e8e8f4c4"
+  },
+  {
+   "id": "vaad-hakashrus-of-kansas-city",
+   "name": "Vaad Hakashrus of Kansas City",
+   "status": "APPROVED_CRC",
+   "phash": "bb4dc4b6d919c6c6",
+   "dhash": "00d4e8cca0b2cc00"
+  },
+  {
+   "id": "louisiana-kashrut-committee-chabad",
+   "name": "Louisiana Kashrut Committee - Chabad",
+   "status": "APPROVED_CRC",
+   "phash": "bf33d26cc5c33936",
+   "dhash": "00e0e2d0d8ec18c0"
+  },
+  {
+   "id": "vaad-hakashrus-of-eastern-canada-and-maine",
+   "name": "Vaad HaKashrus of Eastern Canada and Maine",
+   "status": "APPROVED_CRC",
+   "phash": "b434c9c93e2ef1b0",
+   "dhash": "0824d2d0d2600020"
+  },
+  {
+   "id": "star-d-kosher-supervision",
+   "name": "Star D Kosher Supervision",
+   "status": "APPROVED_CRC",
+   "phash": "af2eb4b5c3d2d06a",
+   "dhash": "b1888e8e94a8aa94"
+  },
+  {
+   "id": "star-k-kosher-certification",
+   "name": "Star-K Kosher Certification",
+   "status": "APPROVED_CRC",
+   "phash": "b133cee4391c64d3",
+   "dhash": "0010f0d470694c10"
+  },
+  {
+   "id": "star-s",
+   "name": "Star-S",
+   "status": "APPROVED_CRC",
+   "phash": "f1c6d9314e4cb393",
+   "dhash": "0010b0dcf0614d10"
+  },
+  {
+   "id": "rabbinical-council-of-greater-washington",
+   "name": "Rabbinical Council of Greater Washington",
+   "status": "APPROVED_CRC",
+   "phash": "ebb494cb963acd1a",
+   "dhash": "f0f0c4d4e4acf4d8"
+  },
+  {
+   "id": "vaad-harabonim-of-new-england",
+   "name": "Vaad Harabonim of New England",
+   "status": "APPROVED_CRC",
+   "phash": "b48fcf66c9989298",
+   "dhash": "d4e8516969716969"
+  },
+  {
+   "id": "massachusetts-kosher-commission",
+   "name": "Massachusetts Kosher Commission",
+   "status": "APPROVED_CRC",
+   "phash": "b171c68699d9cd34",
+   "dhash": "b271e8ec70710060"
+  },
+  {
+   "id": "council-of-orthodox-rabbis-of-greater-detroit",
+   "name": "Council of Orthodox Rabbis of Greater Detroit",
+   "status": "APPROVED_CRC",
+   "phash": "b2cccd3696491e99",
+   "dhash": "9071ccf2b2f2ec00"
+  },
+  {
+   "id": "minnesota-kosher-mnk",
+   "name": "Minnesota Kosher (MNK)",
+   "status": "APPROVED_CRC",
+   "phash": "b099cf6693334cc4",
+   "dhash": "1060606072797000"
+  },
+  {
+   "id": "united-mehadrin-kosher",
+   "name": "United Mehadrin Kosher",
+   "status": "APPROVED_CRC",
+   "phash": "f939c519b399ce16",
+   "dhash": "69c4d4f2f2cc6cb2"
+  },
+  {
+   "id": "vaad-hakashrus-of-montana",
+   "name": "Vaad HaKashrus of Montana",
+   "status": "APPROVED_CRC",
+   "phash": "e666999b96646c93",
+   "dhash": "ccb2b9b9b2e8b100"
+  },
+  {
+   "id": "jersey-shore-orthodox-rabbinate-jsor",
+   "name": "Jersey Shore Orthodox Rabbinate (JSOR)",
+   "status": "APPROVED_CRC",
+   "phash": "9490eb7f14802b7d",
+   "dhash": "03006b5359ac0000"
+  },
+  {
+   "id": "vaad-hakashruth-of-raritan-valley",
+   "name": "Vaad Hakashruth of Raritan Valley",
+   "status": "APPROVED_CRC",
+   "phash": "b9cbd43cc3cdcc30",
+   "dhash": "8270cca4e0c8e132"
+  },
+  {
+   "id": "rabbi-aaron-mendelson",
+   "name": "Rabbi Aaron Mendelson",
+   "status": "APPROVED_CRC",
+   "phash": "fea1815e1fa16757",
+   "dhash": "8410f0e88ab21086"
+  },
+  {
+   "id": "vaad-harabonim-of-metro-west",
+   "name": "Vaad Harabonim of Metro West",
+   "status": "APPROVED_CRC",
+   "phash": "bd34c2d34fcd992c",
+   "dhash": "8070c9b4d4e49a00"
+  },
+  {
+   "id": "passaic-clifton-kashrus-inc",
+   "name": "Passaic-Clifton Kashrus Inc",
+   "status": "APPROVED_CRC",
+   "phash": "e4cbd9309394b669",
+   "dhash": "1858581174d2c928"
+  },
+  {
+   "id": "kof-k-kosher-supervision",
+   "name": "KOF-K Kosher Supervision",
+   "status": "APPROVED_CRC",
+   "phash": "e1d398c6c6d9c926",
+   "dhash": "20616cf4106c4970"
+  },
+  {
+   "id": "vaad-harabanim-rab-council-of-bergen-cnty-rcbc",
+   "name": "Vaad Harabanim - Rab Council of Bergen Cnty - RCBC",
+   "status": "APPROVED_CRC",
+   "phash": "b2f4cd0b10e43bd3",
+   "dhash": "1001b26ae4865801"
+  },
+  {
+   "id": "vaad-hakashrus-of-the-capital-district",
+   "name": "Vaad Hakashrus of the Capital District",
+   "status": "APPROVED_CRC",
+   "phash": "e693996c669359e4",
+   "dhash": "4410e0f4d0e83044"
+  },
+  {
+   "id": "vaad-hakashrus-mishmeres-l-mishmeres",
+   "name": "Vaad Hakashrus Mishmeres L'Mishmeres",
+   "status": "APPROVED_CRC",
+   "phash": "ea97957891687cc6",
+   "dhash": "4430d4d4d4d4d400"
+  },
+  {
+   "id": "rabbi-nussen-naftali-horowitz",
+   "name": "Rabbi Nussen Naftali Horowitz",
+   "status": "APPROVED_CRC",
+   "phash": "bd13e069b38f8f8c",
+   "dhash": "70e8d4f4e0ccc870"
+  },
+  {
+   "id": "rabbi-avrohom-y-h-friedlander-rav-kahal-d-hivnov",
+   "name": "Rabbi Avrohom Y.H. Friedlander, Rav Kahal D'Hivnov",
+   "status": "APPROVED_CRC",
+   "phash": "ad8cd233cf8c2d1b",
+   "dhash": "8271e8dcd4e87182"
+  },
+  {
+   "id": "kehilah-kashrus-flatbush-community-kashrus",
+   "name": "Kehilah Kashrus- Flatbush Community Kashrus",
+   "status": "APPROVED_CRC",
+   "phash": "fb37bba4a452c6ac",
+   "dhash": "f0c48e3b698ed4f0"
+  },
+  {
+   "id": "vaad-hakashrus-crown-heights-inc",
+   "name": "Vaad Hakashrus Crown Heights Inc",
+   "status": "APPROVED_CRC",
+   "phash": "b4c7c7389c6361c6",
+   "dhash": "0070b1614969b000"
+  },
+  {
+   "id": "ok-kosher-certification",
+   "name": "OK Kosher Certification",
+   "status": "APPROVED_CRC",
+   "phash": "bc32cf6d30b36c64",
+   "dhash": "f18c4a7349c8c471"
+  },
+  {
+   "id": "rabbi-shlomo-zvi-stern-debrecener-rav",
+   "name": "Rabbi Shlomo Zvi Stern (Debrecener Rav)",
+   "status": "APPROVED_CRC",
+   "phash": "8075aadab581f409",
+   "dhash": "6064551515576640"
+  },
+  {
+   "id": "nirbater-rav-rabbi-aaron-teitelbaum",
+   "name": "Nirbater Rav - Rabbi Aaron Teitelbaum",
+   "status": "APPROVED_CRC",
+   "phash": "bb6fff2860d5c430",
+   "dhash": "e08e33295112cce0"
+  },
+  {
+   "id": "vaad-hakashrus-belz-usa",
+   "name": "Vaad Hakashrus Belz USA",
+   "status": "APPROVED_CRC",
+   "phash": "e65996265959e786",
+   "dhash": "44b271e8e871b244"
+  },
+  {
+   "id": "vaad-hakashrus-of-five-towns-and-far-rockaway",
+   "name": "Vaad Hakashrus of Five Towns and Far Rockaway",
+   "status": "APPROVED_CRC",
+   "phash": "fa1885ef3f144acb",
+   "dhash": "4a004eea94e40014"
+  },
+  {
+   "id": "vaad-harabonim-of-queens",
+   "name": "Vaad Harabonim of Queens",
+   "status": "APPROVED_CRC",
+   "phash": "fc95876a78958778",
+   "dhash": "512a15555a550050"
+  },
+  {
+   "id": "vaad-hakashrus-of-buffalo",
+   "name": "Vaad Hakashrus of Buffalo",
+   "status": "APPROVED_CRC",
+   "phash": "beddd8c7949985c4",
+   "dhash": "ca86a8a99bb1c6ca"
+  },
+  {
+   "id": "vaad-hakashrus-of-mechon-l-hoyroa",
+   "name": "Vaad Hakashrus of Mechon L'Hoyroa",
+   "status": "APPROVED_CRC",
+   "phash": "ee63a18c85b3de4e",
+   "dhash": "71cc92339a8ad871"
+  },
+  {
+   "id": "rabbi-menachem-meir-weissmandel",
+   "name": "Rabbi Menachem Meir Weissmandel",
+   "status": "APPROVED_CRC",
+   "phash": "bd61d2cec338cd33",
+   "dhash": "60f0cdccd4cce8f0"
+  },
+  {
+   "id": "rabbi-chaim-meir-wagshal",
+   "name": "Rabbi Chaim Meir Wagshal",
+   "status": "APPROVED_CRC",
+   "phash": "bf71c0c6d3db0c5d",
+   "dhash": "00f0e8f0f0d8f400"
+  },
+  {
+   "id": "orthodox-union",
+   "name": "Orthodox Union",
+   "status": "APPROVED_CRC",
+   "phash": "adccd233cbcc0dcc",
+   "dhash": "8271ccaaaad47182"
+  },
+  {
+   "id": "rochester-kehillah-kosher-rkk",
+   "name": "Rochester Kehillah Kosher RKK",
+   "status": "APPROVED_CRC",
+   "phash": "b399ce6631d3632c",
+   "dhash": "20002061f1700020"
+  },
+  {
+   "id": "rabbi-yitzchok-lebovitz-k-hal-yeriem",
+   "name": "Rabbi Yitzchok Lebovitz, K'hal Yeriem",
+   "status": "APPROVED_CRC",
+   "phash": "f9d2846dcf9a9872",
+   "dhash": "9071ccc4cccc6192"
+  },
+  {
+   "id": "cincinnati-vaad-hoier-cincinnati-central-kosher",
+   "name": "Cincinnati Vaad Hoier, Cincinnati & Central Kosher",
+   "status": "APPROVED_CRC",
+   "phash": "bd39c0c6cf993c66",
+   "dhash": "8432edd4d4493284"
+  },
+  {
+   "id": "cleveland-kosher",
+   "name": "Cleveland Kosher",
+   "status": "APPROVED_CRC",
+   "phash": "af6e90b1cccec731",
+   "dhash": "c4f0d4ccccaab2c4"
+  },
+  {
+   "id": "vaad-harabbonim-hachareidis-kashrus-cleveland-oh",
+   "name": "Vaad Harabbonim Hachareidis Kashrus Cleveland, OH",
+   "status": "APPROVED_CRC",
+   "phash": "fa99a4b0e56e961d",
+   "dhash": "71cc8ef0e896cc71"
+  },
+  {
+   "id": "ches-kosher",
+   "name": "Ches Kosher",
+   "status": "APPROVED_CRC",
+   "phash": "f93c86c3cbcd6331",
+   "dhash": "00c8e84d64746d44"
+  },
+  {
+   "id": "lancaster-county-kosher",
+   "name": "Lancaster County Kosher",
+   "status": "APPROVED_CRC",
+   "phash": "b00cce93cfc73838",
+   "dhash": "0040496060727000"
+  },
+  {
+   "id": "keystone-k-philadelphia",
+   "name": "Keystone-K Philadelphia",
+   "status": "APPROVED_CRC",
+   "phash": "e9299ea4a4b3b3cc",
+   "dhash": "69ccd4f449691044"
+  },
+  {
+   "id": "rhode-island-kosher",
+   "name": "Rhode Island Kosher",
+   "status": "APPROVED_CRC",
+   "phash": "b193ce6c6c933166",
+   "dhash": "4410717068691048"
+  },
+  {
+   "id": "vaad-hakashrus-of-charleston",
+   "name": "Vaad Hakashrus of Charleston",
+   "status": "APPROVED_CRC",
+   "phash": "bc3cc7c3b03c96c3",
+   "dhash": "719cc84961aacc71"
+  },
+  {
+   "id": "dallas-kosher-vaad-hakashrus-of-dallas",
+   "name": "Dallas Kosher (Vaad Hakashrus of Dallas)",
+   "status": "APPROVED_CRC",
+   "phash": "8f1bad2d3433d236",
+   "dhash": "a19caea2a2ae9c81"
+  },
+  {
+   "id": "houston-kashruth-association",
+   "name": "Houston Kashruth Association",
+   "status": "APPROVED_CRC",
+   "phash": "9b97c46a39914e6e",
+   "dhash": "5482aad4d4aa0040"
+  },
+  {
+   "id": "mehadrin-kashrus-of-texas-mkt",
+   "name": "Mehadrin Kashrus of Texas (MKT)",
+   "status": "APPROVED_CRC",
+   "phash": "ec9a8764383d37c6",
+   "dhash": "4000c0e858781920"
+  },
+  {
+   "id": "vaad-hakashrus-of-tidewater",
+   "name": "Vaad Hakashrus of Tidewater",
+   "status": "APPROVED_CRC",
+   "phash": "bfccc097b0cdc73a",
+   "dhash": "33f08ca8d494cc71"
+  },
+  {
+   "id": "vaad-harabanim-of-greater-seattle",
+   "name": "Vaad HaRabanim of Greater Seattle",
+   "status": "APPROVED_CRC",
+   "phash": "eb3496c5ca7b2c3c",
+   "dhash": "02f0e0f4bcb4b432"
+  },
+  {
+   "id": "ottawa-vaad-hakashrut",
+   "name": "Ottawa Vaad Hakashrut",
+   "status": "APPROVED_CRC",
+   "phash": "ba11c5669b191eb7",
+   "dhash": "30f0e0e4d0d0f030"
+  },
+  {
+   "id": "kashruth-council-of-canada-cor",
+   "name": "Kashruth Council of Canada COR",
+   "status": "APPROVED_CRC",
+   "phash": "ef31908e47e93e37",
+   "dhash": "8270d4aca8d66082"
+  },
+  {
+   "id": "ajdut-israel-kosher-asociacion-religiosa-educative",
+   "name": "Ajdut Israel Kosher Asociacion Religiosa Educative",
+   "status": "APPROVED_CRC",
+   "phash": "b473c3ce0ccf3131",
+   "dhash": "443061d0d0713044"
+  },
+  {
+   "id": "rabbi-yosef-feigelstock",
+   "name": "Rabbi Yosef Feigelstock",
+   "status": "APPROVED_CRC",
+   "phash": "ffdee061a54e968d",
+   "dhash": "70e486b3a5aecc70"
+  },
+  {
+   "id": "yeshiva-and-kolel-jafetz-jaim",
+   "name": "Yeshiva and Kolel Jafetz Jaim",
+   "status": "APPROVED_CRC",
+   "phash": "e4e4ab8e351ea531",
+   "dhash": "78ba79eb6951cc70"
+  },
+  {
+   "id": "chabad-of-aruba",
+   "name": "Chabad of Aruba",
+   "status": "APPROVED_CRC",
+   "phash": "b393cc6c6993336c",
+   "dhash": "68d4b2b2f8f0cc70"
+  },
+  {
+   "id": "kosher-authority-of-australia-and-nz",
+   "name": "Kosher Authority of Australia and NZ",
+   "status": "APPROVED_CRC",
+   "phash": "bc99d363c32c939a",
+   "dhash": "50e8ccf8d0c8e830"
+  },
+  {
+   "id": "chabad-of-the-bahamas-kosher-bahamas",
+   "name": "Chabad of the Bahamas Kosher Bahamas",
+   "status": "APPROVED_CRC",
+   "phash": "b131cc4cb33bd166",
+   "dhash": "c4c860f0f068d4d4"
+  },
+  {
+   "id": "machzichei-hadass-communities-manchester",
+   "name": "Machzichei Hadass Communities (Manchester)",
+   "status": "APPROVED_CRC",
+   "phash": "e997966cc1736698",
+   "dhash": "00d4f0ececf8c800"
+  },
+  {
+   "id": "rabbinate-kehal-yereim-paris",
+   "name": "Rabbinate Kehal Yereim Paris",
+   "status": "APPROVED_CRC",
+   "phash": "b836c5d99b6d18b0",
+   "dhash": "8270c8d0e4c47000"
+  },
+  {
+   "id": "rabbi-chaim-yitzchok-eizik-landau",
+   "name": "Rabbi Chaim Yitzchok Eizik Landau",
+   "status": "APPROVED_CRC",
+   "phash": "bf3bd4d40bcbe42c",
+   "dhash": "00f0d4a2cc708250"
+  },
+  {
+   "id": "badatz-she-eris-yisroel",
+   "name": "Badatz She`eris Yisroel",
+   "status": "APPROVED_CRC",
+   "phash": "abb3e45b820bad3c",
+   "dhash": "1270f0b28e94cc4d"
+  },
+  {
+   "id": "beth-din-zedek-of-eda-hacharedith-of-jerusalem",
+   "name": "Beth Din Zedek of Eda HaCharedith of Jerusalem",
+   "status": "APPROVED_CRC",
+   "phash": "fe5c85b33bc24c7c",
+   "dhash": "0000dcd6e8a80000"
+  },
+  {
+   "id": "beit-midrash-gavoha-halacha-agricultural-sett",
+   "name": "Beit Midrash Gavoha Halacha Agricultural Sett.",
+   "status": "APPROVED_CRC",
+   "phash": "fa1bbdb6c04991bc",
+   "dhash": "71d4ae3573a2d471"
+  },
+  {
+   "id": "rabbi-moshe-seckbach",
+   "name": "Rabbi Moshe Seckbach",
+   "status": "APPROVED_CRC",
+   "phash": "dd8056b39aeccbb1",
+   "dhash": "9669c4aaa8946987"
+  },
+  {
+   "id": "jay-kosher-chabad-of-guadalajara",
+   "name": "Jay Kosher - Chabad of Guadalajara",
+   "status": "APPROVED_CRC",
+   "phash": "b066ce901b9b6c6c",
+   "dhash": "003069e0e0693044"
+  },
+  {
+   "id": "hashgacha-charedis-of-mexico-koshermex",
+   "name": "Hashgacha Charedis of Mexico \"Koshermex\"",
+   "status": "APPROVED_CRC",
+   "phash": "b430db9acecc3332",
+   "dhash": "0861f17971614800"
+  },
+  {
+   "id": "kosher-east",
+   "name": "Kosher East",
+   "status": "APPROVED_CRC",
+   "phash": "bc73c5cc93714c93",
+   "dhash": "9269d8e2f2d86992"
+  },
+  {
+   "id": "chabad-lubavitch-of-puerto-rico",
+   "name": "Caribbean Kosher",
+   "status": "APPROVED_CRC",
+   "phash": "ecc4963b93924ab7",
+   "dhash": "185919d8e4e8c0d0"
+  },
+  {
+   "id": "caribbean-kosher",
+   "name": "Caribbean Kosher",
+   "status": "APPROVED_CRC",
+   "phash": "b066c39999646e93",
+   "dhash": "0070f0e8e8e87000"
+  },
+  {
+   "id": "israelit-religiongesellschaft-irgz-adas-jeshurun",
+   "name": "Israelit. Religiongesellschaft IRGZ Adas Jeshurun",
+   "status": "APPROVED_CRC",
+   "phash": "f873c5cd9e921859",
+   "dhash": "8270ccd6d4cc7002"
+  },
+  {
+   "id": "emirates-agency-for-kosher-certificate-eakc",
+   "name": "Emirates Agency for Kosher Certificate (EAKC)",
+   "status": "APPROVED_CRC",
+   "phash": "b3339acccccc8c9b",
+   "dhash": "68f2706870002000"
+  },
+  {
+   "id": "kosher-vietnam",
+   "name": "Kosher Vietnam",
+   "status": "APPROVED_CRC",
+   "phash": "b092cf6d319a2e25",
+   "dhash": "30e8d2e2e8d8ec30"
+  },
+  {
+   "id": "aleph-alef-kosher-uriel-tawil-florida",
+   "name": "Aleph (Alef) Kosher — Uriel Tawil, Florida",
+   "status": "RECOMMENDED_OTHER",
+   "phash": "fcccc724997363c9",
+   "dhash": "30c9f2e8e8f0f030"
+  },
+  {
+   "id": "beth-din-de-paris-consistoire-de-paris-kbdp",
+   "name": "Beth Din de Paris / Consistoire de Paris (KBDP)",
+   "status": "RECOMMENDED_OTHER",
+   "phash": "e842e9a5d04ac3bf",
+   "dhash": "d4c4e4c4d4c4c4d4"
+  },
+  {
+   "id": "dover-tov-rabbi-berach-steinfeld-flatbush-brooklyn-ny",
+   "name": "Dover Tov — Rabbi Berach Steinfeld, Flatbush, Brooklyn, NY",
+   "status": "RECOMMENDED_OTHER",
+   "phash": "c41942f62b097d7a",
+   "dhash": "0e134d0c9859030e"
+  },
+  {
+   "id": "agency-identity-not-verified-from-group-answer",
+   "name": "Agency identity not verified from group answer",
+   "status": "RECOMMENDED_OTHER",
+   "phash": "bd95c26a3d95f268",
+   "dhash": "708ed5cdccf28c70"
+  },
+  {
+   "id": "kiryas-joel-kashrus-division-kjk-kiryas-joel-ny",
+   "name": "Kiryas Joel Kashrus Division (KJK), Kiryas Joel, NY",
+   "status": "RECOMMENDED_OTHER",
+   "phash": "84b443c31e9c4f4b",
+   "dhash": "0f7159496955330f"
+  },
+  {
+   "id": "rabbinat-loubavitch-de-france-chabad-rabbinate-of-france-par",
+   "name": "Rabbinat Loubavitch de France (Chabad rabbinate of France), Paris",
+   "status": "RECOMMENDED_OTHER",
+   "phash": "c0075ab16f421eba",
+   "dhash": "0f3717696955170f"
+  },
+  {
+   "id": "vaad-hakashrus-antwerpen-shomre-hadas-shomrei-hadas-antwerp-",
+   "name": "Vaad Hakashrus Antwerpen Shomre-Hadas (Shomrei Hadas), Antwerp — Rabbi Pinchas Leibush Padwa",
+   "status": "RECOMMENDED_OTHER",
+   "phash": "bfe6e019cdba3067",
+   "dhash": "f8f0f2928ce2f4f8"
+  },
+  {
+   "id": "kashrut-department-of-the-chief-rabbinate-of-turkey-denet-gi",
+   "name": "Kashrut department of the Chief Rabbinate of Turkey (Denet Gida), led by Rabbi Mendy Chitrik",
+   "status": "RECOMMENDED_OTHER",
+   "phash": "d55e4353be4eb848",
+   "dhash": "321f4f494d671f13"
+  },
+  {
+   "id": "north-american-kosher-supervision-llc-chatsworth-ca-rabbi-ah",
+   "name": "North American Kosher Supervision LLC, Chatsworth, CA — Rabbi Aharon Simkin",
+   "status": "RECOMMENDED_OTHER",
+   "phash": "b9b1e2f09578c707",
+   "dhash": "64c498e599eace9a"
+  },
+  {
+   "id": "balkan-kosher-bk-kosher-thessaloniki-greece-rabbi-yoel-yosef",
+   "name": "Balkan Kosher (BK-Kosher), Thessaloniki, Greece — Rabbi Yoel/Yosef Kaplan",
+   "status": "NOT_RECOMMENDED",
+   "phash": "c0ebaf924b0c4b61",
+   "dhash": "aa254d4f664b490d"
+  },
+  {
+   "id": "badatz-shatz-sks-ashdod-israel-rabbi-david-moskowitz",
+   "name": "Badatz Shatz (SKS), Ashdod, Israel — Rabbi David Moskowitz",
+   "status": "CONFLICTING",
+   "phash": "bb36ece491cbc45a",
+   "dhash": "70d0a2a4b6bad0e8"
+  },
+  {
+   "id": "badatz-chug-chasam-sofer-petach-tikvah-bnei-brak-israel",
+   "name": "Chug Chasam Sofer",
+   "status": "NOT_RECOMMENDED",
+   "phash": "ef69b4363073c3c7",
+   "dhash": "e8ccbcecc896ccf9"
+  },
+  {
+   "id": "bet-israel-jewish-community-of-croatia-chief-rabbi-dr-kotel-",
+   "name": "Bet Israel Jewish Community of Croatia — Chief Rabbi Dr. Kotel Da-Don, Zagreb",
+   "status": "NOT_RECOMMENDED",
+   "phash": "d44606fa5b154ce7",
+   "dhash": "0f333b45c4713307"
+  },
+  {
+   "id": "eek-vaad-hakashrut-of-the-rabbis-of-eastern-europe",
+   "name": "EEK — Vaad HaKashrut of the Rabbis of Eastern Europe",
+   "status": "NOT_RECOMMENDED",
+   "phash": "c18f13701eb62a1f",
+   "dhash": "0705b24c0f6a7107"
+  },
+  {
+   "id": "homekosher-org-home-vendor-program-guided-by-jsor-rabbis-by-",
+   "name": "HomeKosher.org — home-vendor program guided by JSOR rabbis; by its own description not a bona fide certification",
+   "status": "NOT_RECOMMENDED",
+   "phash": "ec4b909ec3b79561",
+   "dhash": "01dcd4f0f4dce869"
+  },
+  {
+   "id": "iku-certificazione-kosher-italy-agency-details-not-verified",
+   "name": "IKU Certificazione Kosher, Italy (agency details not verified)",
+   "status": "CONFLICTING",
+   "phash": "e6e799992323896e",
+   "dhash": "0030b2b2b210d0d0"
+  },
+  {
+   "id": "agency-identity-not-verified-3",
+   "name": "Agency identity not verified",
+   "status": "NOT_RECOMMENDED",
+   "phash": "902d6bd23e6cc033",
+   "dhash": "0000214802030000"
+  },
+  {
+   "id": "agency-identity-not-verified-seen-on-sake-and-pomegranate-ju",
+   "name": "Agency identity not verified; seen on sake and pomegranate juice concentrate",
+   "status": "NOT_RECOMMENDED",
+   "phash": "b18ece6133986c67",
+   "dhash": "003069e0f0693044"
+  },
+  {
+   "id": "agency-identity-not-verified-4",
+   "name": "Agency identity not verified",
+   "status": "NOT_RECOMMENDED",
+   "phash": "d03225c5c3bd9e52",
+   "dhash": "3361ce17324d6133"
+  },
+  {
+   "id": "ko-kosher-service-philadelphia-pa",
+   "name": "Ko Kosher Service, Philadelphia, PA",
+   "status": "NOT_RECOMMENDED",
+   "phash": "f19bce64319b1666",
+   "dhash": "618c2165612b8ee8"
+  },
+  {
+   "id": "agency-identity-not-verified-6",
+   "name": "Agency identity not verified",
+   "status": "NOT_RECOMMENDED",
+   "phash": "b171c69e4e673198",
+   "dhash": "003061d4d4713000"
+  },
+  {
+   "id": "mehadrin-kashrus-rabbi-avrohom-marmorstein-brooklyn-ny",
+   "name": "Mehadrin Kashrus — Rabbi Avrohom Marmorstein, Brooklyn, NY",
+   "status": "CONFLICTING",
+   "phash": "fe0b63cc94f4f853",
+   "dhash": "1896c7cbc1d790b2"
+  },
+  {
+   "id": "north-west-kosher-nwk-manchester-uk-division-of-manchester-b",
+   "name": "North West Kosher (NWK), Manchester, UK — division of Manchester Beis Din",
+   "status": "NOT_RECOMMENDED",
+   "phash": "a793f866b02ee670",
+   "dhash": "e894b22929b2d469"
+  },
+  {
+   "id": "agency-identity-not-verified-7",
+   "name": "Agency identity not verified",
+   "status": "CONFLICTING",
+   "phash": "91b1466e0b9d6cc3",
+   "dhash": "0f2365a4e4522b0f"
+  },
+  {
+   "id": "square-k-kosher-services-of-seattle-rabbi-moshe-londinski-di",
+   "name": "Square-K Kosher Services of Seattle — Rabbi Moshe Londinski (distinct from the Seattle Vaad on the cRc list)",
+   "status": "NOT_RECOMMENDED",
+   "phash": "bc934d6613c9667a",
+   "dhash": "25c9594553594d4d"
+  },
+  {
+   "id": "triangle-k-and-associates-rabbi-aryeh-ralbag-new-york-ny",
+   "name": "Triangle K and Associates — Rabbi Aryeh Ralbag, New York, NY",
+   "status": "NOT_RECOMMENDED",
+   "phash": "eea49658913bcd6e",
+   "dhash": "5052b0714ccc9692"
+  },
+  {
+   "id": "agency-identity-not-verified-small-text-suggests-a-world-of-",
+   "name": "Agency identity not verified (small text suggests a \"World of Kosher\" type mark)",
+   "status": "NOT_RECOMMENDED",
+   "phash": "869b6a64311be5b4",
+   "dhash": "0d0e2323131b9e4d"
+  },
+  {
+   "id": "whole-kosher-services-wks-houston-tx-rabbi-yaakov-cohen",
+   "name": "Whole Kosher Services (WKS), Houston, TX — Rabbi Yaakov Cohen",
+   "status": "NOT_RECOMMENDED",
+   "phash": "9e419c9c4f63be98",
+   "dhash": "9040c2b19cc64094"
+  },
+  {
+   "id": "new-england-kashruth-lemehadrin-crown-k-boston-ma-rabbi-aaro",
+   "name": "New England Kashruth Lemehadrin 'Crown-K', Boston, MA — Rabbi Aaron Hamaoui, Rabbinical Administrator",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "f3c4ea97d16c1b38",
+   "dhash": "1250cc2b33b6d4e4"
+  },
+  {
+   "id": "badatz-of-boston-boston-ma-grand-rabbi-y-a-korff-zvhil-mezbu",
+   "name": "Badatz of Boston, Boston, MA — Grand Rabbi Y. A. Korff (Zvhil-Mezbuz Rebbe), Administrator",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "cee817054daf1b4d",
+   "dhash": "2b72d68c0c969337"
+  },
+  {
+   "id": "kashruth-supervisory-organization-of-greater-springfield-spr",
+   "name": "Massachusetts Kosher Commission",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "cc4fb3b04dcc3263",
+   "dhash": "0027370c0c534f00"
+  },
+  {
+   "id": "chai-center-of-canton-canton-ma-rabbi-menachem-horowitz-dire",
+   "name": "Chai Center of Canton, Canton, MA — Rabbi Menachem Horowitz, Director",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "f193cc79c66c4c66",
+   "dhash": "32b432b2b26969b2"
+  },
+  {
+   "id": "double-u-kosher-double-u-kashrus-badatz-mehadrin-usa-lakewoo",
+   "name": "Double 'U' Kosher / Double U Kashrus Badatz Mehadrin USA, Lakewood, NJ — Rabbi Yehuda Shain",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "e19c9e63693431ce",
+   "dhash": "cc8669697171b2cc"
+  },
+  {
+   "id": "hisachdus-harabonim-di-lakewood-vi-ha-gi-li-lois-lakewood-nj",
+   "name": "Hisachdus Harabonim Di'Lakewood vi'ha'gi'li'lois, Lakewood, NJ — Rabbi Moshe Bressler, Administrator; Rav Yehuda Shain, Rav Hamachshir",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "916c43325e6b3c6c",
+   "dhash": "0f074d865161330f"
+  },
+  {
+   "id": "global-kosher-passaic-nj-rabbi-dovid-jenkins-president-and-k",
+   "name": "Global Kosher, Passaic, NJ — Rabbi Dovid Jenkins, President and Kashrus Administrator; Rabbi Shmuel Feurst, Posek",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "adb272ccc765128f",
+   "dhash": "60c0e2b988cc39b4"
+  },
+  {
+   "id": "k-o-a-kosher-supervision-passaic-nj-founded-by-rabbi-shloima",
+   "name": "K.O.A. Kosher Supervision, Passaic, NJ — founded by Rabbi Shloima Isaacson; Rabbi Isamar Isaacson (current alerts)",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "efd5d43e2be0c827",
+   "dhash": "04b34db5b4cef384"
+  },
+  {
+   "id": "keser-kashrut-brooklyn-ny-rabbi-gershon-tannenbaum-director-",
+   "name": "Keser Kashrut, Brooklyn, NY — Rabbi Gershon Tannenbaum, Director (d. 2016; current status unverified)",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "85687a87e0e2971e",
+   "dhash": "230c0f292b2b1700"
+  },
+  {
+   "id": "new-york-kosher-bergenfield-nj-certifies-retail-establishmen",
+   "name": "New York Kosher, Bergenfield, NJ (certifies retail establishments in Manhattan and surroundings) — Rabbi Yaakov Neiman",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "f364cc1a3ac1e57e",
+   "dhash": "f08a29b2b22986f0"
+  },
+  {
+   "id": "badatz-harav-sholom-rokeach-monsey-ny-rav-sholom-rokeach",
+   "name": "Badatz Harav Sholom Rokeach, Monsey, NY — Rav Sholom Rokeach",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "da4e05f36a3d3c8c",
+   "dhash": "0e2bccd4b6f02b0e"
+  },
+  {
+   "id": "vaad-harabonim-of-pittsburgh-vaad-harabonim-of-greater-pitts",
+   "name": "Vaad Harabonim of Pittsburgh / Vaad Harabonim of Greater Pittsburgh, Pittsburgh, PA — Rabbi Yosef Itkin, Kashrus Administrator (per kashrut.com)",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "b84dc7b638d93864",
+   "dhash": "e219e8e470e28448"
+  },
+  {
+   "id": "vaad-hakashrut-of-luzerne-county-wilkes-barre-pa-rabbi-meir-",
+   "name": "Vaad Hakashrut of Luzerne County, Wilkes-Barre, PA — Rabbi Meir Rosenberg, Chairman",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "d4da6f2b10d23ea4",
+   "dhash": "1695536b75556949"
+  },
+  {
+   "id": "vaad-hakashruth-of-wilmington-va-ad-hakashruth-of-wilmington",
+   "name": "Vaad Hakashruth of Wilmington / Va'ad HaKashruth of Wilmington, Wilmington, DE — Rabbi Steven Saks, Rav Hamachshir (older listing); Rabbi Dr. Abraham Rabinovich, new Rav Hamachshir (per Jewish Federation of Delaware)",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "a927ca908fc1a7cb",
+   "dhash": "2a2aadcd4d4d4c96"
+  },
+  {
+   "id": "kosher-organics-council-kosher-organics-llc-bay-harbor-islan",
+   "name": "Kosher Organics Council / Kosher Organics LLC — Bay Harbor Islands, FL; Rabbi Berel Simpser, Executive Director",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "ebc494c3f33e4e38",
+   "dhash": "3388dcb4349ce430"
+  },
+  {
+   "id": "seal-k-kosher-rabbanut-chicago-il-rabbi-yosef-asayag-rabbini",
+   "name": "Seal-K Kosher (Rabbanut) — Chicago, IL; Rabbi Yosef Asayag, Rabbinic Administrator; under Rabbi Bentzion Rabinovich",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "85c9123b59715a37",
+   "dhash": "0f13154d5c513313"
+  },
+  {
+   "id": "kentucky-kosher-international-louisville-ky-rabbi-avrohom-li",
+   "name": "Kentucky Kosher International — Louisville, KY; Rabbi Avrohom Litvin, Administrator (also listed with Rabbi Chaim Litvin)",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "9395407e479a9e9c",
+   "dhash": "37698ba292866439"
+  },
+  {
+   "id": "kosher-beit-yosef-achdut-israel-dallas-tx-rabbi-binyamin-e-t",
+   "name": "Kosher Beit Yosef, Achdut Israel — Dallas, TX; Rabbi Binyamin E. Terenyo, Administrator",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "f0e4bf8f60783033",
+   "dhash": "e89e6379313386e0"
+  },
+  {
+   "id": "buckeye-kosher-operated-by-vaad-ho-ir-of-columbus-columbus-o",
+   "name": "Buckeye Kosher, operated by Vaad Ho-ir of Columbus — Columbus, OH; Rabbi Josh Finegold, Administrator, Rabbi Shaul Epstein, Rabbinic Coordinator (per Kashrut.com listing)",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "911f5ad06d25c669",
+   "dhash": "060715393d576700"
+  },
+  {
+   "id": "ohio-k-kosher-supervision-columbus-westerville-oh-founded-by",
+   "name": "Ohio-K Kosher Supervision — Columbus/Westerville, OH; founded by Rabbi David Stavsky, Rabbi William/Yakov Goldberg formerly administrator, Rabbi Ahron Yoel Kushner Kashrus Authority on 2026 certificate",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "b2d0cec932cdd2c6",
+   "dhash": "c6a9536262528cd2"
+  },
+  {
+   "id": "quality-kosher-supervision-canton-oh-rabbi-aryeh-spero-rabbi",
+   "name": "Quality Kosher Supervision — Canton, OH; Rabbi Aryeh Spero, Rabbinic Administrator",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "90fa05c33e991a66",
+   "dhash": "2f33cacbda662d09"
+  },
+  {
+   "id": "michigan-kosher-supervisors-oak-park-mi-rabbi-herschel-finma",
+   "name": "Michigan Kosher Supervisors — Oak Park, MI; Rabbi Herschel Finman, Administrator",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "f3cc8c33d38c7333",
+   "dhash": "0d30faf9b5f06014"
+  },
+  {
+   "id": "metropolitan-kashruth-council-of-michigan-southfield-mi-rabb",
+   "name": "Metropolitan Kashruth Council of Michigan — Southfield, MI; Rabbi Ezra N. Goldman, Administrator",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "f61fa8e981a2dee4",
+   "dhash": "23b292b2b396f011"
+  },
+  {
+   "id": "kosher-la-kola-beverly-hills-ca-rabbi-moises-moshe-benzaquen",
+   "name": "Kosher LA (KoLA), Beverly Hills, CA — Rabbi Moises/Moshe Benzaquen, Rav Hamachshir; Rabbi Jonathan Benzaquen, Director of Kashrut",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "e3e7ac38924ecc4b",
+   "dhash": "79f0bcb2a2e8f0f0"
+  },
+  {
+   "id": "kosher-certification-service-los-angeles-ca-401-north-laurel",
+   "name": "Kosher Certification Service, Los Angeles, CA (401 North Laurel Ave.) — Rabbi Eli Frankel, Rabbinic Administrator; Rabbi Dr. Michael Schick, Kashruth Consultant",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "8fd678c9606f6196",
+   "dhash": "ee83b5383abd87e4"
+  },
+  {
+   "id": "orthodox-rabbinical-council-of-san-francisco-san-francisco-c",
+   "name": "Orthodox Rabbinical Council of San Francisco, San Francisco, CA — Rabbi Jacob Traub, Chairman/Chairman of Kashruth Division",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "9fd9e633586cd125",
+   "dhash": "1695a78ea4b79192"
+  },
+  {
+   "id": "kosher-overseers-associates-of-america-koaoa-los-angeles-bev",
+   "name": "Kosher Overseers Associates of America (KOAOA), Los Angeles/Beverly Hills, CA — founded 1910 by Rabbi Hyman Sharfman; later headed by Rabbi Harold I. Sharfman; Rabbi Dr. Yehudeah Bukspan also listed",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "b90fd2faa5a4cb09",
+   "dhash": "65e684c98984e665"
+  },
+  {
+   "id": "va-ad-hakashrus-of-las-vegas-las-vegas-nv-project-of-chabad-",
+   "name": "Va'ad HaKashrus of Las Vegas, Las Vegas, NV — project of Chabad of Southern Nevada, headed by Rabbi Shea Harlig; older directory lists Rabbi Tzvi Bronchtain, Administrator, 1261 South Arville St.",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "c59cb6c9cc99d9c0",
+   "dhash": "5355555d5d755553"
+  },
+  {
+   "id": "talmudic-research-institute-tri-denver-co-220-south-kearney-",
+   "name": "Talmudic Research Institute (TRI), Denver, CO (220 South Kearney Street) — Rabbi Mordechai Twerski, Rav HaMachshir; Dovey Heller, Administrator",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "d5598c7660d48b7b",
+   "dhash": "4b8d8d6b35971918"
+  },
+  {
+   "id": "calgary-kosher-ck-calgary-alberta-canada-rabbi-yisroel-mille",
+   "name": "Calgary Kosher (CK), Calgary, Alberta, Canada — Rabbi Yisroel Miller, Rabbinic Administrator (per kashrut.com listing)",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "a4b4fb03a42eb331",
+   "dhash": "6955e0596996d678"
+  },
+  {
+   "id": "western-kosher-wk-in-partnership-with-the-orthodox-union-ou-",
+   "name": "Western Kosher (WK) in partnership with the Orthodox Union (OU), Winnipeg, Manitoba, Canada — Richard Stokoloff",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "bf21fad269e4b42b",
+   "dhash": "d2aa6949a5aa8ad4"
+  },
+  {
+   "id": "badatz-toronto-markham-toronto-ontario-canada-rabbi-amram-as",
+   "name": "Badatz Toronto, Markham/Toronto, Ontario, Canada — Rabbi Amram Assayag, Rav Hamachshir; Rabbi Moshe Bensalmon, Kashruth Administrator; founded 2008",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "ef9cb0c1c79e964b",
+   "dhash": "71f0b29694b2f071"
+  },
+  {
+   "id": "one-kosher-international-one-kosher-internacional-polanco-me",
+   "name": "One Kosher International (One Kosher Internacional), Polanco, Mexico City, Mexico — Rabbi Nissim Hilu, Kashrut Administrator",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "c91b36e70be41c93",
+   "dhash": "0c070f2f361d310d"
+  },
+  {
+   "id": "badatz-beit-yosef-jerusalem-founded-by-rabbi-ovadia-yosef-se",
+   "name": "Badatz Beit Yosef — Jerusalem; founded by Rabbi Ovadia Yosef, Sephardi mehadrin",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "e4c683389a3967e5",
+   "dhash": "0671f8d469f06916"
+  },
+  {
+   "id": "badatz-yoreh-deah-bnei-brak-rabbi-shlomo-machpud",
+   "name": "Badatz Yoreh Deah — Bnei Brak; Rabbi Shlomo Machpud",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "aa12f5cfd07d9230",
+   "dhash": "f0b26a8e338ae870"
+  },
+  {
+   "id": "badatz-kehilot-kehillos-israel-private-haredi-kashrut-system",
+   "name": "Badatz Kehilot/Kehillos — Israel; private Haredi kashrut system founded early 2010s",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "fed9a0de873896c9",
+   "dhash": "71cc8eb69696cc71"
+  },
+  {
+   "id": "kashrut-lemehadrin-agriculture-according-to-torah-rabbi-yose",
+   "name": "Beit Midrash Gavoha Halacha Agricultural Sett.",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "ab79f5d6d0488ab4",
+   "dhash": "f0b4a826721694f1"
+  },
+  {
+   "id": "tzohar-food-supervision-israel-religious-zionist-rabbis-rabb",
+   "name": "Tzohar Food Supervision — Israel; religious-Zionist rabbis, Rabbi Oren Duvdevani head of kashrut",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "ee93916cca869e79",
+   "dhash": "30e0b492e4daf030"
+  },
+  {
+   "id": "local-rabbinate-religious-council-of-jerusalem-israel-regula",
+   "name": "Local rabbinate / religious council of Jerusalem, Israel (regular and mehadrin certificates)",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "aaf4fd9090cbc24d",
+   "dhash": "70c89c3250328ce0"
+  },
+  {
+   "id": "local-rabbinate-religious-council-of-tzfat-israel-regular-an",
+   "name": "Local rabbinate / religious council of Tzfat, Israel (regular and mehadrin certificates)",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "b424cbdb6465333c",
+   "dhash": "2000707170300020"
+  },
+  {
+   "id": "ks-kosher-strasbourg-beth-din-de-strasbourg-consistoire-isra",
+   "name": "KS Kosher Strasbourg / Beth Din de Strasbourg, Consistoire Israélite du Bas-Rhin, Strasbourg, France — Grand Rabbi Harold Abraham Weill; Rabbi Michaël Szmerla, Av Beth Din",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "d96c1f33ec981933",
+   "dhash": "0c162d4c702f160c"
+  },
+  {
+   "id": "european-kashruth-ek-formerly-1k-kosher-brussels-etterbeek-b",
+   "name": "European Kashruth (EK), formerly 1K Kosher, Brussels/Etterbeek, Belgium — Rabbinical Centre of Europe; Rabbi Yosef Minsky and Rabbi Menachem Hadad",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "c7e02c1f5b967ae0",
+   "dhash": "8c313336363333b0"
+  },
+  {
+   "id": "badatz-hager-kashrus-koshercertification-eu-antwerp-belgium-",
+   "name": "Vaad Kashrut Hague / Kosher Certification Europe",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "eb2e3eb4f11b8269",
+   "dhash": "f0d08e237133ccf0"
+  },
+  {
+   "id": "adass-israel-vaad-hakashrus-ripponlea-melbourne-victoria-aus",
+   "name": "Adass Israel Vaad Hakashrus, Ripponlea/Melbourne, Victoria, Australia — Harav Avrohom Zvi Beck",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "f9653a3861639767",
+   "dhash": "cccc9e6969d4c4cc"
+  },
+  {
+   "id": "kashrut-authority-of-western-australia-kawa-perth-western-au",
+   "name": "Kashrut Authority of Western Australia (KAWA), Perth, Western Australia, Australia — Rabbi Daniel J. Lieberman, Rabbinic Chair; subcommittee of Perth Hebrew Congregation",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "aa20f3bfc0620ddd",
+   "dhash": "31b0a82aeaa8f231"
+  },
+  {
+   "id": "kosher-kiwi-licensing-authority-united-orthodox-hebrew-congr",
+   "name": "Kosher Kiwi Licensing Authority, United Orthodox Hebrew Congregations of New Zealand, Auckland and Wellington, New Zealand — Rabbi Netanel Aryeh Leib Kaszovitz (Auckland); Rabbi Elchanan Kuperman (Wellington)",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "e75cd8a2a6cd691b",
+   "dhash": "18e329393229acd2"
+  },
+  {
+   "id": "union-israelita-del-peru-kosher-peru-lima-peru-rabbi-simanto",
+   "name": "Union Israelita del Peru / Kosher Peru, Lima, Peru — Rabbi Simantob Nigri, Kashrus Administrator",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "dc5ba5b69165266a",
+   "dhash": "abcfdcaed7d3d155"
+  },
+  {
+   "id": "sociedad-hebrea-de-socorros-cali-colombia-rabbi-refael-cohen",
+   "name": "Sociedad Hebrea de Socorros, Cali, Colombia — Rabbi Refael Cohen; David Ghitis, Coordinador de Kashrut",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "b169cf9c66c63131",
+   "dhash": "e8ec61b2e069f2e8"
+  },
+  {
+   "id": "kosher-ecuador-guayaquil-guayas-ecuador-rabbi-uriel-tawil-di",
+   "name": "Aleph Kosher",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "c5e3d3f10e033935",
+   "dhash": "273369c8c869291f"
+  },
+  {
+   "id": "thai-kashrut-services-bangkok-thailand-rabbi-yosef-chaim-kan",
+   "name": "Thai Kashrut Services, Bangkok, Thailand — Rabbi Yosef Chaim Kantor, Jewish Community of Thailand, founded 1993",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "d94b1536cec31b3c",
+   "dhash": "1771e494dcd4711f"
+  },
+  {
+   "id": "kosher-supervision-abraham-hochwald-bvba-antwerp-belgium-adm",
+   "name": "Kosher Supervision Abraham Hochwald BVBA, Antwerp, Belgium — Administrator Rabbi T. Hod-Hochwald (per Kashrut.com directory)",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "e5c39e89695866a7",
+   "dhash": "f0b23369697396d0"
+  },
+  {
+   "id": "the-orthodox-council-of-kashruth-maharal-prague-czech-republ",
+   "name": "The Orthodox Council of Kashruth 'MaHaRal', Prague, Czech Republic — Rabbi Michael Yeruchym, Rabbinic Kashrut Administrator (per Kashrut.com directory)",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "f8b1d113a709dd78",
+   "dhash": "f0f0ccaaaaaaccf0"
+  },
+  {
+   "id": "bureau-de-certification-kosher-europeen-villeurbanne-lyon-fr",
+   "name": "Bureau De Certification Kosher Europeen, Villeurbanne/Lyon, France — Rabbi Daniel Alloun, Kashrut Director; Rabbi Moshe Alloun, Chief Rabbi (per Kashrut.com directory)",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "fa64939bc207a5be",
+   "dhash": "3878d858eae0e3e4"
+  },
+  {
+   "id": "rabbinat-hamburg-hamburg-germany-rabbi-dov-levy-barsilay-per",
+   "name": "SHK",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "f41cd64c4de73493",
+   "dhash": "d896694d4d69b2d0"
+  },
+  {
+   "id": "kosher-certifications-supervisions-noordwijk-netherlands-rab",
+   "name": "Kosher Certifications & Supervisions, Noordwijk, Netherlands — Rabbi P. Padwa; E. Hessels, Rabbinic Kashrut Administrator (per Kashrut.com directory)",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "e19614cb8b7c7c61",
+   "dhash": "962b41a6b64161a3"
+  },
+  {
+   "id": "ufficio-rabbinico-di-trieste-trieste-italy-rabbi-umberto-avr",
+   "name": "Trieste Rabbinate",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "ba47305ae5ecb14b",
+   "dhash": "f496cc9896c2c268"
+  },
+  {
+   "id": "the-rabbinical-court-of-moscow-moscow-russia-rabbi-yitzhok-l",
+   "name": "The Rabbinical Court of Moscow, Moscow, Russia — Rabbi Yitzhok Lifshitz, Head of Kashrut Department; Dayan Pinchas Goldschmidt, Rosh Beth Din (per Kashrut.com directory; may be historical/outdated)",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "aeb1d36bcc4cb851",
+   "dhash": "54b06a59d4c4aa51"
+  },
+  {
+   "id": "hebrew-sefaradi-community-of-bogota-bogota-colombia-rabbi-av",
+   "name": "VKC",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "9a4fe214eb6170b6",
+   "dhash": "0e170f8c8e4f2ba2"
+  },
+  {
+   "id": "its-kosher-caulfield-north-victoria-australia-rabbi-meir-ger",
+   "name": "Its Kosher / It's Kosher Authority",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "90246bcb9c74a53a",
+   "dhash": "08a6514b47a426c6"
+  },
+  {
+   "id": "kashruth-council-of-ukraine-donetsk-ukraine-rabbi-pinchas-vi",
+   "name": "Vaad Hakashrus of Ukraine - UK",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "af85f878a5b5124f",
+   "dhash": "68ca96919596ece8"
+  },
+  {
+   "id": "kashruth-commission-of-greater-flatbush-brooklyn-ny-rabbi-me",
+   "name": "Kashruth Commission of Greater Flatbush, Brooklyn, NY — Rabbi Meir Goldberg — historical listing in older Beth El chart; current status not verified",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "f19baf64e46d9091",
+   "dhash": "f0860771310f8cf0"
+  },
+  {
+   "id": "local-rabbinate-religious-council-of-bat-yam-israel-regular-",
+   "name": "Local rabbinate / religious council of Bat Yam, Israel (regular and mehadrin certificates) — regular and mehadrin listings",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "a62cbd93936c9b88",
+   "dhash": "70d4aa3232b2d870"
+  },
+  {
+   "id": "local-regional-rabbinate-religion-department-machleket-dat-o-12",
+   "name": "Local/regional rabbinate / religion department (Machleket Dat) of Nahal Sorek, Israel (regular and mehadrin certificates) — certificate listing",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "bb6bd694544b2f34",
+   "dhash": "0831f464f1f03008"
+  },
+  {
+   "id": "badatz-vaadat-mehadrin-tnuva-dedicated-body-supervising-tnuv",
+   "name": "Badatz Vaadat Mehadrin Tnuva — dedicated body supervising Tnuva dairy and subsidiaries; chaired by Rabbi Mordechai Gross, with Rabbi Ze'ev Weitman among its members (distinct from Badatz Weitman alone)",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "ef6ab41e76e981b4",
+   "dhash": "d892ccec8a8ccc68"
+  },
+  {
+   "id": "mateh-binyamin-regional-rabbinate-mehadrin-level-seen-on-win",
+   "name": "Mateh Binyamin regional rabbinate, mehadrin level — seen on wine and olive oil labels (e.g. Meshek Achiya, Shiloh Winery)",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "fad985761b849679",
+   "dhash": "11f0c4d6d4d27800"
+  },
+  {
+   "id": "shomron-regional-rabbinate-mehadrin-level-seen-on-wine-label",
+   "name": "Shomron regional rabbinate, mehadrin level — seen on wine labels (e.g. Tura Winery, Kabir Winery)",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "eb5b9864669b6565",
+   "dhash": "10cce4b6bae8c410"
+  },
+  {
+   "id": "badatz-chug-chatam-sofer-petach-tikva-petach-tikva-israel-ka",
+   "name": "Badatz Chug Chatam Sofer Petach Tikva, Petach Tikva, Israel — kashrut system over 30 years old, renewed 2024 with Rav Pinchas Leibush Padwa as Rav Posek; distinct from Badatz/Chug Chatam Sofer Bnei Brak",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "abfdc033b4c0d45e",
+   "dhash": "e08c8c90d4b42652"
+  },
+  {
+   "id": "national-kosher-supervision-nks-new-york-city-ny-usa-executi",
+   "name": "NKS (National Kosher Supervision)",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "d4d66b4b253cb234",
+   "dhash": "8c0f335939370e0d"
+  },
+  {
+   "id": "igud-harabbanim-b-yisrael-pikuch-mazon-israel-private-body-i",
+   "name": "Igud HaRabbanim B'Yisrael Pikuch Mazon (איגוד הרבנים בישראל פיקוח מזון בע\"מ), Israel — private body issuing supervision certificates to businesses (butcher shop, shawarma stand, restaurant, event hall). UNAUTHORIZED: Chief Rabbinate kashrut update of 12/5/2019 warns it is not authorized under law to grant kashrut and that inspectors observed no mashgiach on premises; do not rely without a local rabbinate certificate",
+   "status": "NOT_RECOMMENDED",
+   "phash": "ebdae1a5855e9a91",
+   "dhash": "79e0c48ea8c4e0f0"
+  },
+  {
+   "id": "chug-chatam-sofer-bnei-brak-israel-symbol-seen-on-spanish-ca",
+   "name": "Chug Chasam Sofer",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "fbc7a435e19a8778",
+   "dhash": "31f0ce8664d1c6f8"
+  },
+  {
+   "id": "badatz-agudat-israel-israel",
+   "name": "Badatz Agudat Israel (Israel)",
+   "status": "RECOGNIZED_UNKNOWN",
+   "phash": "bf2cd4d332ddcb0c",
+   "dhash": "70d88cb4b4b4c970"
+  },
+  {
+   "id": "kehilla-kosher-heart-k-igud-hakashrus-of-los-angeles-variant-1",
+   "name": "Kehilla Kosher Heart K Igud Hakashrus of Los Angeles",
+   "status": "APPROVED_CRC",
+   "variant": 1,
+   "image": "symbols/variants/kehilla-kosher-heart-k-igud-hakashrus-of-los-angeles-variant-1.jpg",
+   "phash": "eb4bb4b4c9c1e192",
+   "dhash": "cc969696d4703030"
+  },
+  {
+   "id": "kehilla-kosher-heart-k-igud-hakashrus-of-los-angeles-variant-2",
+   "name": "Kehilla Kosher Heart K Igud Hakashrus of Los Angeles",
+   "status": "APPROVED_CRC",
+   "variant": 2,
+   "image": "symbols/variants/kehilla-kosher-heart-k-igud-hakashrus-of-los-angeles-variant-2.jpg",
+   "phash": "aee1f042c39d9e38",
+   "dhash": "38e89a98989ac838"
+  },
+  {
+   "id": "gesher-k-variant-1",
+   "name": "Gesher K",
+   "status": "APPROVED_CRC",
+   "variant": 1,
+   "image": "symbols/variants/gesher-k-variant-1.jpg",
+   "phash": "bb6693d8cc334a31",
+   "dhash": "1032b4dccce4b230"
+  },
+  {
+   "id": "gesher-k-variant-2",
+   "name": "Gesher K",
+   "status": "APPROVED_CRC",
+   "variant": 2,
+   "image": "symbols/variants/gesher-k-variant-2.jpg",
+   "phash": "b88d9c62c38f37b0",
+   "dhash": "6060e0a866e06460"
+  },
+  {
+   "id": "florida-k-kashrus-service-variant-1",
+   "name": "Florida-K Kashrus Service",
+   "status": "APPROVED_CRC",
+   "variant": 1,
+   "image": "symbols/variants/florida-k-kashrus-service-variant-1.jpg",
+   "phash": "ecb69b692432c98e",
+   "dhash": "71ccda7b492cb4cc"
+  },
+  {
+   "id": "florida-k-kashrus-service-variant-2",
+   "name": "Florida-K Kashrus Service",
+   "status": "APPROVED_CRC",
+   "variant": 2,
+   "image": "symbols/variants/florida-k-kashrus-service-variant-2.jpg",
+   "phash": "ea25975b85d2c9c8",
+   "dhash": "89d85c080c0e2682"
+  },
+  {
+   "id": "florida-k-kashrus-service-variant-3",
+   "name": "Florida-K Kashrus Service",
+   "status": "APPROVED_CRC",
+   "variant": 3,
+   "image": "symbols/variants/florida-k-kashrus-service-variant-3.jpg",
+   "phash": "ee91916e927c8d52",
+   "dhash": "7070ccc89a985a32"
+  },
+  {
+   "id": "florida-k-kashrus-service-variant-4",
+   "name": "Florida-K Kashrus Service",
+   "status": "APPROVED_CRC",
+   "variant": 4,
+   "image": "symbols/variants/florida-k-kashrus-service-variant-4.jpg",
+   "phash": "bc38c387dc493276",
+   "dhash": "71f0f0e8e8f0e471"
+  },
+  {
+   "id": "rcf---rabbinate-of-central-&-north-florida-variant-1",
+   "name": "RCF - Rabbinate of Central & North Florida",
+   "status": "APPROVED_CRC",
+   "variant": 1,
+   "image": "symbols/variants/rcf-rabbinate-of-central-north-florida-variant-1.jpg",
+   "phash": "bb95cc6a933b6094",
+   "dhash": "154baba626e4d0d8"
+  },
+  {
+   "id": "rcf---rabbinate-of-central-&-north-florida-variant-2",
+   "name": "RCF - Rabbinate of Central & North Florida",
+   "status": "APPROVED_CRC",
+   "variant": 2,
+   "image": "symbols/variants/rcf-rabbinate-of-central-north-florida-variant-2.jpg",
+   "phash": "eb31948ec7989339",
+   "dhash": "28f8e8d4f49acc68"
+  },
+  {
+   "id": "kosher-savannah-variant-1",
+   "name": "Kosher Savannah",
+   "status": "APPROVED_CRC",
+   "variant": 1,
+   "image": "symbols/variants/kosher-savannah-variant-1.jpg",
+   "phash": "bc97cf32326c6099",
+   "dhash": "a2934d4971494d04"
+  },
+  {
+   "id": "kosher-savannah-variant-2",
+   "name": "Kosher Savannah",
+   "status": "APPROVED_CRC",
+   "variant": 2,
+   "image": "symbols/variants/kosher-savannah-variant-2.jpg",
+   "phash": "ec90dab5b6898d52",
+   "dhash": "aedcccd8d8bcdcbe"
+  },
+  {
+   "id": "indianapolis-beth-din,-lubavitch-of-indiana-variant-1",
+   "name": "Indianapolis Beth Din, Lubavitch of Indiana",
+   "status": "APPROVED_CRC",
+   "variant": 1,
+   "image": "symbols/variants/indianapolis-beth-din-lubavitch-of-indiana-variant-1.jpg",
+   "phash": "b4748bcf4c339338",
+   "dhash": "ae496353491e3081"
+  },
+  {
+   "id": "indianapolis-beth-din,-lubavitch-of-indiana-variant-2",
+   "name": "Indianapolis Beth Din, Lubavitch of Indiana",
+   "status": "APPROVED_CRC",
+   "variant": 2,
+   "image": "symbols/variants/indianapolis-beth-din-lubavitch-of-indiana-variant-2.jpg",
+   "phash": "e66698d99989e626",
+   "dhash": "ced2d1f5f1b49c80"
+  },
+  {
+   "id": "vaad-hoeir-of-st.-louis-variant-1",
+   "name": "Vaad Hoeir of St. Louis",
+   "status": "APPROVED_CRC",
+   "variant": 1,
+   "image": "symbols/variants/vaad-hoeir-of-st-louis-variant-1.jpg",
+   "phash": "bfcce833a4cc9322",
+   "dhash": "70ccee5951e6cc70"
+  },
+  {
+   "id": "vaad-hoeir-of-st.-louis-variant-2",
+   "name": "Vaad Hoeir of St. Louis",
+   "status": "APPROVED_CRC",
+   "variant": 2,
+   "image": "symbols/variants/vaad-hoeir-of-st-louis-variant-2.jpg",
+   "phash": "faa19716866ee11a",
+   "dhash": "3164645ed6d6dada"
+  },
+  {
+   "id": "kashrus-council-of-lakewood,nj-variant-1",
+   "name": "Kashrus Council of Lakewood,NJ",
+   "status": "APPROVED_CRC",
+   "variant": 1,
+   "image": "symbols/variants/kashrus-council-of-lakewood-nj-variant-1.jpg",
+   "phash": "e4699a9e65cd3330",
+   "dhash": "f0f0f05470b2c871"
+  },
+  {
+   "id": "kashrus-council-of-lakewood,nj-variant-2",
+   "name": "Kashrus Council of Lakewood,NJ",
+   "status": "APPROVED_CRC",
+   "variant": 2,
+   "image": "symbols/variants/kashrus-council-of-lakewood-nj-variant-2.jpg",
+   "phash": "e39eb991604c9793",
+   "dhash": "70d03b493333e8f0"
+  },
+  {
+   "id": "chelkas-hakashrus-of-zichron-yaakov-variant-1",
+   "name": "Chelkas Hakashrus of Zichron Yaakov",
+   "status": "APPROVED_CRC",
+   "variant": 1,
+   "image": "symbols/variants/chelkas-hakashrus-of-zichron-yaakov-variant-1.jpg",
+   "phash": "cff02b90f47fc00c",
+   "dhash": "cc860db5558e8e9c"
+  },
+  {
+   "id": "chelkas-hakashrus-of-zichron-yaakov-variant-2",
+   "name": "Chelkas Hakashrus of Zichron Yaakov",
+   "status": "APPROVED_CRC",
+   "variant": 2,
+   "image": "symbols/variants/chelkas-hakashrus-of-zichron-yaakov-variant-2.jpg",
+   "phash": "af319239e5ccc9c4",
+   "dhash": "c2929898989c9a9b"
+  },
+  {
+   "id": "tarnopol-kashrus-variant-1",
+   "name": "Tarnopol Kashrus",
+   "status": "APPROVED_CRC",
+   "variant": 1,
+   "image": "symbols/variants/tarnopol-kashrus-variant-1.jpg",
+   "phash": "bb8cf4233286cb39",
+   "dhash": "70c8b6aaa2b6d470"
+  },
+  {
+   "id": "tarnopol-kashrus-variant-2",
+   "name": "Tarnopol Kashrus",
+   "status": "APPROVED_CRC",
+   "variant": 2,
+   "image": "symbols/variants/tarnopol-kashrus-variant-2.jpg",
+   "phash": "fb9ca46333868669",
+   "dhash": "704c8eaaa6925470"
+  },
+  {
+   "id": "tarnopol-kashrus-variant-3",
+   "name": "Tarnopol Kashrus",
+   "status": "APPROVED_CRC",
+   "variant": 3,
+   "image": "symbols/variants/tarnopol-kashrus-variant-3.jpg",
+   "phash": "bb91e0c4963b3bc1",
+   "dhash": "71e8e09692aaf070"
+  },
+  {
+   "id": "tarnopol-kashrus-variant-4",
+   "name": "Tarnopol Kashrus",
+   "status": "APPROVED_CRC",
+   "variant": 4,
+   "image": "symbols/variants/tarnopol-kashrus-variant-4.jpg",
+   "phash": "ff86e0391792ce21",
+   "dhash": "70c89eb2a28ee870"
+  },
+  {
+   "id": "beth-din-minchas-chinuch-variant-1",
+   "name": "Beth Din Minchas Chinuch",
+   "status": "APPROVED_CRC",
+   "variant": 1,
+   "image": "symbols/variants/beth-din-minchas-chinuch-variant-1.jpg",
+   "phash": "bf86c1d9960cc369",
+   "dhash": "71e0d8dad0e4cc71"
+  },
+  {
+   "id": "beth-din-minchas-chinuch-variant-2",
+   "name": "Beth Din Minchas Chinuch",
+   "status": "APPROVED_CRC",
+   "variant": 2,
+   "image": "symbols/variants/beth-din-minchas-chinuch-variant-2.jpg",
+   "phash": "fe70a099a527878b",
+   "dhash": "70ccb2ba8e92ccf0"
+  },
+  {
+   "id": "beth-din-hameyuchud-l'inyonei-kashrus-variant-1",
+   "name": "Beth Din Hameyuchud L'inyonei Kashrus",
+   "status": "APPROVED_CRC",
+   "variant": 1,
+   "image": "symbols/variants/beth-din-hameyuchud-l-inyonei-kashrus-variant-1.jpg",
+   "phash": "bac2813fc4959f98",
+   "dhash": "0c7cc6dacec4c040"
+  },
+  {
+   "id": "beth-din-hameyuchud-l'inyonei-kashrus-variant-2",
+   "name": "Beth Din Hameyuchud L'inyonei Kashrus",
+   "status": "APPROVED_CRC",
+   "variant": 2,
+   "image": "symbols/variants/beth-din-hameyuchud-l-inyonei-kashrus-variant-2.jpg",
+   "phash": "aec9c13634d9cb0e",
+   "dhash": "70d08c51d0e0e870"
+  },
+  {
+   "id": "rabbi-yechiel-babad-(tartikover-rav)-variant-1",
+   "name": "Rabbi Yechiel Babad (Tartikover Rav)",
+   "status": "APPROVED_CRC",
+   "variant": 1,
+   "image": "symbols/variants/rabbi-yechiel-babad-tartikover-rav-variant-1.jpg",
+   "phash": "f896a569c669861e",
+   "dhash": "f0ccb2dccaccece8"
+  },
+  {
+   "id": "rabbi-yechiel-babad-(tartikover-rav)-variant-2",
+   "name": "Rabbi Yechiel Babad (Tartikover Rav)",
+   "status": "APPROVED_CRC",
+   "variant": 2,
+   "image": "symbols/variants/rabbi-yechiel-babad-tartikover-rav-variant-2.jpg",
+   "phash": "feb1a152c94cb1a6",
+   "dhash": "e6f0e8eae2dbdace"
+  },
+  {
+   "id": "rabbi-nuchem-efraim-teitelbaum-volover-rav-variant-1",
+   "name": "Rabbi Nuchem Efraim Teitelbaum Volover Rav",
+   "status": "APPROVED_CRC",
+   "variant": 1,
+   "image": "symbols/variants/rabbi-nuchem-efraim-teitelbaum-volover-rav-variant-1.jpg",
+   "phash": "ee11b13f25d8d226",
+   "dhash": "70cc9658f09ecc70"
+  },
+  {
+   "id": "rabbi-nuchem-efraim-teitelbaum-volover-rav-variant-2",
+   "name": "Rabbi Nuchem Efraim Teitelbaum Volover Rav",
+   "status": "APPROVED_CRC",
+   "variant": 2,
+   "image": "symbols/variants/rabbi-nuchem-efraim-teitelbaum-volover-rav-variant-2.jpg",
+   "phash": "ee06bb79a426c391",
+   "dhash": "71cc925969aad871"
+  },
+  {
+   "id": "vaad-harabanim-of-flatbush-variant-1",
+   "name": "Vaad Harabanim of Flatbush",
+   "status": "APPROVED_CRC",
+   "variant": 1,
+   "image": "symbols/variants/vaad-harabanim-of-flatbush-variant-1.jpg",
+   "phash": "a33b9d4ce6f29190",
+   "dhash": "c88ca23272e4ccb0"
+  },
+  {
+   "id": "vaad-harabanim-of-flatbush-variant-2",
+   "name": "Vaad Harabanim of Flatbush",
+   "status": "APPROVED_CRC",
+   "variant": 2,
+   "image": "symbols/variants/vaad-harabanim-of-flatbush-variant-2.jpg",
+   "phash": "af0fad86d0fac068",
+   "dhash": "9090cc733392f070"
+  },
+  {
+   "id": "new-square-beth-din-of-kashrus-variant-1",
+   "name": "New Square Beth Din of Kashrus",
+   "status": "APPROVED_CRC",
+   "variant": 1,
+   "image": "symbols/nsk-variant-1.jpg",
+   "phash": "f8978166875a5a69",
+   "dhash": "11ccccb0b1d4cc31"
+  },
+  {
+   "id": "new-square-beth-din-of-kashrus-variant-2",
+   "name": "New Square Beth Din of Kashrus",
+   "status": "APPROVED_CRC",
+   "variant": 2,
+   "image": "symbols/nsk-variant-2.jpg",
+   "phash": "ab23d0c06a3d9fca",
+   "dhash": "0030a0d0d4f0e800"
+  },
+  {
+   "id": "new-square-beth-din-of-kashrus-variant-3",
+   "name": "New Square Beth Din of Kashrus",
+   "status": "APPROVED_CRC",
+   "variant": 3,
+   "image": "symbols/nsk-variant-3.jpg",
+   "phash": "e86693d987339a86",
+   "dhash": "10ccd4f8c8cccc10"
+  },
+  {
+   "id": "new-square-beth-din-of-kashrus-variant-4",
+   "name": "New Square Beth Din of Kashrus",
+   "status": "APPROVED_CRC",
+   "variant": 4,
+   "image": "symbols/nsk-variant-4.jpg",
+   "phash": "bc34f24fc3cdcc02",
+   "dhash": "60f048d8b0c86830"
+  },
+  {
+   "id": "khal-adath-jeshurun-(breuer's)-variant-1",
+   "name": "Khal Adath Jeshurun (Breuer's)",
+   "status": "APPROVED_CRC",
+   "variant": 1,
+   "image": "symbols/variants/khal-adath-jeshurun-breuer-s-variant-1.jpg",
+   "phash": "d894a3693ccabb38",
+   "dhash": "80274a4a4a64358c"
+  },
+  {
+   "id": "khal-adath-jeshurun-(breuer's)-variant-2",
+   "name": "Khal Adath Jeshurun (Breuer's)",
+   "status": "APPROVED_CRC",
+   "variant": 2,
+   "image": "symbols/variants/khal-adath-jeshurun-breuer-s-variant-2.jpg",
+   "phash": "fb93a0c6859ed262",
+   "dhash": "71e4aa8db38ecc70"
+  },
+  {
+   "id": "oregon-kosher-variant-1",
+   "name": "Oregon Kosher",
+   "status": "APPROVED_CRC",
+   "variant": 1,
+   "image": "symbols/variants/oregon-kosher-variant-1.jpg",
+   "phash": "e86b92b4656332dc",
+   "dhash": "70c4ccfdcdd4cc70"
+  },
+  {
+   "id": "oregon-kosher-variant-2",
+   "name": "Oregon Kosher",
+   "status": "APPROVED_CRC",
+   "variant": 2,
+   "image": "symbols/variants/oregon-kosher-variant-2.jpg",
+   "phash": "f71ee860b6c98493",
+   "dhash": "ccb2ababb3abad96"
+  },
+  {
+   "id": "kosher-supervisors-of-wisconsin-variant-1",
+   "name": "Kosher Supervisors of Wisconsin",
+   "status": "APPROVED_CRC",
+   "variant": 1,
+   "image": "symbols/variants/kosher-supervisors-of-wisconsin-variant-1.jpg",
+   "phash": "ee33b9cc6433928c",
+   "dhash": "70cc96323b8ecc70"
+  },
+  {
+   "id": "kosher-supervisors-of-wisconsin-variant-2",
+   "name": "Kosher Supervisors of Wisconsin",
+   "status": "APPROVED_CRC",
+   "variant": 2,
+   "image": "symbols/variants/kosher-supervisors-of-wisconsin-variant-2.jpg",
+   "phash": "af1ab0e5c46e9391",
+   "dhash": "70cc869a2baecc70"
+  },
+  {
+   "id": "orthodox-rabbinical-council-of-british-columbia-variant-1",
+   "name": "Orthodox Rabbinical Council of British Columbia",
+   "status": "APPROVED_CRC",
+   "variant": 1,
+   "image": "symbols/variants/orthodox-rabbinical-council-of-british-columbia-variant-1.jpg",
+   "phash": "bec3cbb0c96c9384",
+   "dhash": "cceab2c85362d8cc"
+  },
+  {
+   "id": "orthodox-rabbinical-council-of-british-columbia-variant-2",
+   "name": "Orthodox Rabbinical Council of British Columbia",
+   "status": "APPROVED_CRC",
+   "variant": 2,
+   "image": "symbols/variants/orthodox-rabbinical-council-of-british-columbia-variant-2.jpg",
+   "phash": "b6a6c859c3939e4a",
+   "dhash": "c8595191b64e4cce"
+  },
+  {
+   "id": "vaad-hair-of-montreal-variant-1",
+   "name": "Vaad Hair of Montreal",
+   "status": "APPROVED_CRC",
+   "variant": 1,
+   "image": "symbols/variants/vaad-hair-of-montreal-variant-1.jpg",
+   "phash": "ae96f9613496c361",
+   "dhash": "70cc925369b6cc70"
+  },
+  {
+   "id": "vaad-hair-of-montreal-variant-2",
+   "name": "Vaad Hair of Montreal",
+   "status": "APPROVED_CRC",
+   "variant": 2,
+   "image": "symbols/variants/vaad-hair-of-montreal-variant-2.jpg",
+   "phash": "bfa5d030c712b0cf",
+   "dhash": "70e8cc94ccc48e86"
+  },
+  {
+   "id": "kosher-australia-pty-inc---melbourne-kosher-variant-1",
+   "name": "Kosher Australia Pty Inc - Melbourne Kosher",
+   "status": "APPROVED_CRC",
+   "variant": 1,
+   "image": "symbols/variants/kosher-australia-pty-inc-melbourne-kosher-variant-1.jpg",
+   "phash": "e93185cf9ed830c5",
+   "dhash": "dcad6cceccd4ccc6"
+  },
+  {
+   "id": "kosher-australia-pty-inc---melbourne-kosher-variant-2",
+   "name": "Kosher Australia Pty Inc - Melbourne Kosher",
+   "status": "APPROVED_CRC",
+   "variant": 2,
+   "image": "symbols/variants/kosher-australia-pty-inc-melbourne-kosher-variant-2.jpg",
+   "phash": "bec6d139862c9993",
+   "dhash": "c4b0929a92a0e0f2"
+  },
+  {
+   "id": "israelitische-orthodoxe-gemeente-machzikei-hadass-variant-1",
+   "name": "Israelitische Orthodoxe Gemeente Machzikei Hadass",
+   "status": "APPROVED_CRC",
+   "variant": 1,
+   "image": "symbols/variants/israelitische-orthodoxe-gemeente-machzikei-hadass-variant-1.jpg",
+   "phash": "eaa5e9a4c3928f58",
+   "dhash": "70cc96b2b296d47c"
+  },
+  {
+   "id": "israelitische-orthodoxe-gemeente-machzikei-hadass-variant-2",
+   "name": "Israelitische Orthodoxe Gemeente Machzikei Hadass",
+   "status": "APPROVED_CRC",
+   "variant": 2,
+   "image": "symbols/variants/israelitische-orthodoxe-gemeente-machzikei-hadass-variant-2.jpg",
+   "phash": "bfe08ee82585f603",
+   "dhash": "70d6ab6975968ec0"
+  },
+  {
+   "id": "israelitische-orthodoxe-gemeente-machzikei-hadass-variant-3",
+   "name": "Israelitische Orthodoxe Gemeente Machzikei Hadass",
+   "status": "APPROVED_CRC",
+   "variant": 3,
+   "image": "symbols/variants/israelitische-orthodoxe-gemeente-machzikei-hadass-variant-3.jpg",
+   "phash": "bf1fa801a58c87ad",
+   "dhash": "c0c48eb3b38ecc78"
+  },
+  {
+   "id": "gateshead-kashrus-authority-variant-1",
+   "name": "Gateshead Kashrus Authority",
+   "status": "APPROVED_CRC",
+   "variant": 1,
+   "image": "symbols/variants/gateshead-kashrus-authority-variant-1.jpg",
+   "phash": "bfe1e01e874a9e28",
+   "dhash": "7060c494a9cee470"
+  },
+  {
+   "id": "gateshead-kashrus-authority-variant-2",
+   "name": "Gateshead Kashrus Authority",
+   "status": "APPROVED_CRC",
+   "variant": 2,
+   "image": "symbols/variants/gateshead-kashrus-authority-variant-2.jpg",
+   "phash": "b665a62cc532cb93",
+   "dhash": "30f8b2f1b2c4f030"
+  },
+  {
+   "id": "kf-kosher-&-kehillas-mehadrin;-beis-din-of-kehillas-federation-variant-1",
+   "name": "KF Kosher & Kehillas Mehadrin; Beis Din of Kehillas Federation",
+   "status": "APPROVED_CRC",
+   "variant": 1,
+   "image": "symbols/variants/kf-kosher-kehillas-mehadrin-beis-din-of-kehillas-federation-variant-1.jpg",
+   "phash": "bd49c2b4344bc7c9",
+   "dhash": "70cc9ec9c993cc70"
+  },
+  {
+   "id": "kf-kosher-&-kehillas-mehadrin;-beis-din-of-kehillas-federation-variant-2",
+   "name": "KF Kosher & Kehillas Mehadrin; Beis Din of Kehillas Federation",
+   "status": "APPROVED_CRC",
+   "variant": 2,
+   "image": "symbols/variants/kf-kosher-kehillas-mehadrin-beis-din-of-kehillas-federation-variant-2.jpg",
+   "phash": "bdccc39ac8c72934",
+   "dhash": "71f0e8dcc8e0f061"
+  },
+  {
+   "id": "klbd---london-beis-din-variant-1",
+   "name": "KLBD - London Beis Din",
+   "status": "APPROVED_CRC",
+   "variant": 1,
+   "image": "symbols/variants/klbd-london-beis-din-variant-1.jpg",
+   "phash": "f8928d36d3c4964b",
+   "dhash": "22c8ea626668680c"
+  },
+  {
+   "id": "klbd---london-beis-din-variant-2",
+   "name": "KLBD - London Beis Din",
+   "status": "APPROVED_CRC",
+   "variant": 2,
+   "image": "symbols/variants/klbd-london-beis-din-variant-2.jpg",
+   "phash": "e39b8c6531cc86b3",
+   "dhash": "718caa6064bacc68"
+  },
+  {
+   "id": "kedassia,-union-of-orthodox-hebrew-congs.-uohc-variant-1",
+   "name": "Kedassia, Union of Orthodox Hebrew Congs. UOHC",
+   "status": "APPROVED_CRC",
+   "variant": 1,
+   "image": "symbols/variants/kedassia-union-of-orthodox-hebrew-congs-uohc-variant-1.jpg",
+   "phash": "ee65a93894869379",
+   "dhash": "70ccb2bae296d870"
+  },
+  {
+   "id": "kedassia,-union-of-orthodox-hebrew-congs.-uohc-variant-2",
+   "name": "Kedassia, Union of Orthodox Hebrew Congs. UOHC",
+   "status": "APPROVED_CRC",
+   "variant": 2,
+   "image": "symbols/variants/kedassia-union-of-orthodox-hebrew-congs-uohc-variant-2.jpg",
+   "phash": "ee4bb9b07067c292",
+   "dhash": "f0ccbabae8b2d4f0"
+  },
+  {
+   "id": "manchester-beis-din-variant-1",
+   "name": "Manchester Beis Din",
+   "status": "APPROVED_CRC",
+   "variant": 1,
+   "image": "symbols/variants/manchester-beis-din-variant-1.jpg",
+   "phash": "be3be160c783cc26",
+   "dhash": "70e4ca9392cae470"
+  },
+  {
+   "id": "manchester-beis-din-variant-2",
+   "name": "Manchester Beis Din",
+   "status": "APPROVED_CRC",
+   "variant": 2,
+   "image": "symbols/variants/manchester-beis-din-variant-2.jpg",
+   "phash": "b9969273c80d33f2",
+   "dhash": "60c0c08c74e0cc60"
+  },
+  {
+   "id": "bir-badatz-iggud-rabbonim-variant-1",
+   "name": "BIR Badatz Iggud Rabbonim",
+   "status": "APPROVED_CRC",
+   "variant": 1,
+   "image": "symbols/variants/bir-badatz-iggud-rabbonim-variant-1.jpg",
+   "phash": "ab44b49ed3b98346",
+   "dhash": "70e8b6ae9296e070"
+  },
+  {
+   "id": "bir-badatz-iggud-rabbonim-variant-2",
+   "name": "BIR Badatz Iggud Rabbonim",
+   "status": "APPROVED_CRC",
+   "variant": 2,
+   "image": "symbols/variants/bir-badatz-iggud-rabbonim-variant-2.jpg",
+   "phash": "af32d0953dda418d",
+   "dhash": "709292d0d09a8668"
+  },
+  {
+   "id": "bir-badatz-iggud-rabbonim-variant-3",
+   "name": "BIR Badatz Iggud Rabbonim",
+   "status": "APPROVED_CRC",
+   "variant": 3,
+   "image": "symbols/variants/bir-badatz-iggud-rabbonim-variant-3.jpg",
+   "phash": "be3ee9c1842ec391",
+   "dhash": "70e8b2d25396ec70"
+  },
+  {
+   "id": "kosher-supervision-(c.i.o.p.)-variant-1",
+   "name": "Kosher Supervision (C.I.O.P.)",
+   "status": "APPROVED_CRC",
+   "variant": 1,
+   "image": "symbols/variants/kosher-supervision-c-i-o-p-variant-1.jpg",
+   "phash": "bd2fd0b4d0c283cb",
+   "dhash": "60e894f0c8e8720e"
+  },
+  {
+   "id": "kosher-supervision-(c.i.o.p.)-variant-2",
+   "name": "Kosher Supervision (C.I.O.P.)",
+   "status": "APPROVED_CRC",
+   "variant": 2,
+   "image": "symbols/variants/kosher-supervision-c-i-o-p-variant-2.jpg",
+   "phash": "ebcd945a83608de6",
+   "dhash": "3ef8dcb6b6ccf032"
+  },
+  {
+   "id": "kosher-supervision-(c.i.o.p.)-variant-3",
+   "name": "Kosher Supervision (C.I.O.P.)",
+   "status": "APPROVED_CRC",
+   "variant": 3,
+   "image": "symbols/variants/kosher-supervision-c-i-o-p-variant-3.jpg",
+   "phash": "b031cfceb21be464",
+   "dhash": "c4e069616969ec9e"
+  },
+  {
+   "id": "office-du-kosher-adath-yereim-igoud-h'aredi-variant-1",
+   "name": "Office Du Kosher Adath Yereim-Igoud H'aredi",
+   "status": "APPROVED_CRC",
+   "variant": 1,
+   "image": "symbols/variants/office-du-kosher-adath-yereim-igoud-h-aredi-variant-1.jpg",
+   "phash": "fa85a4ba93e4931c",
+   "dhash": "f0ccc9e8e6e6ccf0"
+  },
+  {
+   "id": "office-du-kosher-adath-yereim-igoud-h'aredi-variant-2",
+   "name": "Office Du Kosher Adath Yereim-Igoud H'aredi",
+   "status": "APPROVED_CRC",
+   "variant": 2,
+   "image": "symbols/variants/office-du-kosher-adath-yereim-igoud-h-aredi-variant-2.jpg",
+   "phash": "fa93cdaeb1499412",
+   "dhash": "f0c666e1f2caccf0"
+  },
+  {
+   "id": "badatz-mehadrin-variant-1",
+   "name": "Badatz Mehadrin",
+   "status": "APPROVED_CRC",
+   "variant": 1,
+   "image": "symbols/variants/badatz-mehadrin-variant-1.jpg",
+   "phash": "fbc2a41ed98d06f0",
+   "dhash": "70f0b2a6f2b2d468"
+  },
+  {
+   "id": "badatz-mehadrin-variant-2",
+   "name": "Badatz Mehadrin",
+   "status": "APPROVED_CRC",
+   "variant": 2,
+   "image": "symbols/variants/badatz-mehadrin-variant-2.jpg",
+   "phash": "ee4ae1ad879c9630",
+   "dhash": "3864d898a8f0e070"
+  },
+  {
+   "id": "badatz-agudas-ashkenazim;-ikc-italy-kosher-cert-variant-1",
+   "name": "Badatz Agudas Ashkenazim; IKC Italy Kosher Cert",
+   "status": "APPROVED_CRC",
+   "variant": 1,
+   "image": "symbols/variants/badatz-agudas-ashkenazim-ikc-italy-kosher-cert-variant-1.jpg",
+   "phash": "bc29eba4b49bc30a",
+   "dhash": "70dc864949caccf0"
+  },
+  {
+   "id": "badatz-agudas-ashkenazim;-ikc-italy-kosher-cert-variant-2",
+   "name": "Badatz Agudas Ashkenazim; IKC Italy Kosher Cert",
+   "status": "APPROVED_CRC",
+   "variant": 2,
+   "image": "symbols/variants/badatz-agudas-ashkenazim-ikc-italy-kosher-cert-variant-2.jpg",
+   "phash": "ae72f18886779a89",
+   "dhash": "30cc92b23a96cc70"
+  },
+  {
+   "id": "singapore-kashruth-services-asia-kosher-variant-1",
+   "name": "Singapore Kashruth Services-Asia Kosher",
+   "status": "APPROVED_CRC",
+   "variant": 1,
+   "image": "symbols/variants/singapore-kashruth-services-asia-kosher-variant-1.jpg",
+   "phash": "ba22cdc93232cdcd",
+   "dhash": "70e8ccf2e0cce8f0"
+  },
+  {
+   "id": "singapore-kashruth-services-asia-kosher-variant-2",
+   "name": "Singapore Kashruth Services-Asia Kosher",
+   "status": "APPROVED_CRC",
+   "variant": 2,
+   "image": "symbols/variants/singapore-kashruth-services-asia-kosher-variant-2.jpg",
+   "phash": "b8c3f40cc3b8cd1e",
+   "dhash": "70e8cc0686ccc871"
+  },
+  {
+   "id": "johannesburg-beis-din-union-of-orthodox-syn-sa-variant-1",
+   "name": "Johannesburg Beis Din Union of Orthodox Syn SA",
+   "status": "APPROVED_CRC",
+   "variant": 1,
+   "image": "symbols/variants/johannesburg-beis-din-union-of-orthodox-syn-sa-variant-1.jpg",
+   "phash": "f99386597328ccd1",
+   "dhash": "3269cce8e8cc6932"
+  },
+  {
+   "id": "johannesburg-beis-din-union-of-orthodox-syn-sa-variant-2",
+   "name": "Johannesburg Beis Din Union of Orthodox Syn SA",
+   "status": "APPROVED_CRC",
+   "variant": 2,
+   "image": "symbols/variants/johannesburg-beis-din-union-of-orthodox-syn-sa-variant-2.jpg",
+   "phash": "e685815e9e2179d6",
+   "dhash": "3271f0d0d6f07132"
+  },
+  {
+   "id": "vaad-hakashrus-of-ukraine---uk-variant-1",
+   "name": "Vaad Hakashrus of Ukraine - UK",
+   "status": "APPROVED_CRC",
+   "variant": 1,
+   "image": "symbols/variants/vaad-hakashrus-of-ukraine-uk-variant-1.jpg",
+   "phash": "ee86d16984925bec",
+   "dhash": "70e896d0d4d4e870"
+  },
+  {
+   "id": "vaad-hakashrus-of-ukraine---uk-variant-2",
+   "name": "Vaad Hakashrus of Ukraine - UK",
+   "status": "APPROVED_CRC",
+   "variant": 2,
+   "image": "symbols/variants/vaad-hakashrus-of-ukraine-uk-variant-2.jpg",
+   "phash": "bec2c1b3961a5b4c",
+   "dhash": "70f0e8d0d0f4f070"
+  },
+  {
+   "id": "vaad-hakashrus-of-ukraine---uk-variant-3",
+   "name": "Vaad Hakashrus of Ukraine - UK",
+   "status": "APPROVED_CRC",
+   "variant": 3,
+   "image": "symbols/variants/vaad-hakashrus-of-ukraine-uk-variant-3.jpg",
+   "phash": "e999c66691b698cc",
+   "dhash": "60f8cc756daaf068"
+  },
+  {
+   "id": "bdk-do-brasil-/-beit-din-kashrut,-são-paulo,-brazil-—-rabbi-shmuel-a.-havlin-variant-1",
+   "name": "BDK do Brasil / Beit Din Kashrut, São Paulo, Brazil — Rabbi Shmuel A. Havlin",
+   "status": "NOT_ON_CRC",
+   "variant": 1,
+   "image": "symbols/variants/bdk-brazil-variant-1.jpg",
+   "phash": "850f7a526a8d8bf4",
+   "dhash": "ac250d0d492769c8"
+  },
+  {
+   "id": "bdk-do-brasil-/-beit-din-kashrut,-são-paulo,-brazil-—-rabbi-shmuel-a.-havlin-variant-2",
+   "name": "BDK do Brasil / Beit Din Kashrut, São Paulo, Brazil — Rabbi Shmuel A. Havlin",
+   "status": "NOT_ON_CRC",
+   "variant": 2,
+   "image": "symbols/variants/bdk-brazil-variant-2.jpg",
+   "phash": "b41e4bcb32341bcb",
+   "dhash": "714d616971597971"
+  },
+  {
+   "id": "cleaned-001_vaad-hakashrus-maged-yehuda__7faafbd9",
+   "name": "Vaad Hakashrus Maged Yehuda",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "e9a16ae1611eb378",
+   "dhash": "70ecc6393db5cef8",
+   "hebrew": "ועד הכשרות מגד יהודה",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-002_diamond-k-kosher-supervisory__5acfb540",
+   "name": "Diamond K Kosher Supervisory Service (Miami)",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "fae38d50a40672b7",
+   "dhash": "30d4b6d0e8ce8ecc",
+   "hebrew": "שירותי פיקוח כשרות דיימונד K",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-003_the-united-states-k__24529979",
+   "name": "United States K",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "f045ce1f93199762",
+   "dhash": "937964636296ea32",
+   "hebrew": "יונייטד סטייטס K",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-004_a-large-yeshiva-neve-ya-akov__f3270c83",
+   "name": "A large Yeshiva Neve Ya'akov",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "b0bd2fe4e438b303",
+   "dhash": "f0cccc4d1b7162f2",
+   "hebrew": "ישיבה גדולה נווה יעקב",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-005_achdut-israel-kosher-asociacion-religious-educativa-y-cultur__51c9caf6",
+   "name": "Ajdut Israel Kosher Asociacion Religiosa Educative",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "ae38fde7a041a538",
+   "dhash": "e8aac853d2b99dd0",
+   "hebrew": "אחדות ישראל כשר",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-006_adas-yereim-of-veinner__5f2b1af4",
+   "name": "Adas Yereim of Veinner",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "eb25e3de9a216115",
+   "dhash": "f4b029d2d670f0e4",
+   "hebrew": "קהל עדת יראים - וויען",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-007_agudas-hamashgichim-the-kashruth-supervisors-union__ed1ce8ea",
+   "name": "Agudat HaMashgichim Brooklyn",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "b36aeeb43091a4ce",
+   "dhash": "f0ccaa232b61d4cc",
+   "hebrew": "אגודת המשגיחים ברוקלין",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-008_alaska-kosher-chabad-of-alaska__67b5eefa",
+   "name": "Alaska Kosher",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "8bb2daa4a5e3391a",
+   "dhash": "76864c30388c0e2e",
+   "hebrew": "כשרות אלסקה - חב\"ד",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-009_all-right-kosher__a22a8e38",
+   "name": "All Right Kosher",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "bae1af2d60f025c3",
+   "dhash": "e896336360c986d8",
+   "hebrew": "אול רייט כשר",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-010_arizona-k__ecf21a37",
+   "name": "Arizona K",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "e998c3339cc496e3",
+   "dhash": "69e4c4ccccc4fc3c",
+   "hebrew": "אריזונה-K",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-011_atlanta-kashruth-commision__cca2f52b",
+   "name": "Vaad Hakashrus of Atlanta",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "bc9bcb24b349f013",
+   "dhash": "d0d8e9495149ccf0",
+   "hebrew": "ועדת הכשרות אטלנטה",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-012_badatz-wcrc-west-coast-rabinical-council__cd5dc589",
+   "name": "WCRC",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "b0cdef92a534c14d",
+   "dhash": "f8d44e332b2ad0f0",
+   "hebrew": "הבד\"ץ WCRC",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-013_badatz-hachareidis-of-new-york__ed80327b",
+   "name": "Badatz Hachareidis of New York",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "a01e1e5f16c94bf2",
+   "dhash": "96d16469606c6471",
+   "hebrew": "בד\"ץ החרדית ניו יורק למהדרין מן המהדרין",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-014_badatz-mehadrin__6f21e55a",
+   "name": "Badatz Mehadrin",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "f368a5c3d0bc265a",
+   "dhash": "68d4b2a2b6b2d470",
+   "hebrew": "בד\"ץ מהדרין",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-015_badatz-mehadrin-european-office__9051d1fd",
+   "name": "Badatz Mehadrin",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "f238a4c1d1bd666a",
+   "dhash": "68d4b2a2b2b2d478",
+   "hebrew": "בד\"ץ מהדרין - משרד אירופאי",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-016_badatz-mishkoltz__31a1aca9",
+   "name": "Badatz Mishkolts",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "d53f2ff07490c04b",
+   "dhash": "ce1d0f4b732b0f0c",
+   "hebrew": "בד\"ץ מישקולץ",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-017_badatz-of-kehilat-eitz-chaim-of-monsey__306e0325",
+   "name": "Badatz of Kehilat Eitz Chaim of Monsey",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "ffc56a1ae0e18586",
+   "dhash": "f8c795251387c2f8",
+   "hebrew": "בד\"ץ קהילת עץ חיים מאנסי",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-018_badatz-shomer-hadas__4f56c97a",
+   "name": "Badatz Shomer Hadas",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "80313bde3a6ae1d3",
+   "dhash": "cc8f4d55534d9ecc",
+   "hebrew": "בד\"ץ שומר הדת ברוקלין נ.י.",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-019_badaz-of-agudath-israel__c7f690aa",
+   "name": "Badatz Agudat Israel",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "ae6de8e620b6b605",
+   "dhash": "f8cc96b2aab2d468",
+   "hebrew": "בד\"צ אגודת ישראל",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-020_badaz-peulat-tzadik__ff9df68c",
+   "name": "Badatz Pe'ulat Tzadik",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "e969b636616296c6",
+   "dhash": "70cc5d6d3db2d468",
+   "hebrew": "בד\"ץ פעולת צדיק",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-021_bais-din-zedek-of-kahal-machzekei-hadas__90335155",
+   "name": "Badatz Belz Israel",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "eeb1b4cac32d8b90",
+   "dhash": "7070c88e178ef830",
+   "hebrew": "בית דין צדק - קהל מחזיקי הדת",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-022_bais-medrash-ateres-yisroel__2d767a7c",
+   "name": "Bais Medrash Ateres Yisroel",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "f293aa6cb58624d3",
+   "dhash": "e896333355798ee8",
+   "hebrew": "בית מדרש עטרת ישראל",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-023_bdk-beit-din-kashrut-sao-paulo__112e694e",
+   "name": "BDK (Brazil)",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "bc1ecbcb343492c3",
+   "dhash": "f08e706971d4e8f0",
+   "hebrew": "ב.ד.כ.- בית דין כשרות - BDK ס. פאולו",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-024_beis-din-of-the-jewish-community-of-stockholm__2cf7c6a1",
+   "name": "JFST",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "a3867e6c60d9a533",
+   "dhash": "f09e336133298ce0",
+   "hebrew": "ק\"ק עדת ישראל וישורון - שטוקהולם, שבדיה",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-025_beis-din-zedek-she-eris-yisroel__40caf361",
+   "name": "Badatz She`eris Yisroel",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "afa3e8d3c506a91c",
+   "dhash": "30f0d433afe49ecc",
+   "hebrew": "בית דין צדק שארית ישראל",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-026_beit-din-zedek-beit-yosef__80f4cffa",
+   "name": "Badatz Beit Yosef",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "e4c76dc6b09e1a1a",
+   "dhash": "70f896576d33f2e8",
+   "hebrew": "בד\"צ - בית יוסף",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-027_beit-din-zedek-of-neveh-zion__f941432c",
+   "name": "Badatz Neveh Tzion",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "fbf4aa6df0312501",
+   "dhash": "e8aa3361e294a682",
+   "hebrew": "בית דין צדק נוה ציון",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-028_beth-din-of-joannesburg__137daa7c",
+   "name": "Johannesburg Beis Din Union of Orthodox Syn SA",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "b866c78c33336e89",
+   "dhash": "304ccc696dcc4c30",
+   "hebrew": "בית דין צדק - יוהנסבורג",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-029_beth-din-zedek-igoud-rabbonim-kir__0e5ef547",
+   "name": "BIR Badatz Iggud Rabbonim",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "a64af9d1a40ec3d5",
+   "dhash": "f0c633d25333d4f0",
+   "hebrew": "בד\"ץ איגוד רבנים מנצ'סטר",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-030_beth-din-zedek-of-the-eda-hacharedith-of-jerusalem__52bd1ca5",
+   "name": "Beth Din Zedek of Eda HaCharedith of Jerusalem",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "aa2ec74c4eff3202",
+   "dhash": "dc5ce2c84a6ab600",
+   "hebrew": "בד\"ץ ירושלים העדה החרדית",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-031_beth-din-zedek-yore-de-ah__6abd075c",
+   "name": "Badatz Yoreh Deah",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "fdf0a386341fc069",
+   "dhash": "f0b868e1e9b2e8f0",
+   "hebrew": "וועד כשרות בד\"ץ יורה דעה",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-032_bezavta__62f61443",
+   "name": "Bezavta",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "e53bb06535306ab5",
+   "dhash": "f086cce49b1c5549",
+   "hebrew": "בצוותא - ייעוץ והכוונה לבני הישיבות",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-033_blue-ribbon-kosher__aea9c7fc",
+   "name": "Blue Ribbon Kosher",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "a822f57fb114fc90",
+   "dhash": "e8ae5a1aa8c8e869",
+   "hebrew": "בלו ריבן כשר",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-034_calgary-kosher__3d6e7056",
+   "name": "Calgary Kosher",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "e4a5bb03e42ed331",
+   "dhash": "697161496996d479",
+   "hebrew": "ועד הכשרות ד'קלגרי",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-035_canadian-kosher-supervision-inc__8f5dac4f",
+   "name": "Canadian Kosher Supervision, Inc.",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "ae4af2b2e464c31b",
+   "dhash": "f0d6d449d5d6d0f0",
+   "hebrew": "פיקוח הכשרות דקנדה",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-036_certified-kosher-c-k__31f4c457",
+   "name": "Certified Kosher C-K",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "bc4be1bc0ec24c6b",
+   "dhash": "3261e8d3d5496171",
+   "hebrew": "הכשרות המוסמך C-K",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-037_certified-kosher-underwriters-cku__11783c94",
+   "name": "Certified Kosher Underwriters (CKU)",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "b494eb8ba467629a",
+   "dhash": "784d51514d2b96e0",
+   "hebrew": "סירטיפייד כשר אונדרייטרס CKU",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-038_chabad-of-baja-california__bc971203",
+   "name": "Chabad of Baja, California",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "a9208e8ef5f1f03c",
+   "dhash": "c818e474f8d88ce8",
+   "hebrew": "חב\"ד טיחואנה - באחה קליפורניה, מקסיקו",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-039_chabad-of-guadalajara__964a5fbb",
+   "name": "Jay Kosher - Chabad of Guadalajara",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "b3a05e5a6076d279",
+   "dhash": "66a46121a4a6a3ad",
+   "hebrew": "חב\"ד - גוודלחרה - מקסיקו",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-040_chabad-of-hawaii__7812ec1d",
+   "name": "Hawaii Kosher",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "9b4bfc9094d4ee03",
+   "dhash": "c6aec6c626e6c7c7",
+   "hebrew": "חב\"ד - הוואי",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-041_chabad-of-southern-nevada__bc760569",
+   "name": "Va'ad HaKashrus of Las Vegas",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "c700a4f0ed04fbf9",
+   "dhash": "3933b62e2e3733b9",
+   "hebrew": "חב\"ד של דרום נבדה",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-042_chabad-of-southern-ohio__b9e711f5",
+   "name": "Chabad Tri-State Kehilah Kosher",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "ec9cb331c6661999",
+   "dhash": "f0e8cc92d6ccf0e8",
+   "hebrew": "בית חב\"ד - דרום אוהיו",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-043_chai-kosher__0332ffac",
+   "name": "Chai K (Miami)",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "c05b07347fc3d899",
+   "dhash": "8e3b2fd6d651338e",
+   "hebrew": "חי כשר - פלורידה",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-044_ches-k__cb5f65a7",
+   "name": "Chelkas Hakashrus of Zichron Yaakov",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "ef1350893fec91a4",
+   "dhash": "b6b233dcd85c5868",
+   "hebrew": "חי'ת - קיי Ches-K",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-045_chicago-rabbinical-council-crc__c9681394",
+   "name": "cRc Chicago Rabbinical Council",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "a5d2806e92b11ff9",
+   "dhash": "30286870f8f06969",
+   "hebrew": "מועצת הרבנות שיקגו - cRc",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-047_chief-rabbinate-of-prague-and-czech-republic__5ac7168c",
+   "name": "Prague Rabbinate",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "a9c7fe28a0d0c59b",
+   "dhash": "f0caab7169e5cee8",
+   "hebrew": "הרבנות הראשית של פראג וצכיה",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-048_chief-rabbinate-of-russia-kr__baad294d",
+   "name": "Chief Rabbinate of Russia",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "b3add67281520bcd",
+   "dhash": "60e09c202ce2e227",
+   "hebrew": "הרבנות הראשית רוסיה - קיי אר",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-049_chief-rabbinate-of-turkey__117bd11f",
+   "name": "KTR",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "e8ccefb3a4169268",
+   "dhash": "d8dc4e544466dcdc",
+   "hebrew": "הרבנות הראשית טורקיה",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-050_chomat-hakashruth__a0d1f7c6",
+   "name": "Chomat HaKashrut",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "a98eee713196941b",
+   "dhash": "e8ec8ec4e44de8e8",
+   "hebrew": "בד\"צ חומת הכשרות",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-051_chug-chatam-sofer__1124c5e8",
+   "name": "Chug Chasam Sofer",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "f8c9ae3460da83e5",
+   "dhash": "f0dc066ce887cef0",
+   "hebrew": "חוג חתם סופר - בני ברק",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-052_chug-chatam-sofer-petach-tikvah__f8669492",
+   "name": "Badatz Chug Chatam Sofer Petach Tikva",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "fe11e13e2ee1d016",
+   "dhash": "f0ae0ff892d2b0f8",
+   "hebrew": "חוג חתם סופר פ\"ת בארה\"ק",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-053_cleveland-kosher__e9f8e2eb",
+   "name": "Cleveland Kosher",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "cf07b83abec1e184",
+   "dhash": "d4ab0d0daaaeecc8",
+   "hebrew": "כשרות - קליבלנד אוהיו",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-054_cmd-congregation-nachal-yisrael__7c8d1926",
+   "name": "CMD - Congregation Nachal Yisrael",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "ec5b93846eeb9094",
+   "dhash": "30694ddcdc4da830",
+   "hebrew": "קהילת נחל ישראל - CMD",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-055_comite-de-cashrut-portugal__9035f875",
+   "name": "Vaad HaKashrut Portugal",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "eb869e606987b24e",
+   "dhash": "f0d6b2286c749eec",
+   "hebrew": "ועד הכשרות - פורטוגל",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-056_communidad-israelita-ortodoxa-kehal-jaredim__1125118f",
+   "name": "Communidad Israelita Ortodoxa Kehal Jaredim",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "b09f4b70d0ccd41f",
+   "dhash": "73d5cd6969715533",
+   "hebrew": "בית דין צדק קהל חרדים",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-057_communidade-ortodoxa-israelita-kehilas-hacharedim__c1aa1a6b",
+   "name": "Communidade Ortodoxa Israelita Kehilas Hacharedim",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "bb70ac83315cc6cb",
+   "dhash": "f0ce9e65258eccf0",
+   "hebrew": "קהילת החרדים - סאו פאולו ברזיל",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-058_communita-ebraica-di-trieste__3ebeb89d",
+   "name": "Trieste Rabbinate",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "be47309ae5acb04b",
+   "dhash": "d096ccb8b6a2c6c0",
+   "hebrew": "הקהילה היהודית של טריאסט - איטליה",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-059_community-kashrus-of-greater-philadelphia__6fe69b7b",
+   "name": "Community Kashrus of Greater Philadelphia",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "b3016e2e3bae6c92",
+   "dhash": "b2236923b2aab2d4",
+   "hebrew": "קהילת הכשרות של פילידלפיה והמחוז",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-060_comunita-ebraica-di-bologna__eac75194",
+   "name": "Bologna Community",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "ba93f56cc4963238",
+   "dhash": "e8f4e29acae8d0e0",
+   "hebrew": "הקהילה היהודית של בלוניה",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-061_cong-bnai-yoel__67289f40",
+   "name": "Cong. Bnai Yoel",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "a76afee4b011a18b",
+   "dhash": "e88e333333338ee0",
+   "hebrew": "קהילת בני יואל",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-062_congregation-arugath-habosem__d643c755",
+   "name": "Congregation Arugas Habosem",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "bdcaf03de1608b92",
+   "dhash": "e8c88cccd5cce8e8",
+   "hebrew": "בד\"ץ דקהל ערוגת הבושם",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-063_congregation-beis-tefilla__ea387ba1",
+   "name": "Congregation Beis Tefilla",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "9ae865b8bc6ba225",
+   "dhash": "74c73e4e4e6ace39",
+   "hebrew": "קהילת בית תפילה",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-064_congregation-beit-yaakov__10c9c9a1",
+   "name": "Beit Yaacov",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "e78e926b698095d6",
+   "dhash": "73b22bf8f8e8b231",
+   "hebrew": "קהילת בית יעקב",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-065_congregation-midrash-david__da512313",
+   "name": "Mishmeret Yoreh Deah",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "ec5297346ebb9094",
+   "dhash": "30694ddcdc4d6830",
+   "hebrew": "קהילת מדרש דוד CMD",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-066_connecticut-k__d9a49a95",
+   "name": "Connecticut - K",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "a7778869921a6b9c",
+   "dhash": "e9b9b1b3b9b80000",
+   "hebrew": "קונקטיקוט - K",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-067_coordinated-kosher-supervision__46a9aff6",
+   "name": "Coordinated Kosher Supervision",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "ebc1bc96f129a622",
+   "dhash": "f0ccaa2c26aaccf0",
+   "hebrew": "תיאום ופיקוח הכשרות - מיניאפוליס",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-068_council-of-orthodox-rabbis-of-greater-detroit__f57c7c81",
+   "name": "Council of Orthodox Rabbis of Greater Detroit",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "a0abc86a0f764df4",
+   "dhash": "5a7470b0b068524b",
+   "hebrew": "מועצת הרבנות האורתודקסית של דטרויט והסביבה",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-069_cyprus-kosher-chabad-of-cyprus__19e06fa9",
+   "name": "Cyprus Kosher",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "e59298c4e393e786",
+   "dhash": "6545153531194dec",
+   "hebrew": "קפריסין כשר - חב\"ד לובביץ של קפריסין",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-070_da-at-yizhok__b7f138f2",
+   "name": "Da'at Yizhok",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "d3cae664e66cca0c",
+   "dhash": "3b37064647e72537",
+   "hebrew": "דעת יצחק",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-071_dallas-kosher-vaad-hakashrus__840c67a0",
+   "name": "Dallas Kosher - Vaad Hakashrus",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "827aadcc35933666",
+   "dhash": "803c1243531a3c20",
+   "hebrew": "דאלאס כשר - ועד הכשרות של דאלאס",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-072_earth-kosher__efa02c00",
+   "name": "Earth Kosher Certification Agency",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "b431bb2dc9d3a065",
+   "dhash": "e0e26363d959bad8",
+   "hebrew": "גלובוס כשר",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-073_first-roumanian-american-congregation__0c340aa4",
+   "name": "First Roumanian - American Congregation",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "b7e07e4fe02ae0c4",
+   "dhash": "e88e132b2b338ed0",
+   "hebrew": "קהילת שערי שמים - רומינישע רב -ניו יורק",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-074_florida-k-kosher-services__c1be9406",
+   "name": "Florida-K Kashrus Service",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "ec3492cb6d343359",
+   "dhash": "e88e7b596cb4ccf0",
+   "hebrew": "פלורידה קיי - שירותי כשרות",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-075_glasgow-beth-din-scot-k__67916b0f",
+   "name": "Glasgow Beth Din \"SCOT K\"",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "d1920c6c53d94ef6",
+   "dhash": "65292b2723292965",
+   "hebrew": "בית דין גלזגו- סקוט K",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-076_global-kosher-bsj__9ffb50cf",
+   "name": "Global-K / Global Kosher",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "949b79e661f019c3",
+   "dhash": "61c1417919997969",
+   "hebrew": "גלובל כשר BSJ",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-077_gran-rabinato-de-agudath-israel__4acfdbef",
+   "name": "Agudat Israel (Argentina)",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "e7e1128664b99a6e",
+   "dhash": "1038646cd882aab2",
+   "hebrew": "הרבנות הראשית של אגודת ישראל - ארגנטינה",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-078_grand-rabbinat-du-quebec__84ef193a",
+   "name": "KSR",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "ac53ac39a2e5f02b",
+   "dhash": "e8d41155ccdcccd8",
+   "hebrew": "הרבנות ראשית בקיבק",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-079_guitar-k-kosher-congregation-beit-tefilah__c14bf257",
+   "name": "Guitar K",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "e4a1793869965ad6",
+   "dhash": "696931317152925a",
+   "hebrew": "גיטרה קיי כשר - קהילת בית תפילה",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-080_half-moon-k-a-division-of-the-orthodox-rabbinical-associatio__bd64fbd6",
+   "name": "Half Moon K",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "8f92ef649c6d9092",
+   "dhash": "98b4a28d8daab49c",
+   "hebrew": "הלף מון קיי - מחלקת כשרות",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-081_harabanut-harashit-lyisrael__a1c0c13d",
+   "name": "Chief Rabbinate of Israel",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "b7c448e3a54cf32c",
+   "dhash": "f0cab0557170cce8",
+   "hebrew": "הרבנות הראשית לישראל",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-082_hashgacha-charedis-of-mexico-koshermex__3b976101",
+   "name": "Hashgacha Charedis of Mexico \"Koshermex\"",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "e92a9eaccaba41c9",
+   "dhash": "c46964746c69c052",
+   "hebrew": "השגחה החרדית מקסיקו \"כשרמקס\"",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-083_hisachdus-harabonim-of-usa-and-canada__f30b7c71",
+   "name": "Beth Din Hameyuchud L'inyonei Kashrus",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "bbf095b1e00ce78c",
+   "dhash": "60e696b6b6a08080",
+   "hebrew": "התאחדות הרבנים דארה\"ב וקנדה",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-084_igud-hakashrus-of-los-angeles__b221d3dd",
+   "name": "Igud Hakashrus of Los Angeles",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "8b4bb43c8a696ccb",
+   "dhash": "ce96969696f07030",
+   "hebrew": "איגוד הכשרות לוס אנג'לס",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-085_indianapolis-beth-din-lubavitch-of-indiana__8ef8cf3b",
+   "name": "Indianapolis Beth Din, Lubavitch of Indiana",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "9f7c803f84ec7350",
+   "dhash": "cec6d6d597939c30",
+   "hebrew": "בית דין אינדיאנה לובביץ",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-086_indianapolis-orthodox-board-of-kashrus__aef901f5",
+   "name": "IOBK",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "9663f92d211ce738",
+   "dhash": "e896b233339296e8",
+   "hebrew": "ועד הכשרות האורטודוקסי של אינדיאנפוליס",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-087_iowa-chai-k-kosher-supervision__12b69557",
+   "name": "Iowa \"Chai-K\" Kosher Supervision",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "af2c9ac3d198233e",
+   "dhash": "12d0d1d5753496c6",
+   "hebrew": "איאווה חי כשר חי - K",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-088_israelitesche-gemeente-van-antwerpen-shomre-hadas__e1f955c4",
+   "name": "KSH Shomrei Hadas Antwerp",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "bfd1e2ce943d8422",
+   "dhash": "f0b26969b2cce8aa",
+   "hebrew": "בד\"ץ שומרי הדת - אנטווערפן",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-089_israelitische-orthodoxe-gemeente-van-antwerpen-machsike-hada__9bf93396",
+   "name": "Israelitische Orthodoxe Gemeente Machzikei Hadass",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "b0b0af1f7d9424d4",
+   "dhash": "d4b26b69551686cc",
+   "hebrew": "הקהילה החרדית מחזיקי הדת אנטוורפן",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-090_israelitische-religionsgesells__1146bd8d",
+   "name": "Israelit. Religiongesellschaft IRGZ Adas Jeshurun",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "fab3e94a95c48638",
+   "dhash": "70e4922bab9eccf0",
+   "hebrew": "בית דין עדת ישורון - ציריך",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-091_jersey-shore-orthodox-rabbinat__df9e45a2",
+   "name": "Jersey Shore Orthodox Rabbinate (JSOR)",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "ea92943a5a2ceaf4",
+   "dhash": "5a17f0acccdcf878",
+   "hebrew": "הרבנות האורתודוקסי של הג'רסי שור",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-092_jewish-community-of-florence__d515ea9e",
+   "name": "Florence Rabbinate",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "ef9a1bf194c4812b",
+   "dhash": "9cd4f878f070f888",
+   "hebrew": "קהילה היהודית פירנצה - איטליה",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-093_kashrus-and-medicines-info-service-kaa__538bb4d4",
+   "name": "Kashrus and Medicines Info Service - KAA",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "83f0d8bc92e1e62e",
+   "dhash": "660c382010382c16",
+   "hebrew": "כשרות ותרופות - KAA",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-094_kashrus-council-of-lakewood-nj__f3a4b7c6",
+   "name": "Kashrus Council of Lakewood, NJ",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "ee90972ce8cf2196",
+   "dhash": "f0e2b0dcd8b092f0",
+   "hebrew": "ועד הכשרות של לייקווד ניו ג'רסי",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-095_kashrus-department-of-hager-rov__f6f05520",
+   "name": "Vaad Kashrut Hague / Kosher Certification Europe",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "e36a7ec0e19b8469",
+   "dhash": "f0d28e3375338ef0",
+   "hebrew": "מחלקת הכשרות של אבד\"ק האג",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-096_kashrus-information-center-kic__d25a892e",
+   "name": "KIC",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "875758552a2bb63a",
+   "dhash": "565599b899995556",
+   "hebrew": "מרכז למידע כשרות KIC",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-097_kashrus-information-service-of-boro-park__93eeaab1",
+   "name": "Kashrus Information Service of Boro Park",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "8eca30d44aebadd4",
+   "dhash": "7655d59693d55576",
+   "hebrew": "שירותי מידע על כשרות של בורו פארק",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-098_kashrut-authority-of-western-australia-kawa__5f401e2d",
+   "name": "KAWA",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "e781f3588c863d96",
+   "dhash": "d4b2a82b2be8b2d4",
+   "hebrew": "רשות הכשרות של אוסטרליה המערבי KAWA",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-099_kashrut-lemehadrin__ef55b94a",
+   "name": "Beit Midrash Gavoha Halacha Agricultural Sett.",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "b33baea6e04130bd",
+   "dhash": "f0b6ac33735396d0",
+   "hebrew": "כשרות למהדרין - חקלאות ע\"פ התורה",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-100_kashrut-llc__8594111b",
+   "name": "Industrial / Ideal Kosher",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "e3e09e42fd9588a9",
+   "dhash": "32363030b4b2b2c0",
+   "hebrew": "כשרות LLC",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-101_kashrut-maguen-david__cb80f5e2",
+   "name": "KMD",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "bb18c4cd9b906c6b",
+   "dhash": "c0f0f8e8e8f0f0f0",
+   "hebrew": "ועד הכשרות מגן דוד מקסיקו",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-102_kashruth-council-of-canada__b8c96272",
+   "name": "Kashruth Council of Canada COR",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "eb61be06e1d2348d",
+   "dhash": "f0969c2828ba96e8",
+   "hebrew": "מועצת הכשרות - קנדה",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-103_kay-kosher-supervision__d848e984",
+   "name": "Kay Kosher Supervision",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "e16d9e8a6165307b",
+   "dhash": "ec866571756386e8",
+   "hebrew": "קיי כשר",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-104_kehal-b-nei-ashkenaz__f0c4a722",
+   "name": "Kehal B'nei Ashkenaz",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "ed1a6ae1e0c7215b",
+   "dhash": "f8cc8713646599e8",
+   "hebrew": "קהל בני אשכנז",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-105_kehila-kashrus__71778fda",
+   "name": "Kehilah Kashrus- Flatbush Community Kashrus",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "bb36b9a4b4c38c38",
+   "dhash": "f0ec8eb2ab8ce4e0",
+   "hebrew": "קהלה כשרות - קהלות המאוחדות למען הכשרות",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-106_kehilat-zion-hechal-ezra-synagogue__bf5bdbb1",
+   "name": "Kehilat Zion",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "af99bc6661259493",
+   "dhash": "e08e1735333396e8",
+   "hebrew": "קהילת ציוון - בית הכנסת היכל עזרא",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-107_kehillas-hachassidim__bb5f9d93",
+   "name": "Rabbi Y. D. Horowitz",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "a5de87a507e14c2e",
+   "dhash": "b39bcaac9bc969bb",
+   "hebrew": "כשרות",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-108_k-hal-adath-jeshurun__77b3d648",
+   "name": "Khal Adath Jeshurun (Breuer's)",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "eca4d1592e4e3b4c",
+   "dhash": "d92bcadadae40639",
+   "hebrew": "קהל עדת ישורון",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-109_khal-machzikei-hadas-d-chasidei-belz-of-montreal__8d609cf2",
+   "name": "Khal Machzikei Hadas D'Chasidei Belz of Montreal",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "aae7b519d033a09e",
+   "dhash": "e0d4b220ceccc4f0",
+   "hebrew": "קהל מחזיקי הדת - מונטריאל",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-111_klbd-kosher-london-beth-din-kashrus-belgium__fe6627e5",
+   "name": "KLBD - London Beis Din",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "fc92cd32d3b41649",
+   "dhash": "60d84b436650480c",
+   "hebrew": "בית דין צדק דק\"ק לונדון והמדינה - בלגיה",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-112_k-o-kosher-sevice-adas-harabon__160a00ce",
+   "name": "Ko Kosher",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "9594c36958a7379c",
+   "dhash": "451191cdcaaa1569",
+   "hebrew": "שירותי כשרות עדת הרבנים של פלדלפיה KO",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-114_kof-k-los-angeles__5659987b",
+   "name": "KOF-K Kosher Supervision",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "f6b89a65219b3994",
+   "dhash": "c0dec37139f58336",
+   "hebrew": "כף קיי לוס אנג'לס",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-115_kof-k-northwest__b4a9a90d",
+   "name": "Kof-K Northwest",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "f4f89ae521933994",
+   "dhash": "40dec37139d58336",
+   "hebrew": "כף - K",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-116_kosher-k-mehadrin-supervision__0b4e88f1",
+   "name": "Kosher \"k\" Mehadrin Supervision",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "ac93fa44a4c3c39e",
+   "dhash": "78cc96395919dee8",
+   "hebrew": "כשר קיי מהדרין - כשר K",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-117_kosher-australia__24685963",
+   "name": "Kosher Australia Pty Inc - Melbourne Kosher",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "ed30b28f3c90f133",
+   "dhash": "f088e8cccdcc8cf0",
+   "hebrew": "כשרות אוסטרליה",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-118_kosher-care-international__c5e0fb1c",
+   "name": "Kosher Care International",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "a992f62d8dd37118",
+   "dhash": "f092f0554d69b2e8",
+   "hebrew": "וועד הכשרות לתי זקינים וחולים - כשר קייר בינלאומי",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-119_kosher-certification-service__d3d99eea",
+   "name": "Kosher Certification Service",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "8fd278ca605d619e",
+   "dhash": "e686b53030b187e0",
+   "hebrew": "שירות התרי כשרות",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-120_kosher-de-uruguay-al-mundo__4f198eb4",
+   "name": "Kosher de Uruguay al Mundo (AUO)",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "bf9c905ac847c5e4",
+   "dhash": "c0c0b0a48eb4b0f0",
+   "hebrew": "כשרות אורוגוואי",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-121_kosher-germany__64807628",
+   "name": "kosher Germany",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "e597be09615866a6",
+   "dhash": "f0b23369693396f0",
+   "hebrew": "כשרות גרמניה",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-122_kosher-information-bureau__f2ed97ac",
+   "name": "Kosher Information Bureau",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "9f7012e6c07e2cf1",
+   "dhash": "908088888a888090",
+   "hebrew": "לשכת מידע כשרות",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-123_kosher-los-angeles-kola__50efe113",
+   "name": "KoLA",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "b08fc7b33134ce83",
+   "dhash": "30ccc86961696965",
+   "hebrew": "כשרות לוס אנג'לס - KOLA",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-124_kosher-miami-the-vaad-hakashrus-of-miami-dade__6308fdd8",
+   "name": "Kosher Miami Dade Vaad",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "b970ce68b487838f",
+   "dhash": "cccc25716124cccc",
+   "hebrew": "ועד הכשרות של מיאמי - דייד",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-125_kosher-one-k1__cbc46a7f",
+   "name": "Kosher One - K1",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "da33a53d24dc26c3",
+   "dhash": "c7a616461686c636",
+   "hebrew": "כשר וון - K1",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-126_kosher-organics__d6be8267",
+   "name": "Blue K / Green K (Kosher Organics)",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "fa7a949c4ee13138",
+   "dhash": "cad8e0f8cee2e000",
+   "hebrew": "כשר אורגניקס",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-127_kosher-supervision-inc__d4033c87",
+   "name": "Kosher Supervision Abraham Hochwald",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "e597be08615964a7",
+   "dhash": "e0b23369693396f0",
+   "hebrew": "פיקוח כשרות בע\"מ",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-128_kosher-supervision-of-america-ksa__c99aeda7",
+   "name": "Kosher Supervision of America - KSA",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "eb1acae0006ee6e7",
+   "dhash": "52a693457570f0b4",
+   "hebrew": "השגחת הכשרות אמריקה - KSA",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-129_kosher-supervision-of-america-ksa__8758cb71",
+   "name": "Kosher Supervision of America",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "e71ecaa1056c94d7",
+   "dhash": "5086d6d53571fc9d",
+   "hebrew": "פיקוח הכשרות של אמריקה - KSA",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-130_kosher-supervision-of-wisconsin-wisconsin-k__d2d3a976",
+   "name": "Kosher Supervisors of Wisconsin",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "e285983f7398699a",
+   "dhash": "a0380e33b2f8466a",
+   "hebrew": "ויסקונסין קיי",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-131_kosher-veyosher__4497aad4",
+   "name": "Its Kosher / It's Kosher Authority",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "da8727a88203d67f",
+   "dhash": "b0d1d7175fefd475",
+   "hebrew": "כשר וישר",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-132_kusa__48195f93",
+   "name": "KUSA",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "8bb9f4c46791c84e",
+   "dhash": "505626b6961a8b93",
+   "hebrew": "קיי.יו.אס.אי. KUSA",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-133_lakewood-kashruth-organization__25bc9b5a",
+   "name": "Lakewood Kashrus Organization (LKO)",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "aab0e519865699ed",
+   "dhash": "f0f8d49292c4f0d0",
+   "hebrew": "ארגון הכשרות לייקווד",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-134_l-mehadrin-kashrut-a-la-sepharad-laboratory__03dc4128",
+   "name": "L'mehadrin Kashrut A La Sepharad Laboratory",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "f3a2ecd43109a4d7",
+   "dhash": "f08a2b70732b8ef0",
+   "hebrew": "למהדרין כשרות - מעבדה ספרדית",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-135_louisiana-kashruth-committee-chabad-center-of-metairi__2f68c67c",
+   "name": "Louisiana Kashrut Committee - Chabad",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "afb6302ac71b9968",
+   "dhash": "80f0a0b0b8acc65c",
+   "hebrew": "ועדת הכשרות לואיזיאנה מרכז חב\"ד של מיטיירי",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-136_louisville-vaad-hakashrut__b899955c",
+   "name": "Louisville Vaad Hakashrut",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "b098ef60b46631d7",
+   "dhash": "f08e2b696963b2d8",
+   "hebrew": "ועד הכשרות לואיוול",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-137_machazikei-hadas-bruxelles__180e6df3",
+   "name": "Machzikei Hadas Brussels",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "87e02c1f5b1ef2e0",
+   "dhash": "84393336363331b2",
+   "hebrew": "קהילת מחזיקי הדת - בריסל",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-138_maritime-glatt-kosher__fcd7a279",
+   "name": "MGK",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "ee49e483913fc6a4",
+   "dhash": "f0cccccc619ee8f0",
+   "hebrew": "מריטיים גלאט כשר",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-140_mehadrin-kashrus__b20ffea9",
+   "name": "Mehadrin Kashrus (Marmorstein)",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "d7a8218e8e9f9b21",
+   "dhash": "1878a5c38383b32f",
+   "hebrew": "מהדרין כשרות",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-141_mehadrin-kashrus-of-texas__8efda4fb",
+   "name": "Mehadrin Kashrus of Texas (MKT)",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "ec1caa3261325ef3",
+   "dhash": "e8c8cd593daaea3c",
+   "hebrew": "כשרות מהדרין של טקסס",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-142_mekor-baruch-orthodox-kosher-supervision-mboks__bf96c136",
+   "name": "Mekor Baruch Orthodox Kosher Supervision MBOKS",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "c319340e4b3d1beb",
+   "dhash": "8e33a6ae96b23933",
+   "hebrew": "מקור ברוך כשרות האורתודקסי - MBOKS",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-143_menora-k__a2762e20",
+   "name": "Menora - K",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "f18ec89691e43b33",
+   "dhash": "54d4ec687070686c",
+   "hebrew": "מנורה קיי K",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-144_merco-kosher-mk__6725fd1e",
+   "name": "Merco Kosher MK",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "e79790487e2d23d2",
+   "dhash": "b072b1b8f878f858",
+   "hebrew": "מרקו כשר MK",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-145_merkaz-hatorah-kashrus__8318a8bb",
+   "name": "Merkaz Hatorah Kashrus",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "f784281ab2efb268",
+   "dhash": "d417713333b68ce0",
+   "hebrew": "מרכז התורה כשרות",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-146_metropolitan-kashruth-council-of-michigan__ca377e7a",
+   "name": "Metropolitan Kashruth Council of Michigan",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "c710a859f1dbd4e4",
+   "dhash": "6b131333333b92f0",
+   "hebrew": "ועד הכשרות העירוני של מישיגן",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-147_metropolitan-rabbinical-kashrus-assoc-metro-k__bb90c457",
+   "name": "Metropolitan Rabbinical Kashrus Assoc. Metro K",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "889fceb5a3a306b4",
+   "dhash": "804d4a446868544a",
+   "hebrew": "מטרו K (מרילנד)",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-148_michigan-kosher-supervisors__b00137e0",
+   "name": "Michigan Kosher Supervisors",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "bec5cd3a35c232c1",
+   "dhash": "e8ac98d3c1d2d4e8",
+   "hebrew": "מישיגן כשרות",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-149_mishmeres-hakashrus__3acb57ba",
+   "name": "Mishmeres Hakashrus (Monsey)",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "e5b4e84107639e67",
+   "dhash": "78e8da9135da7478",
+   "hebrew": "משמרת הכשרות",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-150_nateuot-revka__e170ddf226d6461",
+   "name": "NATEUOT-REVKA",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "efb09326c7391934",
+   "dhash": "30704c5cd884b296",
+   "hebrew": "סמינר נתיבות רבקה",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-151_national-kashruth__03888f6e",
+   "name": "NK",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "ae0cd6139567b907",
+   "dhash": "9b9aca8c84b4b292",
+   "hebrew": "נשיונל כשרות",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-152_national-kosher-supervision__27cbd555",
+   "name": "NKS (National Kosher Supervision)",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "bd09b8b8f51a8c8d",
+   "dhash": "c4e48ca1954deaf0",
+   "hebrew": "הרב אהרן דוד מעלמאן - קהילת אוהב שלום",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-153_natural-food-certifiers-apple-k__6b06e2b9",
+   "name": "Apple K",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "efc2f04b103d94b5",
+   "dhash": "3c38e8a89c9ca4c8",
+   "hebrew": "נטורל פודס סרטיפיארס - אפל קיי",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-154_new-england-kashrus-lemehadrin__d7ee8574",
+   "name": "Crown-K",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "f3847aa6412c5bbc",
+   "dhash": "10d0cc2933b2d0e6",
+   "hebrew": "ניו אינגלנד - כשרות למהדרין",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-155_new-square-rabbinical-kashrus-council__525640e0",
+   "name": "New Square Beth Din of Kashrus",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "ed162ef184cb854b",
+   "dhash": "f0d8aa6969e8ecf0",
+   "hebrew": "בית דין לעניני כשרות דשיכון סקווירא",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-156_new-york-kosher__0515296b",
+   "name": "New York Kosher",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "b3e4cc533281e55e",
+   "dhash": "f08e2bb1b22b8ee8",
+   "hebrew": "ניו יורק כשר",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-157_nova-scotia-kosher__42eac764",
+   "name": "Nova Scotia Kosher (NSK)",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "80c22d2fd376ccd5",
+   "dhash": "b06c4b2a370d8183",
+   "hebrew": "נובה סקוטיה כשר",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-158_ohel-moshe__e0cc5062",
+   "name": "Kehal Ohel Moshe (Vienna)",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "f5c231bd66721a98",
+   "dhash": "71cc8e335dccf071",
+   "hebrew": "אהל משה",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-159_ok-kosher-certification__8a74316d",
+   "name": "OK Kosher Certification",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "bcb2eb6d309264e4",
+   "dhash": "e8864971494986cc",
+   "hebrew": "או קיי - OK",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-160_okaf-orthodox-kosher__d74f0292",
+   "name": "O-Kaf Kosher",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "e7723a19e48c6565",
+   "dhash": "e8863339393386e8",
+   "hebrew": "או כף כשר",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-161_oregon-kosher__ae980260",
+   "name": "Oregon Kosher",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "90806ff43bcc6e8b",
+   "dhash": "6161696363696917",
+   "hebrew": "אורגון כשר - ועד הכשרות של ארעגאן",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-162_organization-of-orthodox-kashruth-supervision__a83ef7c9",
+   "name": "Organization of Orthodox Kashruth Supervision",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "fbc3a43cc4e2921b",
+   "dhash": "f0f0b68e8ec6f0f0",
+   "hebrew": "ארגון ופיקוח ועד הכשרות האורטודוקסי",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-163_orthodox-jewish-council-kosher-technical-konsultants__58660a62",
+   "name": "Kosher Technical Konsultants",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "f904a65b261f5939",
+   "dhash": "923b6d6969ecae70",
+   "hebrew": "מועצת היהדות האורתודוקסית - יועצי כשרות טכנית",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-164_orthodox-kashruth-supervision-services__81169d6e",
+   "name": "Orthodox Kashruth Supervision Services (OKS)",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "b212ed17e1cba8e1",
+   "dhash": "b95a5272735baa24",
+   "hebrew": "שירותי פיקוח כשרות האורתודוקסי",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-165_orthodox-rabbinate-ichud-harabanim__34a3db14",
+   "name": "Orthodox Rabbinate, Ichud Harabanim",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "f21aace9b5e44c34",
+   "dhash": "f0b2b22565b2b2f0",
+   "hebrew": "איחוד הרבנים דארצות הברית",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-166_orthodox-rabbinical-council-of-british-columbia__424ff6eb",
+   "name": "Orthodox Rabbinical Council of British Columbia",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "e3c0ac23b18d749f",
+   "dhash": "78fe3b3373b2dcf8",
+   "hebrew": "ועד הרבנים דוונקואוור ב.ק.",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-167_orthodox-rabbinical-council-of-greater-boston__4a95ce98",
+   "name": "ORC",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "e727d8d82f85581a",
+   "dhash": "1c3313b1901b331c",
+   "hebrew": "ועד הרבנות האורטודוקסי של בוסטון והסביבה",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-168_orthodox-rabbinical-council-of-san-francisco__9fe2616a",
+   "name": "KORC",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "913f42c33f1c3437",
+   "dhash": "4d35a1c5a515050d",
+   "hebrew": "מועצת הרבנות האורתודקסי של סן פרנסיסקו",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-169_orthodox-rabbinical-kashruth__6e42658e",
+   "name": "Orthodox Rabbinical Kashruth",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "fee1a51ab0581aad",
+   "dhash": "10b1cec2ca8ed218",
+   "hebrew": "כשרות הרבנות האורתודוקסית - מיאמי ביץ'",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-170_ottawa-vaad-hakashrut__99c62ddd",
+   "name": "Ottawa Vaad Hakashrut",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "ab94fed8304e929c",
+   "dhash": "e08c16742d269ef0",
+   "hebrew": "ועד הכשרות דאוטווה",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-171_quality-kosher-supervision__740a3a0d",
+   "name": "Quality Kosher Supervision",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "e135fa3c909cd165",
+   "dhash": "ccb23d1531bbc876",
+   "hebrew": "קווליטי כשר",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-172_quality-kosher-supervisory-service__21bd4cc8",
+   "name": "Quality Kosher Supervisory Service",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "e659fc2cc03133d3",
+   "dhash": "e89e333392d4f030",
+   "hebrew": "קואליטי כשר שירותי פיקוח",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-173_r-gavriel-zinner__986d77c3",
+   "name": "R' Gavriel Zinner",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "f31acc21b1357476",
+   "dhash": "f08e73333169f8f8",
+   "hebrew": "הרב גבריאל צינר",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-174_r-menachem-meir-weissmandl__8a9efd52",
+   "name": "Rabbi Menachem Meir Weissmandel",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "80df7ee9601e8569",
+   "dhash": "480f0f236d0f0f38",
+   "hebrew": "הרב מנחם מאיר וויסמנדל",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-175_r-mordechai-kaplinsky__d36986be",
+   "name": "Rabbi Benjamin Kaplinsky",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "80ab483b1f3ad73a",
+   "dhash": "2e2840000040680f",
+   "hebrew": "הרב מרדכי קפלינסקי",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-176_r-moshe-yehudah-leib-landau__c5dec7e3",
+   "name": "Rabbi Chaim Yitzchok Eizik Landau",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "ebe2bf84b09b3013",
+   "dhash": "70d4e44e235da4ec",
+   "hebrew": "הגאון הרב משה יהודה לייב לנדא",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-177_r-nussen-naftoli-horowitz__57d2d486",
+   "name": "Rabbi Nussen Naftali Horowitz",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "ea37ec792127c522",
+   "dhash": "f08613b26626d6d8",
+   "hebrew": "הרב נתן נפתלי הורוביץ",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-178_r-usher-anshel-eckstein__a20e550c",
+   "name": "Vaad Hakashrus Belz USA",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "a6c2c32e8edbe928",
+   "dhash": "3070e89acae8f070",
+   "hebrew": "הרב אשר אנשיל אקשטיין דומ\"ץ קהל מחזיקי הדת דחסידי בעלזא בארה\"ב",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-179_r-yehoshua-katz__601a3cb0",
+   "name": "Rabbi Yehoshua Katz",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "e6297b3ea434a531",
+   "dhash": "e88e333b331b86e8",
+   "hebrew": "קהילת מאגרוב - הרב יהושע כ\"ץ",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-180_r-yidel-gruber-lishkas-hakashrus__9557fbe7",
+   "name": "R' Yidel Gruber Lishkas Hakashrus",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "97e86fe0e0d8e807",
+   "dhash": "38b19952194795b1",
+   "hebrew": "הרב יהודה גרובר - לשכת הכשרות",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-181_rabbi-aaron-teitelbaum-nirbater__54b28e5f",
+   "name": "Nirbater Rav - Rabbi Aaron Teitelbaum",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "a905fafa610785f2",
+   "dhash": "e4c40f797107c6e8",
+   "hebrew": "הרב אהרון טייטלבוים - נירבאטור",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-182_rabbi-aharon-leib-raskin__c09b92bb",
+   "name": "Rabbi Aharon Leib Raskin",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "b59bae47f0306136",
+   "dhash": "e88671617131aad8",
+   "hebrew": "הרב אהרון לייב רסקין",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-183_rabbi-aharon-simkin-young-israel-of-northridge__8f0b084b",
+   "name": "Rabbi Aharon Simkin - Young Israel of Northridge",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "95d37a28641d65e5",
+   "dhash": "e8860f1b590f8ee8",
+   "hebrew": "הרב אהרון סימקין - נורטריג' קליפורניה",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-184_rabbi-amram-roth__55bb0dc7",
+   "name": "Beis Din of Karlsburg",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "eee4b5c0904b9a7c",
+   "dhash": "70f0dc96c996cce0",
+   "hebrew": "הרב עמרם ראטה (רוט)",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-185_rabbi-avraham-kleinman__df28e0c5",
+   "name": "Rabbi Avraham Kleinman",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "ee83a8f93590932b",
+   "dhash": "f0dc8e3b9c0eccf0",
+   "hebrew": "הרב אהרן צבי קליינמן",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-186_rabbi-avrohom-chaim-steinwurzel-cong-mateh-efraim__81fa7e86",
+   "name": "Rabbi Avrohom Chaim Steinwurzel - Cong. Mateh Efraim",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "e564be323d84e09b",
+   "dhash": "f0d47955d4338ee4",
+   "hebrew": "הרב אברהם חיים שטיינוורצל - קהל מטה אפרים",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-187_rabbi-baruch-poupko__f786efac",
+   "name": "Rabbi Baruch Poupko",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "b0dc4de313c97668",
+   "dhash": "69e9eab2b2a06828",
+   "hebrew": "הרב ברוך פופקו",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-188_rabbi-baruch-teitelbaum__557f5823",
+   "name": "Rabbi Baruch Teitelbaum",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "f998aa1e35d0a53a",
+   "dhash": "e8cc696b73bbcef8",
+   "hebrew": "הרב ברוך טייטלבוים",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-189_rabbi-benjamin-weinbach-plaza-torah-center__76bb4593",
+   "name": "Rabbi Benjamin Weinbach - Plaza Torah Center",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "bba90fe972706864",
+   "dhash": "c484ccf4f0cc8697",
+   "hebrew": "הרב בנימין ווינבך- פלאזה תורה סנטר",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-190_rabbi-binyamin-gruber__d31c8c2b",
+   "name": "Rabbi Binyamin Gruber",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "b286e328e765c2e3",
+   "dhash": "f0d6179b554fe8f0",
+   "hebrew": "הרב בנימין גרובר",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-191_rabbi-chaim-y-kenig__4037f054",
+   "name": "Yoka Rav",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "fa68e987649297d0",
+   "dhash": "78dcc67b738ec668",
+   "hebrew": "השגחת הרב ח\"י קניג אב\"ד ק\"ק יאקע",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-192_rabbi-dovid-katz-kahal-bais-dovid-of-flatbush__3af17e4a",
+   "name": "Rabbi Dovid Katz - Kahal Bais Dovid of Flatbush",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "b0cbcf2433996c66",
+   "dhash": "302969e0e2694930",
+   "hebrew": "הרב דוד כ\"ץ - קהל בית דוד פלטבוש",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-193_rabbi-dr-david-sheinkopf__ee70bf23",
+   "name": "Shin K",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "b963ee0cf03d3096",
+   "dhash": "e886b36169628ee8",
+   "hebrew": "הרב דר' דוד שנקופף",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-194_rabbi-dr-kotel-da-don__8c1530e9",
+   "name": "Croatia Kosher",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "adceb63330ce8239",
+   "dhash": "70ccacc8ecaccc70",
+   "hebrew": "הרב כותל דא-דון, ק\"ק בית ישראל",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-195_rabbi-mayer-schnebalg-ab-d-hanipoly__fdbe34b5",
+   "name": "Rabbi Mayer Schnebalg",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "8a1efda8b623ca34",
+   "dhash": "d0cc8e8696cee8f0",
+   "hebrew": "הרב מאיר שנעבאלג אבד\"ק האניפאלי",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-196_rabbi-meir-weberman__0e1ce00f",
+   "name": "Rabbi Meir Weberman",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "d5990ad22b226fc7",
+   "dhash": "17079761331f330e",
+   "hebrew": "הרב מאיר ווברמן",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-197_rabbi-mordechai-halevi-gross__cce23572",
+   "name": "Rabbi Mordechai Halevi Gross",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "ed69eb9a3049b0a5",
+   "dhash": "e88e314549539ee8",
+   "hebrew": "הרב מרדכי הלוי גראסס",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-198_rabbi-mordechai-twersky__acbf1d9a",
+   "name": "Rabbi Mordechai Twersky",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "b3c610eecfb229c4",
+   "dhash": "302870d4cce07169",
+   "hebrew": "הרב מרדכי טוורסקי",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-199_rabbi-moshe-nourollah-mkn__446306c0",
+   "name": "Rabbi Moshe Nourollah - MKN",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "bdc9c6063899e49e",
+   "dhash": "d0b2f1d5d5b0b2f0",
+   "hebrew": "הרב משה נורולה - MKN",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-200_rabbi-naftali-trop__6e8ddcec",
+   "name": "Rabbi Naftali Trop",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "8095f321af47de52",
+   "dhash": "20674f894d6c2a32",
+   "hebrew": "הרב נפתלי טרופ",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-201_rabbi-nuchem-efraim-teitelbaum-volove__6ce71761",
+   "name": "Rabbi Nuchem Efraim Teitelbaum Volover Rav",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "f57a7a206117875a",
+   "dhash": "f4e6833179398fec",
+   "hebrew": "הרב נחום אפרים טייטלבוים - וואלאווע",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-202_rabbi-schoul-breisch__32189432",
+   "name": "Rabbinat Agudas Achim Zurich",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "c60c6e2770d971d3",
+   "dhash": "d88e0f3333338ee8",
+   "hebrew": "ק\"ק אגודת אחים - ציריך",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-203_rabbi-shlomo-stern-debrecener-rav__193537f1",
+   "name": "Rabbi Shlomo Zvi Stern (Debrecener Rav)",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "8051ae22fd27e69d",
+   "dhash": "74660d054d2620d8",
+   "hebrew": "הרב שלמה שטערן - דעברעצין",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-204_rabbi-shmiel-berger-av-bais-din-mishkoltz__9b134078",
+   "name": "Rav Shmiel Berger",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "fa857aef80689515",
+   "dhash": "f09e0f1b2b9eccea",
+   "hebrew": "השגחת הרה\"ג שמואל בערגער אב\"ד מישקולץ",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-205_rabbi-yaakov-yitzchok-spiegel__fc8419f3",
+   "name": "Rabbi Yaakov Yitzchok Spiegel",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "b519687153c41ee7",
+   "dhash": "69ec8d33b1ea7931",
+   "hebrew": "הרב יעקב יצחק שפיגל",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-206_rabbi-yechiel-babad__383e42be",
+   "name": "Rabbi Yechiel Babad (Tartikover Rav)",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "9ba6bc7fa011d48a",
+   "dhash": "e0b42636b68ecc44",
+   "hebrew": "הרב יחיאל באב\"ד",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-207_rabbi-yechiel-michel-small-r-yehoshua-heshel-kaufman__e38b6131",
+   "name": "Rabbi Yechiel Michel Small R' Yehoshua Heshel Kaufman",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "e638a8bbe1292765",
+   "dhash": "e896b27171b2d4f0",
+   "hebrew": "הרב יחיאל מיכל סמאל והרב יהושע העשיל קאופמן",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-208_rabbi-yisroel-p-gornish-kheal-chizuk-hadas-of-flatbush__0e7008a6",
+   "name": "Rabbi Yisroel Gornish",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "ea687e34e095a587",
+   "dhash": "f88a0d68680593f0",
+   "hebrew": "הרב ישראל פנחס הלוי גארניש - קהילת חיזוק הדת",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-209_rabbi-yitzchok-stein__8ca67827",
+   "name": "Rabbi Yitzchok Stein",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "ab7a7e057151a187",
+   "dhash": "e0cee8e8312b0fcc",
+   "hebrew": "הרב יצחק שטיין",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-210_rabbi-yosef-feigelstock__7dbba81f",
+   "name": "Rabbi Yosef Feigelstock",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "fb92ee31b1469684",
+   "dhash": "f0cc86376d8fccf0",
+   "hebrew": "הרב יוסף יצחק פייגעלשטאק - בואנוס איירוס",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-211_rabbinate-kehal-yereim-paris__3e5f681a",
+   "name": "Rabbinate Kehal Yereim Paris",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "ba2eebb0306165ce",
+   "dhash": "f08298654ba6a2f0",
+   "hebrew": "הרבנות קהל יראים פאריס (פריז) - קיפ",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-212_rabbinical-council-of-california__730bcf26",
+   "name": "Rabbinical Council of California",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "afe46c8ecc9b101b",
+   "dhash": "58b0302090848494",
+   "hebrew": "מועצת הרבנות של קליפורניה",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-213_rabbinical-union-for-observant__14e7dfea",
+   "name": "Rabbinical Union for Observant",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "b926e4999bce9930",
+   "dhash": "f0f0c5d4c444e8e8",
+   "hebrew": "איחוד הרבנות לשומרי יהדות",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-214_sephardi-kosher-organization__7d329a7d",
+   "name": "Sephardi Kosher Organization",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "fc70c38da60e2d5a",
+   "dhash": "6eeeece1c9cccede",
+   "hebrew": "ארגון הכשרות הספרדית - לוס אנג'לס",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-215_sephardic-beth-din-of-new-york__1c6644a5",
+   "name": "SBD (Sephardic Bet Din)",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "fa97a56bc224c893",
+   "dhash": "f0ccc6b2b2ccf0f0",
+   "hebrew": "בית דין צדק לעדות הספרדים באמריקא",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-216_sephardic-rabbinate-of-ontario__dea984d4",
+   "name": "Sephardic Rabbinate of Ontario",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "a10b39f4fcfc4425",
+   "dhash": "94b4b4b679796969",
+   "hebrew": "הרבנות הספרדית באונטריו",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-217_sks-shatz-kosher-services__d51d9172",
+   "name": "Badatz Shatz / SKS",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "b11b4ee45be86692",
+   "dhash": "133571457571690f",
+   "hebrew": "ש\"ץ שירותי כשרות SKS",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-218_south-shore-vaad__df521e67",
+   "name": "South Shore Vaad",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "93f4ee2330dc25c3",
+   "dhash": "d4966b6925b586cc",
+   "hebrew": "ועד הסאוט שור",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-219_springfield-vaad-hakashruth__36dbbf20",
+   "name": "Massachusetts Kosher Commission",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "9807a795d9b266b8",
+   "dhash": "072b5e868e9d4347",
+   "hebrew": "ועד הכשרות של ספרינגפילד",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-220_square-k-kosher-services__536a0fc3",
+   "name": "Square K / NSK",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "b0974f6613c9267a",
+   "dhash": "6d49496171494d4d",
+   "hebrew": "שירותי כשרות - סקוויר קיי K",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-221_star-k-kosher-certification-s__db789a04",
+   "name": "Star-K Kosher Certification",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "f28798e31a4d8cb9",
+   "dhash": "303068aaf474c4cc",
+   "hebrew": "סטאר - K",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-222_tartikov-beth-din__0c867efc",
+   "name": "Beth Din Minchas Chinuch",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "a1a67f643961b4c6",
+   "dhash": "f0b2714d55712bcc",
+   "hebrew": "בד\"ץ דקהל מנחת חינוך טארטיקוב",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-223_the-assoc-for-reliable-kashru__21e0d4c1",
+   "name": "Association for Reliable Kashrus",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "fba8c507a865e133",
+   "dhash": "6854e8eca4ab87cf",
+   "hebrew": "איחוד הכשרות הרליאבל",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-224_the-diamond-k__39947e38",
+   "name": "Diamond K",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "b892e730329bcf61",
+   "dhash": "3068cc636bcc6830",
+   "hebrew": "דיאמונד - קיי",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-225_the-hartford-kashrut-commission-hkc__f96d100a",
+   "name": "HKC",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "a59aeacd382331ce",
+   "dhash": "cc8671716931b2cc",
+   "hebrew": "ועדת הכשרות הרטפורד - HKC",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-226_the-kashruth-alliance-of-the-igud-horabonim__faa67db5",
+   "name": "The Kashruth Alliance of the Igud Horabonim",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "bbc4ec0de0d8c4e6",
+   "dhash": "f8c48aa2b28ce8f0",
+   "hebrew": "איגוד הכשרות למדקדקים",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-227_the-lehigh-valley-kashrut-commission-lvkc__6b832be7",
+   "name": "LVKC",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "e8839e3cb5786193",
+   "dhash": "e88e7d70794c8eec",
+   "hebrew": "ועדת הכשרות של ליהיי ווליי LVKC",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-228_the-ner-tamid-k__512aef74",
+   "name": "The Ner Tamid K",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "afa2583ab4c3c4e9",
+   "dhash": "2aa8b8b8b088a8ab",
+   "hebrew": "הנר תמיד קיי - K",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-229_the-nsw-kashrut-authority__0ef08ad4",
+   "name": "Kosher Authority of Australia and NZ",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "e933e69a24919e66",
+   "dhash": "306c926969d66c30",
+   "hebrew": "הרשות הכשרות - NSW",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-230_the-orthodox-union-ou__441178bf",
+   "name": "Orthodox Union",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "a9d8be26b5373098",
+   "dhash": "e08e2b69692b96e8",
+   "hebrew": "איחוד האורתודוקסים ה-OU",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-231_the-phoenix-vaad-hakashruth__befbaed3",
+   "name": "K-Aleph",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "bfd8663358c65151",
+   "dhash": "919187c6e7b79199",
+   "hebrew": "ועד הכשרות - פיניקס, אריזונה",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-232_the-scroll-k-vaad-hakashrus-of__605a9d4c",
+   "name": "The Scroll K-Vaad Hakashrus of",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "90a34fccb333e4cc",
+   "dhash": "1f0f2b26232b0f23",
+   "hebrew": "ועד הכשרות - דנור,",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-233_the-tablet-k-kosher-supervision__f4d953e7",
+   "name": "Tablet-K",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "d5aa0e2b3bcc4c99",
+   "dhash": "aa33013131290129",
+   "hebrew": "טבלט קיי - K",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-234_the-triangle-k__0c11c2d5",
+   "name": "Triangle K",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "b3ecc43233cc6c93",
+   "dhash": "3028686cb2aa0353",
+   "hebrew": "המשולש קיי - K",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-235_the-union-of-orthodox-rabbis-of-argentina__06799c18",
+   "name": "Rabbi Yosef Feigelstock",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "a21a029665bc9dfe",
+   "dhash": "32b6cce870103030",
+   "hebrew": "התאחדות הרבנים האורתודוקסית - ארגנטינה",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-236_tri-county-vaad-hakashruth__43a38256",
+   "name": "Cherry-K / Cherry K",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "e1673eb0b103b4dc",
+   "dhash": "f0962b21693396ec",
+   "hebrew": "ועד הכשרות טרי-קאונטי",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-237_tri-sulom-beis-medrash-kehilas-yaakov__c90523cb",
+   "name": "TRI",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "91a6f69b1e7a6884",
+   "dhash": "933179540d24736b",
+   "hebrew": "טרי-סולם בית מדרש קהילת יעקב",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-238_twin-cities-community-kashruth__cda9660f",
+   "name": "Twin Cities Community Kashruth",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "f83e96c0e1c3643e",
+   "dhash": "c48eca6c6c588eec",
+   "hebrew": "ועד הכשרות לערי התאומים",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-239_u-o-r-k-united-orthodox-rabbinic-kashruth__f99de6db",
+   "name": "U.O.R.K. United Orthodox Rabbinic Kashruth",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "aaf0d50f460b3be4",
+   "dhash": "552aaadadaaaac51",
+   "hebrew": "ועד של לונג אילנד - יו.או.אר.קי.",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-240_udvari-kashruth__e571ee58",
+   "name": "Udvarer Rav",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "eba1aa53b51a9661",
+   "dhash": "f0ecae2f2586cef0",
+   "hebrew": "אודווארי כשרות",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-241_u-k-kashrus-organization-kosher-supervision-unit__7c7537be",
+   "name": "U-K",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "9b13b38ecc2ec42e",
+   "dhash": "8e968e8e8e8ec8f0",
+   "hebrew": "ארגון כשרות יו קיי U-K ארגנטינה",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-242_united-kosher-supervision__6bba3c52",
+   "name": "United Kosher Supervision",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "b0ec43cd9899c673",
+   "dhash": "4674d141c1d1e466",
+   "hebrew": "פיקוח יונייטד כשר",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-243_united-mehadrin-kosher-um-kosher__84566e39",
+   "name": "United Mehadrin Kosher",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "ed0cea99b0d9c592",
+   "dhash": "ccba2b69632b8ef8",
+   "hebrew": "איחוד הכשרות מהדרין (UM KOSHER)",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-244_universal-kashrus-uk__b716e31f",
+   "name": "Universal Kashrus (\"UK\")",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "aea556437d313352",
+   "dhash": "2b2a28282c2aaa9a",
+   "hebrew": "כשרות יוניברסל (\"UK\")",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-245_upstate-kosher-supervision__2eafaf0f",
+   "name": "Upstate Kosher Supervision",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "c5949e4b6db65849",
+   "dhash": "4d070f35a52f174d",
+   "hebrew": "אפסטייט כשר",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-246_vaad-hair-and-vaad-hakashrus-of-worcester__270c9e5e",
+   "name": "Vaad Hair of Worcester",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "eee1e1758616155a",
+   "dhash": "70e84d96966dea92",
+   "hebrew": "ועד העיר וועד הכשרת וורקסטר",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-247_vaad-ha-ir-of-greater-dayton__b3cc3906",
+   "name": "Vaad Ha'ir of Greater Dayton",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "f591c78cd124cd39",
+   "dhash": "3333717171599593",
+   "hebrew": "ועד העיר דגרייטור דייטון",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-248_vaad-ha-ir-of-halifax-halifax-kosher__9fa04fe0",
+   "name": "HK (Halifax Kosher)",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "ad94fa692d967049",
+   "dhash": "c8862ba9a92b86cc",
+   "hebrew": "ועד העיר דהליפקס - הליפקס כשר",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-249_vaad-ha-ir-of-montreal__5932cde3",
+   "name": "Vaad Hair of Montreal",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "aeb6cb613496c361",
+   "dhash": "e08c965169968ef0",
+   "hebrew": "ועד הכשרות דמונטריאל",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-250_vaad-ha-ir-of-syracuse__fe5ebc5a",
+   "name": "Syracuse Vaad Ha'ir",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "a9805acd58b3d36d",
+   "dhash": "4e483048883028e6",
+   "hebrew": "ועד העיר סירקיוז",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-251_vaad-ha-ir-of-winnepeg__5187387d",
+   "name": "WK",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "af29fa522d6c242b",
+   "dhash": "986a4949a9ab8ac4",
+   "hebrew": "ועד העיר ווניפג",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-252_vaad-hakashrus-khal-yisroel-vienna__d7ad9881",
+   "name": "Komitee Kosher Wien",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "bae3f38924c6c338",
+   "dhash": "30e096336806ccf0",
+   "hebrew": "קהל ישראל וינה",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-253_va-ad-hakashrus-l-mehadrin-ada__3b1e9856",
+   "name": "Adass Israel logo",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "ad653d383475d264",
+   "dhash": "cccc9e796984cccc",
+   "hebrew": "עדת ישראל - מעלבארן",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-254_vaad-hakashrus-mishmeres-l-mishmeres__dff58e3b",
+   "name": "Vaad Hakashrus Mishmeres L'Mishmeres",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "d7a0b5eeb0e86c06",
+   "dhash": "f1b33b74b292939b",
+   "hebrew": "ועד הכשרות משמרת למשמרת",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-255_vaad-hakashrus-of-austin__f283bd6d",
+   "name": "Vaad HaKashrus of Austin",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "ebe4a487933b928c",
+   "dhash": "f0e8cc8e8686ccf0",
+   "hebrew": "ועד הכשרות של אוסטין",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-256_vaad-hakashrus-of-buffalo__cebdf087",
+   "name": "Vaad Hakashrus of Buffalo",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "a30e5af1e41e41cf",
+   "dhash": "b69694903064d6b6",
+   "hebrew": "ועד הכשרות של באפולו",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-257_vaad-hakashrus-of-crown-height__ab4418ef",
+   "name": "Vaad Hakashrus Crown Heights Inc",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "e8eafe80a59d622c",
+   "dhash": "786ae6a92a2a89e0",
+   "hebrew": "ועד הכשרות של קראון הייטס",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-258_vaad-hakashrus-of-fairfield-county-vkfc__70f2779a",
+   "name": "VKFC",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "e613a4e5f8e31b06",
+   "dhash": "307182cece9a7010",
+   "hebrew": "ועד הכשרות של פיירפילד קאונטי VKFC",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-259_vaad-hakashrus-of-kehal-machzikei-hadas-belz__f17572dd",
+   "name": "Vaad Hakashrus Belz USA",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "a69b9f3260c7a389",
+   "dhash": "f08e337971338ce8",
+   "hebrew": "ועד הכשרות דקהל מחזיקי הדת חסידי בעלז - ארה\"ב",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-260_vaad-hakashrus-of-kiryas-joel__40a22be5",
+   "name": "KJK Kiryas Joel",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "9a05996acac6e5d6",
+   "dhash": "864c7196ceecccc4",
+   "hebrew": "ועד הכשרות שע\"י בד\"ץ קרית יואל",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-261_vaad-hakashrus-of-lancaster__a134e3ce",
+   "name": "Vaad of Lancaster",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "9f9e91282d6d7059",
+   "dhash": "83838e888caa2525",
+   "hebrew": "ועד הכשרות של לנקסטר",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-262_vaad-hakashrus-of-mechon-l-hoyroa__fc2b291e",
+   "name": "Vaad Hakashrus of Mechon L'Hoyroa",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "e663b98cb1b16466",
+   "dhash": "f0dcb273131a8af8",
+   "hebrew": "ועד הכשרות שע\"י מכון להוראה",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-263_vaad-hakashrus-of-northern-california__2610627d",
+   "name": "Vaad of Northern California/Sunrise Kosher",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "f9078470a6dde266",
+   "dhash": "682cacacec6eed60",
+   "hebrew": "ועד הכשרות צפון קליפורניה",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-264_vaad-hakashrus-of-the-five-towns-and-far-rockaway__1ac93ff4",
+   "name": "Vaad Hakashrus of Five Towns and Far Rockaway",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "fa1080d05eeabdb5",
+   "dhash": "6a694996bba8e2aa",
+   "hebrew": "ועד הכשרות של ה5 טאונס ופר רוקאווי",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-265_vaad-hakashrus-of-tidewater__1e3f812a",
+   "name": "Vaad Hakashrus of Tidewater",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "b171cc0e66f1313d",
+   "dhash": "ccae6921d49586cc",
+   "hebrew": "ועד הכשרות של טיידווטר",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-266_vaad-hakashrus-of-westchester__c1a5e304",
+   "name": "Vaad Hakashrus of Westchester",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "e6c5c679b132b113",
+   "dhash": "31397129abb09292",
+   "hebrew": "ועד הכשרות של ווסטצ'סטר",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-267_vaad-hakashrut-of-luzerne-coun__53471dc0",
+   "name": "Vaad Hakashrut of Luzerne County",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "d4da6f2b10d07ea4",
+   "dhash": "1615536375554959",
+   "hebrew": "ועד הכשרות של מחוז לוצרן",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-268_vaad-hakashrut-of-richmond__d07d9f13",
+   "name": "Va'ad HaKashruth of Richmond",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "b5464bb41d996699",
+   "dhash": "b3b3b2a9c95945e5",
+   "hebrew": "ועד הכשרות של ריצ'מונד",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-269_vaad-hakashrut-of-rochester__34faa302",
+   "name": "VKR",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "bbb3ee4c31932492",
+   "dhash": "f08e356555498ee8",
+   "hebrew": "ועד הכשרות של רוצ'סטר",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-270_vaad-hakashrut-of-the-jewish-federation-of-omaha__37e4e719",
+   "name": "Vaad Hakashrut of Omaha",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "b3714edbc991243c",
+   "dhash": "e0b2693170b2b2d8",
+   "hebrew": "ועד הכשרות של איחוד היהודי של אומהה",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-271_vaad-hakashruth-adas-yisroel__09d570c9",
+   "name": "Vaad Hakashruth Adas Yisroel",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "b7e5fac605390833",
+   "dhash": "3171e9293392d4d4",
+   "hebrew": "ועד הכשרות עדת ישראל",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-272_vaad-hakashruth-of-delaware__ef2141b8",
+   "name": "Vaad Hakashruth of Wilmington",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "8dad469368d5e233",
+   "dhash": "58a8a84c4427031a",
+   "hebrew": "ועד הכשרות דלאוור",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-273_vaad-hakashruth-of-kansas-city__5a54cfde",
+   "name": "Vaad Hakashruth of Kansas City",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "9189aee41b53747c",
+   "dhash": "75294d074d6931c4",
+   "hebrew": "ועד הכשרות של קנסס סיטי",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-274_vaad-hakashruth-of-philadelphia__f70c1473",
+   "name": "Rabbi Yitzchok M. Leizerowski",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "bbe4ac26314fe06a",
+   "dhash": "f0cc4633338e8ce4",
+   "hebrew": "ועד הכשרות של פילדלפיה",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-275_vaad-hakashruth-of-san-antonio-ska__809b98c0",
+   "name": "sKa (San Antonio Vaad)",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "f8a65be95612a664",
+   "dhash": "cccc4b7369ccccce",
+   "hebrew": "ועד הכשרות של סן אנטוניו sKa",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-276_vaad-hakashruth-of-the-capital__8c7a6f5c",
+   "name": "Vaad Hakashruth of the Capital",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "b698c9c5e33216ce",
+   "dhash": "30e857f2b0116830",
+   "hebrew": "ועד הכשרות של מחוז הבירה",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-277_vaad-harabanim-of-america__0e7135a6",
+   "name": "Vaad Harabanim of America",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "804b3b6a1acb3fc3",
+   "dhash": "2761316969596961",
+   "hebrew": "ועד הרבנים של אמריקה",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-278_vaad-harabanim-of-flatbush-kashrus-division__da787939",
+   "name": "Vaad Harabanim of Flatbush",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "f49b3ae4e46c904b",
+   "dhash": "f0860f33330f8ee0",
+   "hebrew": "ועד הרבנים ד'פלטבוש - מחלקת הכשרות",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-279_va-ad-harabanim-of-greater-seattle__852d20ef",
+   "name": "Vaad HaRabanim of Greater Seattle",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "f32d94abc1d2d1a4",
+   "dhash": "e0d0e3263c66636b",
+   "hebrew": "ועד הרבנים של סיאטל והמחוז",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-280_vaad-harabanim-of-greater-washington__1a4700c2",
+   "name": "Rabbinical Council of Greater Washington",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "aab5b5c0b632cd94",
+   "dhash": "f0f052d2666e6688",
+   "hebrew": "ועד הרבנים של וושינגטון והסביבה",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-281_vaad-harabanim-the-rabbinical-council-of-bergen-county__99dd9938",
+   "name": "Vaad Harabanim - Rab Council of Bergen Cnty - RCBC",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "b4e583536f386591",
+   "dhash": "305858c86d33420c",
+   "hebrew": "ועד הרבנים של ברגן קאונטי",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-282_vaad-harabonim-hachareidim-of-oceanside__a9f23e92",
+   "name": "Vaad Harabonim Hachareidim of Oceanside",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "f69aa3e46c323147",
+   "dhash": "e886a6545d69b2f0",
+   "hebrew": "ועד הרבנים החרדים של אושנסייד",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-283_vaad-harabonim-lemeshmeret-hakashruth__3a069ed0",
+   "name": "CupK (Cup-K)",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "b5641ea5609bc17d",
+   "dhash": "13a92b696969878f",
+   "hebrew": "ועד הרבנים למשמרת הכשרות",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-284_vaad-harabonim-of-queens__bf0838db",
+   "name": "Vaad Harabonim of Queens",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "b09b163c692ccf8e",
+   "dhash": "6b61756969614973",
+   "hebrew": "ועד הכשרות של קווינס",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-285_vaad-harobonim-of-new-england__79589f58",
+   "name": "Vaad Harabonim of New England",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "abb1e663d02cbd06",
+   "dhash": "30b0ccccaaaab296",
+   "hebrew": "ועד הרבנים של ניו אנגלנד",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-286_vaad-hoeir-of-saint-louis__5f235205",
+   "name": "Vaad Hoeir of St. Louis",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "e1997e676166611a",
+   "dhash": "ec86456d6d3b92f0",
+   "hebrew": "ועד העיר סנט לואיס",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-287_vaad-hoier-of-cincinnati__24f6a395",
+   "name": "Vaad Hoier of Cincinnati",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "b2b5fd426192a52d",
+   "dhash": "e8935372621292ec",
+   "hebrew": "ועד העיר - סינסנטי",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-288_vaad-ho-ir-of-columbus__3ff74258",
+   "name": "Buckeye Kosher",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "adc9d01b3606dcea",
+   "dhash": "040c18a8a8aa3273",
+   "hebrew": "ועד העיר קולמבוס",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-289_young-israel-of-west-hempstead__783d1b3b",
+   "name": "K-W (Young Israel of West Hempstead)",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "ba93a4eccc6ca28b",
+   "dhash": "6823b2aa96d4c8cc",
+   "hebrew": "בית הכנסת צעירי ישראל של ווסט המפסטד",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "cleaned-290_zicron-isral__fe93493f9fd145e",
+   "name": "zicron isral",
+   "status": "HEBREW_TEMPLATE",
+   "phash": "b7ecc8911b9be424",
+   "dhash": "70f0e8b6f033a4f0",
+   "hebrew": "זכרון ישראל",
+   "source": "torahindex-cleaned"
+  },
+  {
+   "id": "top-k-v161",
+   "name": "Top-K International Kosher Certification, Amsterdam, Netherlands (founded in France) — Rabbi Eliezer Wolff, Dayan/Av Beit Din of Amsterdam",
+   "status": "RECOGNIZED_UNKNOWN",
+   "image": "symbols/top-k.jpg",
+   "phash": "bec4e16d94c49993",
+   "dhash": "9c96ce8a928c96e6",
+   "source": "official agency website, retrieved Dec 21, 2026 (v161)"
+  },
+  {
+   "id": "lighthouse-kosher-v161",
+   "name": "Lighthouse Kosher — Rabbi Barry Dolinger, Providence, RI",
+   "status": "NOT_RECOMMENDED",
+   "image": "symbols/lighthouse-kosher.jpg",
+   "phash": "ba2bb1b247c093ce",
+   "dhash": "70e494d48a634b09",
+   "source": "official agency website, retrieved Dec 21, 2026 (v161)"
+  },
+  {
+   "id": "nkc-v161",
+   "name": "Nashville Kashrut Commission (NKC) — Nashville, Tennessee (Rabbi Saul Strosberg, Congregation Sherith Israel)",
+   "status": "RECOGNIZED_UNKNOWN",
+   "image": "symbols/nkc-nashville.jpg",
+   "phash": "b939c2ec2d97c14a",
+   "dhash": "e86aa6b5e869eae0",
+   "source": "official agency website, retrieved Dec 21, 2026 (v161)"
+  },
+  {
+   "id": "new-haven-vaad-v161",
+   "name": "New Haven Vaad Hakashrus, New Haven, CT — Rabbi Schnuer Kessler and Rabbi Mendy Hecht, certifying rabbis; Rabbi Don Kenan, Kashrus Administrator",
+   "status": "RECOGNIZED_UNKNOWN",
+   "image": "symbols/nhk-new-haven-vaad.jpg",
+   "phash": "eb8bbd78208170be",
+   "dhash": "e9963224b27394e8",
+   "source": "official agency website, retrieved Dec 21, 2026 (v161)"
+  },
+  {
+   "id": "vkm-v161",
+   "name": "Vaad Kashrus Mehadrin (VKM), Philadelphia, PA — Rabbi Tzvi Altusky/Altuski, Kashrus Administrator/President",
+   "status": "RECOGNIZED_UNKNOWN",
+   "image": "symbols/vkm-philadelphia.jpg",
+   "phash": "b6a6db2b904bb05a",
+   "dhash": "c0b259595938b6e3",
+   "source": "official agency website, retrieved Dec 21, 2026 (v161)"
+  },
+  {
+   "id": "ikm-v161",
+   "name": "International Kosher Mehadrin — Aventura, FL (Young Israel of Aventura); founded 2008 by Rabbi Berel Simpser, Rav Hamachshir",
+   "status": "RECOGNIZED_UNKNOWN",
+   "image": "symbols/ikm-international-kosher-mehadrin.jpg",
+   "phash": "bd929c9e4bb14d60",
+   "dhash": "c4f3e0a0a8c8f1f0",
+   "source": "official agency website, retrieved Dec 21, 2026 (v161)"
+  },
+  {
+   "id": "msp-kosher-v161",
+   "name": "MSP Kosher — Minneapolis, MN; community agency supervising the kosher stand at Target Field",
+   "status": "RECOGNIZED_UNKNOWN",
+   "image": "symbols/msp-kosher-pareve.jpg",
+   "phash": "a9f3e48ce6b49191",
+   "dhash": "3834a5a0ac445558",
+   "source": "official agency website, retrieved Dec 21, 2026 (v161)"
+  },
+  {
+   "id": "k-aleph-v161",
+   "name": "Greater Phoenix Vaad Hakashrus/Hakashruth, Phoenix, AZ (515 E. Bethany Home Rd.) — founded 1965 by Rabbi David Rebibo",
+   "status": "RECOGNIZED_UNKNOWN",
+   "image": "symbols/k-aleph-phoenix.jpg",
+   "phash": "90984f67689e3a79",
+   "dhash": "2b5141496d510113",
+   "source": "official agency website, retrieved Dec 21, 2026 (v161)"
+  },
+  {
+   "id": "rabbanut-petach-tikva-variant-1",
+   "name": "Rabbanut Petach Tikva",
+   "status": "UNKNOWN",
+   "variant": 1,
+   "image": "symbols/variants/rabbanut-petach-tikva-variant-1.jpg",
+   "phash": "fea18966a698c761",
+   "dhash": "1274e6dad2d2c644",
+   "source": "user-photo-dec21-2026"
+  },
+  {
+   "id": "eckstein-belz-variant-1",
+   "name": "Vaad Hakashrus Belz USA",
+   "status": "UNKNOWN_CHECK",
+   "phash": "f293d30ddeac2c06",
+   "dhash": "b6b271e89ac8f0f2",
+   "source": "user-photo-2026-12-21"
+  },
+  {
+   "id": "eckstein-belz-variant-2",
+   "name": "Vaad Hakashrus Belz USA",
+   "status": "UNKNOWN_CHECK",
+   "phash": "878c3b7fbc384813",
+   "dhash": "c9932c5bb335353a",
+   "source": "user-photo-2026-12-21"
+  },
+  {
+   "id": "eckstein-belz-variant-3",
+   "name": "Vaad Hakashrus Belz USA",
+   "status": "UNKNOWN_CHECK",
+   "phash": "f3b5c3910c4bb474",
+   "dhash": "a463e194d8f076ce",
+   "source": "user-photo-2026-12-21"
+  },
+  {
+   "id": "machzikei-hadas-edgware-variant-1",
+   "name": "Machzikei Hadas Edgware",
+   "status": "UNKNOWN_CHECK",
+   "variant": 1,
+   "image": "symbols/machzikei-hadas-edgware.jpg",
+   "phash": "d0cfaf4989a526a6",
+   "dhash": "8ccfbb6f576b7356",
+   "source": "user-photo-2026-12-21"
+  },
+  {
+   "id": "machzikei-hadas-edgware-variant-2",
+   "name": "Machzikei Hadas Edgware",
+   "status": "UNKNOWN_CHECK",
+   "variant": 2,
+   "image": "symbols/variants/machzikei-hadas-edgware-variant-2.jpg",
+   "phash": "96de02a24f8b7d2c",
+   "dhash": "1e53abafd3eaa410",
+   "source": "user-photo-2026-12-21"
+  },
+  {
+   "id": "rabbi-meshulam-natan-spiegel-variant-1",
+   "name": "Rabbi Meshulam Natan Spiegel",
+   "status": "UNKNOWN_CHECK",
+   "variant": 1,
+   "image": "symbols/variants/rabbi-meshulam-natan-spiegel-variant-1.jpg",
+   "phash": "cbcb34cccb732c2f",
+   "dhash": "0e1e960e1e8c4840",
+   "source": "user-photo-2026-12-21"
+  },
+  {
+   "id": "bir-badatz-iggud-rabbonim-variant-4",
+   "name": "BIR Badatz Iggud Rabbonim",
+   "status": "APPROVED_CRC",
+   "variant": 4,
+   "image": "symbols/variants/bir-badatz-iggud-rabbonim-variant-4.jpg",
+   "phash": "fccfa39096929c73",
+   "dhash": "197cdcdbdd4b6438",
+   "source": "user product photo Dec 21, 2026 (auto-catalog); dhash recomputed v177 ws4 from the variant image (recorded dhash was bit-flipped)"
+  },
+  {
+   "id": "badatz-amsterdam-v177",
+   "name": "Badatz Amsterdam",
+   "status": "RECOMMENDED_OTHER",
+   "image": "symbols/badatz-amsterdam.jpg",
+   "phash": "be4ba5a58385d2d4",
+   "dhash": "70ccc6b2b3dac8f0",
+   "source": "existing local seal photo; hash computed v177 ws4 with bicubic replication of app.js canvas algorithm (70/97 image-backed templates reproduce exactly); candidate retrieval only, no verdict change"
+  },
+  {
+   "id": "ka-kosher-mexico-v177",
+   "name": "KA Kosher (Mexico)",
+   "status": "RECOMMENDED_OTHER",
+   "image": "symbols/ka-kosher-mexico.jpg",
+   "phash": "b018eee6e5c3613c",
+   "dhash": "e88a697569519ee8",
+   "source": "existing local seal photo; hash computed v177 ws4 with bicubic replication of app.js canvas algorithm (70/97 image-backed templates reproduce exactly); candidate retrieval only, no verdict change"
+  },
+  {
+   "id": "lamed-k-v177",
+   "name": "Lamed-K",
+   "status": "RECOMMENDED_OTHER",
+   "image": "symbols/lamed-k.jpg",
+   "phash": "e6a4b8c7e3613136",
+   "dhash": "f0da6b35333199c4",
+   "source": "existing local seal photo; hash computed v177 ws4 with bicubic replication of app.js canvas algorithm (70/97 image-backed templates reproduce exactly); candidate retrieval only, no verdict change"
+  },
+  {
+   "id": "bka-v177",
+   "name": "BKA",
+   "status": "UNKNOWN_CHECK",
+   "image": "symbols/bka.jpg",
+   "phash": "b84eef613492c46b",
+   "dhash": "f08a4d4b694db6f0",
+   "source": "existing local seal photo; hash computed v177 ws4 with bicubic replication of app.js canvas algorithm (70/97 image-backed templates reproduce exactly); candidate retrieval only, no verdict change"
+  },
+  {
+   "id": "badatz-chatam-sofer-bnei-brak-cor-card-v177",
+   "name": "Chug Chasam Sofer",
+   "status": "UNKNOWN_CHECK",
+   "image": "symbols/badatz-chatam-sofer-bnei-brak-cor-card.jpg",
+   "phash": "e24a6b6253736ad1",
+   "dhash": "3e1c1c766b78733c",
+   "source": "existing local seal photo; hash computed v177 ws4 with bicubic replication of app.js canvas algorithm (70/97 image-backed templates reproduce exactly); candidate retrieval only, no verdict change"
+  },
+  {
+   "id": "machon-ungar-new-square-cor-card-v177",
+   "name": "Machon L'Kashrus Rabbi Unger",
+   "status": "UNKNOWN_CHECK",
+   "image": "symbols/machon-ungar-new-square-cor-card.jpg",
+   "phash": "fa7a5e858169989c",
+   "dhash": "c6d2d2643878d9d1",
+   "source": "existing local seal photo; hash computed v177 ws4 with bicubic replication of app.js canvas algorithm (70/97 image-backed templates reproduce exactly); candidate retrieval only, no verdict change"
+  },
+  {
+   "id": "rabbanut-lachish-v177",
+   "name": "Rabbanut Lachish",
+   "status": "UNKNOWN_CHECK",
+   "image": "symbols/rabbanut-lachish.jpg",
+   "phash": "bbcbd482902dc3d3",
+   "dhash": "b1c8b4c476b6c863",
+   "source": "existing local seal photo; hash computed v177 ws4 with bicubic replication of app.js canvas algorithm (70/97 image-backed templates reproduce exactly); candidate retrieval only, no verdict change"
+  },
+  {
+   "id": "badatz-bnei-zion-v177",
+   "name": "Badatz Bnei Zion",
+   "status": "UNKNOWN_CHECK",
+   "image": "symbols/badatz-bnei-zion.jpg",
+   "phash": "bbe6b0b3c30cce24",
+   "dhash": "30f0cc96b2c4cc70",
+   "source": "existing local seal photo; hash computed v177 ws4 with bicubic replication of app.js canvas algorithm (70/97 image-backed templates reproduce exactly); candidate retrieval only, no verdict change"
+  },
+  {
+   "id": "kosher-mendoza-km-hexagon-v177",
+   "name": "Kosher Mendoza",
+   "status": "UNKNOWN_CHECK",
+   "image": "symbols/kosher-mendoza-km-hexagon.jpg",
+   "phash": "bf3dc0c31ccc3319",
+   "dhash": "5aa0a4d8aca45802",
+   "source": "existing local seal photo; hash computed v177 ws4 with bicubic replication of app.js canvas algorithm (70/97 image-backed templates reproduce exactly); candidate retrieval only, no verdict change"
+  },
+  {
+   "id": "znt-kosher-weiner-seal-v177",
+   "name": "ZNT Kosher",
+   "status": "UNKNOWN_CHECK",
+   "image": "symbols/znt-kosher-weiner-seal.jpg",
+   "phash": "ba3b33b0329c7c64",
+   "dhash": "e0b6cc9278d0f0b2",
+   "source": "existing local seal photo; hash computed v177 ws4 with bicubic replication of app.js canvas algorithm (70/97 image-backed templates reproduce exactly); candidate retrieval only, no verdict change"
+  },
+  {
+   "id": "badatz-hidur-hakashrut-petach-tikva-v177",
+   "name": "Badatz Hidur HaKashrut (Petach Tikva)",
+   "status": "UNKNOWN_CHECK",
+   "image": "symbols/badatz-hidur-hakashrut-petach-tikva.jpg",
+   "phash": "b38df512c00fcb3c",
+   "dhash": "30f084326ab2f030",
+   "source": "existing local seal photo; hash computed v177 ws4 with bicubic replication of app.js canvas algorithm (70/97 image-backed templates reproduce exactly); candidate retrieval only, no verdict change"
+  },
+  {
+   "id": "chief-rabbinate-chalak-red-sticker-v177",
+   "name": "Chief Rabbinate Chalak — red sticker",
+   "status": "UNKNOWN_CHECK",
+   "image": "symbols/chief-rabbinate-chalak-red-sticker.jpg",
+   "phash": "cdcd32b23aca92b2",
+   "dhash": "0d9d190c40001292",
+   "source": "existing local seal photo; hash computed v177 ws4 with bicubic replication of app.js canvas algorithm (70/97 image-backed templates reproduce exactly); candidate retrieval only, no verdict change"
+  },
+  {
+   "id": "beth-din-hameyuchud-l-inyonei-kashrus-torahindex-variant-1-v177",
+   "name": "Beth Din Hameyuchud L'inyonei Kashrus",
+   "status": "HEBREW_TEMPLATE",
+   "image": "symbols/variants/beth-din-hameyuchud-l-inyonei-kashrus-torahindex-variant-1.jpg",
+   "phash": "bbc2a96dc517c813",
+   "dhash": "1c7cc6aacec4c0e0",
+   "source": "existing local seal photo; hash computed v177 ws4 with bicubic replication of app.js canvas algorithm (70/97 image-backed templates reproduce exactly); candidate retrieval only, no verdict change"
+  },
+  {
+   "id": "beth-din-hameyuchud-l-inyonei-kashrus-torahindex-variant-2-v177",
+   "name": "Beth Din Hameyuchud L'inyonei Kashrus",
+   "status": "HEBREW_TEMPLATE",
+   "image": "symbols/variants/beth-din-hameyuchud-l-inyonei-kashrus-torahindex-variant-2.jpg",
+   "phash": "ee8981263699db2e",
+   "dhash": "30f88ef1d0aae870",
+   "source": "existing local seal photo; hash computed v177 ws4 with bicubic replication of app.js canvas algorithm (70/97 image-backed templates reproduce exactly); candidate retrieval only, no verdict change"
+  },
+  {
+   "id": "chief-rabbinate-of-russia-torahindex-variant-1-v177",
+   "name": "Chief Rabbinate of Russia",
+   "status": "HEBREW_TEMPLATE",
+   "image": "symbols/variants/chief-rabbinate-of-russia-torahindex-variant-1.jpg",
+   "phash": "f7aad583825c8ae8",
+   "dhash": "3070cc929096e971",
+   "source": "existing local seal photo; hash computed v177 ws4 with bicubic replication of app.js canvas algorithm (70/97 image-backed templates reproduce exactly); candidate retrieval only, no verdict change"
+  },
+  {
+   "id": "chief-rabbinate-of-russia-torahindex-variant-2-v177",
+   "name": "Chief Rabbinate of Russia",
+   "status": "HEBREW_TEMPLATE",
+   "image": "symbols/variants/chief-rabbinate-of-russia-torahindex-variant-2.jpg",
+   "phash": "b813876cd7339a92",
+   "dhash": "d068e2e8e8c86830",
+   "source": "existing local seal photo; hash computed v177 ws4 with bicubic replication of app.js canvas algorithm (70/97 image-backed templates reproduce exactly); candidate retrieval only, no verdict change"
+  },
+  {
+   "id": "hawaii-kosher-torahindex-variant-1-v177",
+   "name": "Hawaii Kosher",
+   "status": "HEBREW_TEMPLATE",
+   "image": "symbols/variants/hawaii-kosher-torahindex-variant-1.jpg",
+   "phash": "ea9bb54c1ab3c30c",
+   "dhash": "30eca6b2ccc8e870",
+   "source": "existing local seal photo; hash computed v177 ws4 with bicubic replication of app.js canvas algorithm (70/97 image-backed templates reproduce exactly); candidate retrieval only, no verdict change"
+  },
+  {
+   "id": "hawaii-kosher-torahindex-variant-2-v177",
+   "name": "Hawaii Kosher",
+   "status": "HEBREW_TEMPLATE",
+   "image": "symbols/variants/hawaii-kosher-torahindex-variant-2.jpg",
+   "phash": "f3349ec5c85b2613",
+   "dhash": "48e0f06468307466",
+   "source": "existing local seal photo; hash computed v177 ws4 with bicubic replication of app.js canvas algorithm (70/97 image-backed templates reproduce exactly); candidate retrieval only, no verdict change"
+  },
+  {
+   "id": "kosher-one-k1-torahindex-variant-1-v177",
+   "name": "Kosher One - K1",
+   "status": "HEBREW_TEMPLATE",
+   "image": "symbols/variants/kosher-one-k1-torahindex-variant-1.jpg",
+   "phash": "ab2bf43cd0f08aca",
+   "dhash": "e08ca2228ec8f002",
+   "source": "existing local seal photo; hash computed v177 ws4 with bicubic replication of app.js canvas algorithm (70/97 image-backed templates reproduce exactly); candidate retrieval only, no verdict change"
+  },
+  {
+   "id": "kosher-one-k1-torahindex-variant-2-v177",
+   "name": "Kosher One - K1",
+   "status": "HEBREW_TEMPLATE",
+   "image": "symbols/variants/kosher-one-k1-torahindex-variant-2.jpg",
+   "phash": "fa3dc496c5cc8562",
+   "dhash": "d6d6e4e4e6c6d6ee",
+   "source": "existing local seal photo; hash computed v177 ws4 with bicubic replication of app.js canvas algorithm (70/97 image-backed templates reproduce exactly); candidate retrieval only, no verdict change"
+  },
+  {
+   "id": "weissmandl-circle-seal-v177",
+   "name": "Rabbi Menachem Meir Weissmandel",
+   "status": "APPROVED_CRC",
+   "image": "symbols/variants/weissmandl-circle-seal.jpg",
+   "phash": "891ffde16116a21e",
+   "dhash": "e8cc82236d24cce8",
+   "source": "existing local seal photo; hash computed v177 ws4 with bicubic replication of app.js canvas algorithm (70/97 image-backed templates reproduce exactly); candidate retrieval only, no verdict change"
+  },
+  {
+   "id": "nks-national-kosher-supervision-v177",
+   "name": "NKS (National Kosher Supervision)",
+   "status": "RECOGNIZED_UNKNOWN",
+   "image": "symbols/nks-national-kosher-supervision.jpg",
+   "phash": "d4d66b4b253cb234",
+   "dhash": "0e0f035933370f0c",
+   "source": "existing local seal photo; hash computed v177 ws4 with bicubic replication of app.js canvas algorithm (70/97 image-backed templates reproduce exactly); candidate retrieval only, no verdict change"
+  },
+  {
+   "id": "a-large-yeshiva-neve-ya-akov-trim-v178",
+   "name": "A large Yeshiva Neve Ya'akov",
+   "status": "HEBREW_TEMPLATE",
+   "image": "symbols/cleaned/a-large-yeshiva-neve-ya-akov.jpg",
+   "phash": "aabd37c2d039b10b",
+   "dhash": "f0ccccca3ab2a2f0",
+   "source": "existing local cleaned seal photo, white margins trimmed; hash computed v178 ws3 with bicubic replication of app.js canvas algorithm (trim validated on 252 cleaned images: median distance to same-body template 43->17); picker-only candidate retrieval, no verdict change"
+  },
+  {
+   "id": "agudat-hamashgichim-brooklyn-trim-v178",
+   "name": "Agudat HaMashgichim Brooklyn",
+   "status": "HEBREW_TEMPLATE",
+   "image": "symbols/cleaned/agudat-hamashgichim-brooklyn.jpg",
+   "phash": "bb68ecb4329784cc",
+   "dhash": "70f48ca2aaf2d4f0",
+   "source": "existing local cleaned seal photo, white margins trimmed; hash computed v178 ws3 with bicubic replication of app.js canvas algorithm (trim validated on 252 cleaned images: median distance to same-body template 43->17); picker-only candidate retrieval, no verdict change"
+  },
+  {
+   "id": "badatz-neveh-tzion-trim-v178",
+   "name": "Badatz Neveh Tzion",
+   "status": "HEBREW_TEMPLATE",
+   "image": "symbols/cleaned/badatz-neveh-tzion.jpg",
+   "phash": "fbf08d6df01184c6",
+   "dhash": "e8ceb263f0d4a6d2",
+   "source": "existing local cleaned seal photo, white margins trimmed; hash computed v178 ws3 with bicubic replication of app.js canvas algorithm (trim validated on 252 cleaned images: median distance to same-body template 43->17); picker-only candidate retrieval, no verdict change"
+  },
+  {
+   "id": "beth-din-zedek-of-eda-hacharedith-of-jerusalem-trim-v178",
+   "name": "Beth Din Zedek of Eda HaCharedith of Jerusalem",
+   "status": "HEBREW_TEMPLATE",
+   "image": "symbols/cleaned/beth-din-zedek-of-eda-hacharedith-of-jerusalem.jpg",
+   "phash": "aa2ec44e9cb73391",
+   "dhash": "d85cf0e0e8aab401",
+   "source": "existing local cleaned seal photo, white margins trimmed; hash computed v178 ws3 with bicubic replication of app.js canvas algorithm (trim validated on 252 cleaned images: median distance to same-body template 43->17); picker-only candidate retrieval, no verdict change"
+  },
+  {
+   "id": "blue-ribbon-kosher-trim-v178",
+   "name": "Blue Ribbon Kosher",
+   "status": "HEBREW_TEMPLATE",
+   "image": "symbols/cleaned/blue-ribbon-kosher.jpg",
+   "phash": "af26d578d114e8c3",
+   "dhash": "e8a8ca88ecc8aa29",
+   "source": "existing local cleaned seal photo, white margins trimmed; hash computed v178 ws3 with bicubic replication of app.js canvas algorithm (trim validated on 252 cleaned images: median distance to same-body template 43->17); picker-only candidate retrieval, no verdict change"
+  },
+  {
+   "id": "certified-kosher-underwriters-cku-trim-v178",
+   "name": "Certified Kosher Underwriters (CKU)",
+   "status": "HEBREW_TEMPLATE",
+   "image": "symbols/cleaned/certified-kosher-underwriters-cku.jpg",
+   "phash": "be94e1aba566c618",
+   "dhash": "706953534aaad470",
+   "source": "existing local cleaned seal photo, white margins trimmed; hash computed v178 ws3 with bicubic replication of app.js canvas algorithm (trim validated on 252 cleaned images: median distance to same-body template 43->17); picker-only candidate retrieval, no verdict change"
+  },
+  {
+   "id": "cong-bnai-yoel-trim-v178",
+   "name": "Cong. Bnai Yoel",
+   "status": "HEBREW_TEMPLATE",
+   "image": "symbols/cleaned/cong-bnai-yoel.jpg",
+   "phash": "bf6af8a0a113a38b",
+   "dhash": "70ccb63317b2ccf0",
+   "source": "existing local cleaned seal photo, white margins trimmed; hash computed v178 ws3 with bicubic replication of app.js canvas algorithm (trim validated on 252 cleaned images: median distance to same-body template 43->17); picker-only candidate retrieval, no verdict change"
+  },
+  {
+   "id": "congregation-beis-tefilla-trim-v178",
+   "name": "Congregation Beis Tefilla",
+   "status": "HEBREW_TEMPLATE",
+   "image": "symbols/cleaned/congregation-beis-tefilla.jpg",
+   "phash": "bae0e7b8b4438336",
+   "dhash": "70c614c44e46aeb9",
+   "source": "existing local cleaned seal photo, white margins trimmed; hash computed v178 ws3 with bicubic replication of app.js canvas algorithm (trim validated on 252 cleaned images: median distance to same-body template 43->17); picker-only candidate retrieval, no verdict change"
+  },
+  {
+   "id": "cyprus-kosher-trim-v178",
+   "name": "Cyprus Kosher",
+   "status": "HEBREW_TEMPLATE",
+   "image": "symbols/cleaned/cyprus-kosher.jpg",
+   "phash": "ef9298c4e39bc622",
+   "dhash": "33ccd4b4b0d8ccec",
+   "source": "existing local cleaned seal photo, white margins trimmed; hash computed v178 ws3 with bicubic replication of app.js canvas algorithm (trim validated on 252 cleaned images: median distance to same-body template 43->17); picker-only candidate retrieval, no verdict change"
+  },
+  {
+   "id": "global-k-global-kosher-trim-v178",
+   "name": "Global-K / Global Kosher",
+   "status": "HEBREW_TEMPLATE",
+   "image": "symbols/cleaned/global-k-global-kosher.jpg",
+   "phash": "b79273446e67388c",
+   "dhash": "b3c1a1999989b9b5",
+   "source": "existing local cleaned seal photo, white margins trimmed; hash computed v178 ws3 with bicubic replication of app.js canvas algorithm (trim validated on 252 cleaned images: median distance to same-body template 43->17); picker-only candidate retrieval, no verdict change"
+  },
+  {
+   "id": "hk-halifax-kosher-trim-v178",
+   "name": "Nova Scotia Kosher (NSK)",
+   "status": "HEBREW_TEMPLATE",
+   "image": "symbols/cleaned/hk-halifax-kosher.jpg",
+   "phash": "abc03d2dd2f2c495",
+   "dhash": "90a0aaaab68c8092",
+   "source": "existing local cleaned seal photo, white margins trimmed; hash computed v178 ws3 with bicubic replication of app.js canvas algorithm (trim validated on 252 cleaned images: median distance to same-body template 43->17); picker-only candidate retrieval, no verdict change"
+  },
+  {
+   "id": "iobk-trim-v178",
+   "name": "IOBK",
+   "status": "HEBREW_TEMPLATE",
+   "image": "symbols/cleaned/iobk.jpg",
+   "phash": "aae1f994b09ec319",
+   "dhash": "68d496b2b292d6e8",
+   "source": "existing local cleaned seal photo, white margins trimmed; hash computed v178 ws3 with bicubic replication of app.js canvas algorithm (trim validated on 252 cleaned images: median distance to same-body template 43->17); picker-only candidate retrieval, no verdict change"
+  },
+  {
+   "id": "jfst-trim-v178",
+   "name": "JFST",
+   "status": "HEBREW_TEMPLATE",
+   "image": "symbols/cleaned/jfst.jpg",
+   "phash": "af86f864a0c9971b",
+   "dhash": "70dc962333aacc70",
+   "source": "existing local cleaned seal photo, white margins trimmed; hash computed v178 ws3 with bicubic replication of app.js canvas algorithm (trim validated on 252 cleaned images: median distance to same-body template 43->17); picker-only candidate retrieval, no verdict change"
+  },
+  {
+   "id": "k-hal-chizuk-hadas-of-flatbush-trim-v178",
+   "name": "Rabbi Yisroel Gornish",
+   "status": "HEBREW_TEMPLATE",
+   "image": "symbols/cleaned/k-hal-chizuk-hadas-of-flatbush.jpg",
+   "phash": "eb6d7c30e1978582",
+   "dhash": "78ca8d2c2c8ed670",
+   "source": "existing local cleaned seal photo, white margins trimmed; hash computed v178 ws3 with bicubic replication of app.js canvas algorithm (trim validated on 252 cleaned images: median distance to same-body template 43->17); picker-only candidate retrieval, no verdict change"
+  },
+  {
+   "id": "kashrus-information-service-of-boro-park-trim-v178",
+   "name": "Kashrus Information Service of Boro Park",
+   "status": "HEBREW_TEMPLATE",
+   "image": "symbols/cleaned/kashrus-information-service-of-boro-park.jpg",
+   "phash": "ae8a31d48a69b5d6",
+   "dhash": "b696d59492d194a2",
+   "source": "existing local cleaned seal photo, white margins trimmed; hash computed v178 ws3 with bicubic replication of app.js canvas algorithm (trim validated on 252 cleaned images: median distance to same-body template 43->17); picker-only candidate retrieval, no verdict change"
+  },
+  {
+   "id": "kehilat-zion-trim-v178",
+   "name": "Kehilat Zion",
+   "status": "HEBREW_TEMPLATE",
+   "image": "symbols/cleaned/kehilat-zion.jpg",
+   "phash": "af99b8226137969a",
+   "dhash": "f0cc86b6b2b2d4f0",
+   "source": "existing local cleaned seal photo, white margins trimmed; hash computed v178 ws3 with bicubic replication of app.js canvas algorithm (trim validated on 252 cleaned images: median distance to same-body template 43->17); picker-only candidate retrieval, no verdict change"
+  },
+  {
+   "id": "kic-trim-v178",
+   "name": "KIC",
+   "status": "HEBREW_TEMPLATE",
+   "image": "symbols/cleaned/kic.jpg",
+   "phash": "bf575850ab2bd428",
+   "dhash": "a6d4999899d9d4e4",
+   "source": "existing local cleaned seal photo, white margins trimmed; hash computed v178 ws3 with bicubic replication of app.js canvas algorithm (trim validated on 252 cleaned images: median distance to same-body template 43->17); picker-only candidate retrieval, no verdict change"
+  },
+  {
+   "id": "kosher-certification-service-trim-v178",
+   "name": "Kosher Certification Service",
+   "status": "HEBREW_TEMPLATE",
+   "image": "symbols/cleaned/kosher-certification-service.jpg",
+   "phash": "afc2f80de11da712",
+   "dhash": "72ce9ab0b099c670",
+   "source": "existing local cleaned seal photo, white margins trimmed; hash computed v178 ws3 with bicubic replication of app.js canvas algorithm (trim validated on 252 cleaned images: median distance to same-body template 43->17); picker-only candidate retrieval, no verdict change"
+  },
+  {
+   "id": "merkaz-hatorah-kashrus-trim-v178",
+   "name": "Merkaz Hatorah Kashrus",
+   "status": "HEBREW_TEMPLATE",
+   "image": "symbols/cleaned/merkaz-hatorah-kashrus.jpg",
+   "phash": "fe96a85ab6eca021",
+   "dhash": "d4debab3b396ece0",
+   "source": "existing local cleaned seal photo, white margins trimmed; hash computed v178 ws3 with bicubic replication of app.js canvas algorithm (trim validated on 252 cleaned images: median distance to same-body template 43->17); picker-only candidate retrieval, no verdict change"
+  },
+  {
+   "id": "michigan-kosher-supervisors-trim-v178",
+   "name": "Michigan Kosher Supervisors",
+   "status": "HEBREW_TEMPLATE",
+   "image": "symbols/cleaned/michigan-kosher-supervisors.jpg",
+   "phash": "bac5c532d2cf301d",
+   "dhash": "60e8889ae3e2d0e0",
+   "source": "existing local cleaned seal photo, white margins trimmed; hash computed v178 ws3 with bicubic replication of app.js canvas algorithm (trim validated on 252 cleaned images: median distance to same-body template 43->17); picker-only candidate retrieval, no verdict change"
+  },
+  {
+   "id": "orthodox-union-trim-v178",
+   "name": "Orthodox Union",
+   "status": "HEBREW_TEMPLATE",
+   "image": "symbols/cleaned/orthodox-union.jpg",
+   "phash": "a9d9be26f0338398",
+   "dhash": "70ccaa2b2baad470",
+   "source": "existing local cleaned seal photo, white margins trimmed; hash computed v178 ws3 with bicubic replication of app.js canvas algorithm (trim validated on 252 cleaned images: median distance to same-body template 43->17); picker-only candidate retrieval, no verdict change"
+  },
+  {
+   "id": "rabbi-aharon-simkin-young-israel-of-northridge-trim-v178",
+   "name": "Rabbi Aharon Simkin - Young Israel of Northridge",
+   "status": "HEBREW_TEMPLATE",
+   "image": "symbols/cleaned/rabbi-aharon-simkin-young-israel-of-northridge.jpg",
+   "phash": "bed23900e48fc7ca",
+   "dhash": "70c68e1b3b8a8ee8",
+   "source": "existing local cleaned seal photo, white margins trimmed; hash computed v178 ws3 with bicubic replication of app.js canvas algorithm (trim validated on 252 cleaned images: median distance to same-body template 43->17); picker-only candidate retrieval, no verdict change"
+  },
+  {
+   "id": "rabbi-baruch-poupko-trim-v178",
+   "name": "Rabbi Baruch Poupko",
+   "status": "HEBREW_TEMPLATE",
+   "image": "symbols/cleaned/rabbi-baruch-poupko.jpg",
+   "phash": "b3d8cdc392c1e625",
+   "dhash": "666aeaf2b2a02898",
+   "source": "existing local cleaned seal photo, white margins trimmed; hash computed v178 ws3 with bicubic replication of app.js canvas algorithm (trim validated on 252 cleaned images: median distance to same-body template 43->17); picker-only candidate retrieval, no verdict change"
+  },
+  {
+   "id": "rabbi-nussen-naftali-horowitz-trim-v178",
+   "name": "Rabbi Nussen Naftali Horowitz",
+   "status": "HEBREW_TEMPLATE",
+   "image": "symbols/cleaned/rabbi-nussen-naftali-horowitz.jpg",
+   "phash": "eab2ec39a58686ca",
+   "dhash": "f0c692b26486dcf8",
+   "source": "existing local cleaned seal photo, white margins trimmed; hash computed v178 ws3 with bicubic replication of app.js canvas algorithm (trim validated on 252 cleaned images: median distance to same-body template 43->17); picker-only candidate retrieval, no verdict change"
+  },
+  {
+   "id": "rabbi-shlomo-zvi-stern-debrecener-rav-trim-v178",
+   "name": "Rabbi Shlomo Zvi Stern (Debrecener Rav)",
+   "status": "HEBREW_TEMPLATE",
+   "image": "symbols/cleaned/rabbi-shlomo-zvi-stern-debrecener-rav.jpg",
+   "phash": "ab41a423d437c7dc",
+   "dhash": "30240c050e24a0d8",
+   "source": "existing local cleaned seal photo, white margins trimmed; hash computed v178 ws3 with bicubic replication of app.js canvas algorithm (trim validated on 252 cleaned images: median distance to same-body template 43->17); picker-only candidate retrieval, no verdict change"
+  },
+  {
+   "id": "rabbi-yitzchok-stein-trim-v178",
+   "name": "Rabbi Yitzchok Stein",
+   "status": "HEBREW_TEMPLATE",
+   "image": "symbols/cleaned/rabbi-yitzchok-stein.jpg",
+   "phash": "ab787c83e1d38586",
+   "dhash": "f0ccbae8b2238ef8",
+   "source": "existing local cleaned seal photo, white margins trimmed; hash computed v178 ws3 with bicubic replication of app.js canvas algorithm (trim validated on 252 cleaned images: median distance to same-body template 43->17); picker-only candidate retrieval, no verdict change"
+  },
+  {
+   "id": "united-mehadrin-kosher-trim-v178",
+   "name": "United Mehadrin Kosher",
+   "status": "HEBREW_TEMPLATE",
+   "image": "symbols/cleaned/united-mehadrin-kosher.jpg",
+   "phash": "ee0ced99b0c8c792",
+   "dhash": "ccc8baabb2aacef8",
+   "source": "existing local cleaned seal photo, white margins trimmed; hash computed v178 ws3 with bicubic replication of app.js canvas algorithm (trim validated on 252 cleaned images: median distance to same-body template 43->17); picker-only candidate retrieval, no verdict change"
+  },
+  {
+   "id": "vaad-hakashrus-of-five-towns-and-far-rockaway-trim-v178",
+   "name": "Vaad Hakashrus of Five Towns and Far Rockaway",
+   "status": "HEBREW_TEMPLATE",
+   "image": "symbols/cleaned/vaad-hakashrus-of-five-towns-and-far-rockaway.jpg",
+   "phash": "ba1181c0deafa537",
+   "dhash": "6e6ae9d49ae8a0f2",
+   "source": "existing local cleaned seal photo, white margins trimmed; hash computed v178 ws3 with bicubic replication of app.js canvas algorithm (trim validated on 252 cleaned images: median distance to same-body template 43->17); picker-only candidate retrieval, no verdict change"
+  },
+  {
+   "id": "vaad-hakashrut-of-luzerne-county-trim-v178",
+   "name": "Vaad Hakashrut of Luzerne County",
+   "status": "HEBREW_TEMPLATE",
+   "image": "symbols/cleaned/vaad-hakashrut-of-luzerne-county.jpg",
+   "phash": "deca2f2d91d2b0a4",
+   "dhash": "94945322a5ac8aca",
+   "source": "existing local cleaned seal photo, white margins trimmed; hash computed v178 ws3 with bicubic replication of app.js canvas algorithm (trim validated on 252 cleaned images: median distance to same-body template 43->17); picker-only candidate retrieval, no verdict change"
+  },
+  {
+   "id": "triangle-k-photo-v179-1-template",
+   "name": "Triangle K",
+   "status": "HEBREW_TEMPLATE",
+   "image": "symbols/variants/triangle-k-photo-v179-1.jpg",
+   "phash": "953561867ec84e7a",
+   "dhash": "1121070f931b1850",
+   "source": "existing-photo-crop-v179-wsb",
+   "provenance": "existing labeled photo training/2026-12-16-1cd71d01 (Trader Joe prunes, Triangle K)"
+  },
+  {
+   "id": "triangle-k-photo-v179-2-template",
+   "name": "Triangle K",
+   "status": "HEBREW_TEMPLATE",
+   "image": "symbols/variants/triangle-k-photo-v179-2.jpg",
+   "phash": "ec831ce21bec3b92",
+   "dhash": "69606878f67ad9d9",
+   "source": "existing-photo-crop-v179-wsb",
+   "provenance": "existing labeled photo tests/cases/small-corner-08 (Sunsweet prunes, Triangle K-P)"
+  },
+  {
+   "id": "k-in-peru-outline-photo-v179-template",
+   "name": "K in Peru outline (Benhamu)",
+   "status": "HEBREW_TEMPLATE",
+   "image": "symbols/variants/k-in-peru-outline-photo-v179.jpg",
+   "phash": "b3afccd033378c48",
+   "dhash": "10f08eb162231246",
+   "source": "existing-photo-crop-v179-wsb",
+   "provenance": "existing labeled photo training/2026-12-17-cb821ab1 (Napoleon artichokes, Peru-outline K)"
+  },
+  {
+   "id": "bdk-brazil-photo-v179-template",
+   "name": "BDK (Brazil)",
+   "status": "HEBREW_TEMPLATE",
+   "image": "symbols/variants/bdk-brazil-photo-v179.jpg",
+   "phash": "852b2b3c7674cab4",
+   "dhash": "d925556b594d6969",
+   "source": "existing-photo-crop-v179-wsb",
+   "provenance": "existing labeled photo training/2026-12-16-b43ab7a5 (acai sorbet, BDK Kosher Pareve)"
+  },
+  {
+   "id": "ksa-photo-v179-template",
+   "name": "Kosher Supervision of America",
+   "status": "HEBREW_TEMPLATE",
+   "image": "symbols/variants/ksa-photo-v179.jpg",
+   "phash": "92b62b5b2d4d9274",
+   "dhash": "04622b2b43272dd8",
+   "source": "existing-photo-crop-v179-wsb",
+   "provenance": "existing labeled photo source/media/IMG-20251031-WA0055 (La Brea pretzel buns, boxed KSA)"
+  },
+  {
+   "id": "tk-kosher-photo-v179-template",
+   "name": "Truly Kosher Certification - TK Kosher",
+   "status": "HEBREW_TEMPLATE",
+   "image": "symbols/variants/tk-kosher-photo-v179.jpg",
+   "phash": "aae16033e54966de",
+   "dhash": "7c7e5e44d6864eca",
+   "source": "existing-photo-crop-v179-wsb",
+   "provenance": "existing labeled photo source/media/IMG-20260914-WA0077 (sourdough round, boxed TK)"
+  }
+ ]
+}
