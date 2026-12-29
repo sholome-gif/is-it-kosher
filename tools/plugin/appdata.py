@@ -63,6 +63,19 @@ def rows():
     return out
 
 
+def repeats():
+    """{id: the id of the entry it repeats} for every agency that the data lists more than once."""
+    every, out = rows(), {}
+    for _, key, row in every:
+        if row.get("sameSealAs"):
+            first = [k for _, k, r in every if not r.get("sameSealAs") and row["sameSealAs"] in (r.get("name") or r["symbol"], r.get("agency"))]
+            if len(first) != 1:
+                raise SystemExit("agencies.json: sameSealAs of %s must name one entry that is no repeat itself, and %r names %d"
+                                 % (key, row["sameSealAs"], len(first)))
+            out[key] = first[0]
+    return out
+
+
 def pictures(row):
     """The row's seal pictures that ship with the app, best first. (Its one .svg is a drawing; a photo follows it.)"""
     listed = [row.get("symbolImage"), row.get("referenceImage"), *(row.get("symbolImages") or []),

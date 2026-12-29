@@ -70,7 +70,7 @@ def sheet(cat, codes, out, name, numbered, titles=()):
         font = ImageFont.load_default()
     for i, code in enumerate(codes):
         x, y = i % wide * cell, i // wide * (cell + label)
-        with Image.open(cat.folder / "seals" / (code + ".webp")) as im:
+        with Image.open(cat.picture(code)) as im:
             im = im.convert("RGB")
             grow = min((cell - 24) / im.width, (cell - 24) / im.height)
             im = im.resize((max(1, round(im.width * grow)), max(1, round(im.height * grow))), Image.LANCZOS)

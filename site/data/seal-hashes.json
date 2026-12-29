@@ -1237,7 +1237,7 @@
   },
   {
    "id": "rabbinat-hamburg-hamburg-germany-rabbi-dov-levy-barsilay-per",
-   "name": "SHK",
+   "name": "Rabbinat Hamburg",
    "status": "RECOGNIZED_UNKNOWN",
    "phash": "f41cd64c4de73493",
    "dhash": "d896694d4d69b2d0"
@@ -3649,7 +3649,7 @@
   },
   {
    "id": "cleaned-175_r-mordechai-kaplinsky__d36986be",
-   "name": "Rabbi Benjamin Kaplinsky",
+   "name": "Rabbi Mordechai Kaplinsky",
    "status": "HEBREW_TEMPLATE",
    "phash": "80ab483b1f3ad73a",
    "dhash": "2e2840000040680f",
@@ -4333,7 +4333,7 @@
   },
   {
    "id": "cleaned-251_vaad-ha-ir-of-winnepeg__5187387d",
-   "name": "WK",
+   "name": "Vaad Ha'ir of Winnepeg",
    "status": "HEBREW_TEMPLATE",
    "phash": "af29fa522d6c242b",
    "dhash": "986a4949a9ab8ac4",
@@ -4621,7 +4621,7 @@
   },
   {
    "id": "cleaned-283_vaad-harabonim-lemeshmeret-hakashruth__3a069ed0",
-   "name": "CupK (Cup-K)",
+   "name": "Vaad Harabonim Lemeshmeret Hakashruth",
    "status": "HEBREW_TEMPLATE",
    "phash": "b5641ea5609bc17d",
    "dhash": "13a92b696969878f",
@@ -4666,7 +4666,7 @@
   },
   {
    "id": "cleaned-288_vaad-ho-ir-of-columbus__3ff74258",
-   "name": "Buckeye Kosher",
+   "name": "Vaad Hoeir of Columbus",
    "status": "HEBREW_TEMPLATE",
    "phash": "adc9d01b3606dcea",
    "dhash": "040c18a8a8aa3273",
@@ -4887,8 +4887,8 @@
    "name": "Machon L'Kashrus Rabbi Unger",
    "status": "UNKNOWN_CHECK",
    "image": "symbols/machon-ungar-new-square-cor-card.jpg",
-   "phash": "fa7a5e858169989c",
-   "dhash": "c6d2d2643878d9d1",
+   "phash": "fa5aa15896699867",
+   "dhash": "66d6d4d4d26e6470",
    "source": "existing local seal photo; hash computed v177 ws4 with bicubic replication of app.js canvas algorithm (70/97 image-backed templates reproduce exactly); candidate retrieval only, no verdict change"
   },
   {

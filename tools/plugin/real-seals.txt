@@ -1,5 +1,6 @@
 # How seals are really printed: each line is read off the pictures bundled for that agency, at full size. Wording
-# that cannot be read there is left out. harvest.py asks the app about each one; build_data.py makes real-seals.json.
+# that cannot be read there is left out. The Hamburg seal is read off the
+# picture its entry links to. harvest.py asks the app about each one and makes real-seals.json.
 #
 # agency id | letters | outline (star5, star6 with the points) | English wording | Hebrew wording | mark
 orthodox-union | U | circle
@@ -308,3 +309,4 @@ prague-rabbinate | | circle | ZIDOVSKA OBEC V PRAZE RABINAT | רבנות ק״ק 
 badatz-she-eris-yisroel | | other | | בהשגחת בד״ץ שארית ישראל מיסודו של הגרח״ש קרליץ זצוק״ל
 badatz-beit-yosef | | other | | בהשגחת בד״צ בית יוסף בנשיאות מרן הראש״ל הגאון רבי עובדיה יוסף שליט״א | crown
 badatz-chug-chatam-sofer-petach-tikva | | other | | למהדרין מן המהדרין בהשגחת הבד״ץ חוג חתם סופר פתח תקוה הכשרות בפיקוח הרב
+rabbinat-hamburg | HK | double-circle | UNDER THE SUPERVISION OF THE RABBINATE HAMBURG | בהשגחת הרב דב לוי ברזילי - ראב״ד דק״ק המבורג כשר | star

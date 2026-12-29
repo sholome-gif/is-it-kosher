@@ -64,11 +64,33 @@ def plain(items, q):
     return [x[3] for x in scored]
 
 
+def is_fresh(produce_items, q):
+    """Is this the name of a fresh fruit or vegetable, and nothing more?"""
+    said = [w for w in norm(q).split() if w not in _PLAIN_SKIP | {"fresh", "raw", "whole", "organic"}]
+    if "mints" in said:                                         # candy
+        return False
+    # A name such as "Butter / Boston / Bibb lettuce" is no name of butter; the names of each kind stand beside it.
+    names = [_words(n) for i in produce_items if not _NOT_FRESH.match(i["name"])
+             for n in [*([] if "/" in i["name"] else [re.sub(r"\([^)]*\)", " ", i["name"])]), *i["aka"]]]
+    return any(words and _words(" ".join(words)) in names for words in (said, [w for w in said if w not in _COLORS]))
+
+
+_COLORS = set("green red yellow orange purple".split())
+_NOT_FRESH = re.compile("dry|dates|rice|quinoa|barley|flour|raisins|nuts|frozen|canned|pre-washed", re.I)
+
+
 def is_about(item, q):
     """Is this item the food that was asked about, and not one that only mentions it in its conditions?"""
     own = norm(item["name"]) + " " + norm(item.get("keywords")) + " " + norm(item["category"])
     return any(_hit(w, own) for w in norm(q).split(" ") if len(w) > 1 and w not in _PLAIN_SKIP | _QUALIFIERS) or bool(
         set(norm(q).split(" ")) & _QUALIFIERS)
+
+
+def covers_all(item, q):
+    """Does this item's own name or key words hold every word that was asked?"""
+    own = norm(item["name"]) + " " + norm(item.get("keywords"))
+    skip = _PLAIN_SKIP | _QUALIFIERS | {"whole", "organic"} | ({"black"} if "coffee" in own else set())
+    return all(_hit(w, own) for w in norm(q).split(" ") if len(w) > 1 and w not in skip)
 
 
 def same_food(item, q):
@@ -97,9 +119,14 @@ _PRODUCE_SKIP = set("the a an fresh how to check for bugs insects kosher is do i
 
 
 def produce(items, q):
+    q = re.sub(r"\b(beet|collard|mustard|turnip)s? (?:leaf|leaves|tops)\b", r"\1 greens", norm(q))
+    colors = {w for w in q.split() if w in _COLORS}             # not "greens"
     qw = [w for w in _words(q) if w not in _PRODUCE_SKIP]
     if not qw:
         return []
+    names = [_words(n) for it in items for n in [it["name"]] + it["aka"]]
+    if colors and not any(len(n) > 1 and set(n) & colors and set(n) <= set(qw) for n in names) and any(w in n for w in set(qw) - colors for n in names):
+        qw = [w for w in qw if w not in colors]                 # "green apples" are apples, and no green cabbage
     qn = " ".join(qw)
     if qn == "berry":
         return sorted((i for i in items if any(w.endswith("berry") for w in _words(i["name"]))),
@@ -114,7 +141,7 @@ def produce(items, q):
             best_hit = max(best_hit, hit)
             if nn == qn:
                 best = max(best, 100)
-            elif nn.startswith(qn) or qn.startswith(nn):
+            elif nn.startswith(qn) or re.match(re.escape(nn) + "s*(?: |$)", qn):      # lemongrass is no lemon
                 best = max(best, 70)
             elif hit:
                 best = max(best, 30 + 10 * hit - abs(len(nw) - len(qw)))
@@ -337,6 +364,8 @@ def not_food(items, product, kind=""):
 
 _CODE = re.compile(r"\b(?:INS[\s-]?|E[\s-]?)(\d{3,4})([A-F])?\b", re.A)
 _BARE = re.compile(r"\b(\d{3,4})([A-F])?\b", re.A)
+_IN_LIST = re.compile(r"(?:\b(?:INS|E)[\s-]*)?(?<!\d)(\d{3,4})([A-F])?\b", re.A)
+_CODE_LIST = re.compile(r"(?:(?:\b(?:INS|E)[\s-]*)?\d{3,4}[A-F]?\b(?:[\s,;/+&()-]|\bAND\b)*)+", re.A)
 _FDC = re.compile(r"\bF?D\s*(?:&|and)\s*C\b", re.I | re.A)  # synthetic dyes; none is in the guide
 
 
@@ -347,7 +376,9 @@ def e_code(q):
     return "E" + m[1] + (m[2] or "").lower() if m else ""
 
 
-def _codes_in(raw):
+def codes(raw):
+    if _CODE_LIST.fullmatch(raw.upper()):                       # "E120, 471": the E is said once for the whole list
+        return ["E" + m[1] + (m[2] or "") for m in _IN_LIST.finditer(raw.upper())]
     hits = [m[0] for m in _CODE.finditer(raw.upper())]
     if not hits and re.fullmatch(r"[\dA-Fa-f\s,;/+&()-]+", raw, re.A) and re.search(r"\d{3,4}", raw):
         hits = [m[0] for m in _BARE.finditer(raw.upper())]
@@ -358,7 +389,9 @@ def e_numbers(items, q):
     raw = str(q or "").strip()
     if not raw:
         return []
-    hits = _codes_in(raw)
+    hits = codes(raw)
+    if len(hits) > 1 and _CODE_LIST.fullmatch(raw.upper()):
+        return list({i["code"]: i for h in hits for i in e_numbers(items, h)}.values())
     if hits:
         rest = raw.upper()
         for h in hits:
@@ -390,7 +423,7 @@ def e_numbers(items, q):
 
 def e_missing(items, q):
     """Codes that were asked about but are not in the guide. That is not a ruling either way."""
-    return [c for c in dict.fromkeys(e_code(h) for h in _codes_in(str(q or "").strip()))
+    return [c for c in dict.fromkeys(e_code(h) for h in codes(str(q or "").strip()))
             if c and not e_numbers(items, c)]
 
 
@@ -401,16 +434,25 @@ def _company(v):
     return " " + re.sub(r"[^a-z0-9]+", " ", v).strip() + " "
 
 
+def _one(v):
+    """The same with every word in the singular: pitas, pastries and cookies are what the list calls pita, pastry and cookie."""
+    return " " + " ".join(re.sub("ie$", "y", re.sub("(?<!s)s$", "", w)) for w in _company(v).split()) + " "
+
+
 def pas_yisroel(companies, product, maker="", label=""):
     """What the Kof-K list says about this product. Only for a package that carries the Kof-K seal."""
-    hay, prod = _company(" ".join(x for x in (product, maker, label) if x)), _company(product)
-    hit = next((c for c in companies if any(_company(a) in hay for a in [c["company"]] + (c.get("aliases") or []))), None)
+    prod, one = _company(product), _one(product)
+    of = lambda said: next((c for c in companies if any(_company(a) in _company(said) for a in [c["company"]] + (c.get("aliases") or []))), None)
+    # "H&S" and "Schmidt" as the maker of a bakery item are H&S Bakery and Schmidt Baking.
+    short = lambda c: re.sub(" (?:bakery|baking) $", " ", _company(c["company"]))
+    hit = (maker and (of(maker) or next((c for c in companies if short(c) not in (_company(c["company"]), " orthodox ")
+                                         and _company(maker).startswith(short(c))), None))) or of(" ".join(x for x in (product, maker, label) if x))
     if not hit:
         return ""
     src, name, rule = "Kof-K Pas Yisroel list (kof-k.org/pas-yisroel-list, retrieved Dec 20, 2026)", hit["company"], hit["rule"]
 
     def has(words):
-        return any(_company(w) in prod for w in words or [])
+        return any(_one(w) in one for w in words or [])
 
     if rule == "lot-code":
         return (f'Pas Yisroel: only when "{hit["lotCode"]}" appears in the lot code — {name}, per the {src}; check the lot '
@@ -418,12 +460,13 @@ def pas_yisroel(companies, product, maker="", label=""):
     if rule == "select-items":
         return f"Pas Yisroel: select items only — {name}; contact the Kof-K office to confirm this item ({src})"
     if rule == "bread-rolls-only":
+        prod, one = re.sub(" english muffins? ", " ", prod), one.replace(" english muffin ", " ")      # no sweet muffin
         if has(hit.get("notCertified")):
             return (f"Pas Yisroel: not covered — {name} pastry/sweet goods are NOT certified Kosher by the Kof-K per the "
                     f"{src}; check this package carefully")
         if has(hit.get("notPas")):
             return f"NOT pas Yisroel — {name} bagels are certified Kosher but are not Pas Yisroel per the {src}"
-        if re.search(r"\b(bread|rolls?|buns?|loaf|loaves|challah)\b", prod):
+        if re.search(r"\b(breads?|rolls?|buns?|loaf|loaves|challahs?|challot|challos)\b", prod):
             return f"Pas Yisroel ({src}: {name} — bread and rolls only)"
         return (f"Pas Yisroel: not stated — {name} is listed for bread and rolls only ({src}); check if this product is in "
                 "that scope")

@@ -60,6 +60,20 @@ def ours(q):
     return foods.pas_yisroel(PAS, t, q["maker"])
 
 
+def known(q, app, own):
+    """What the plugin answers and the app does not: each number of a list such as "E120, 471", and "muffins" where the list says "muffin".
+    In produce it leaves out items that share only letters or a color with the question: "peach" is no pea, a green apple no cabbage."""
+    if q["kind"] == "produce" and set(own) < set(app):
+        words = set(foods._words(q["text"])) - foods._COLORS
+        colors = set(foods.norm(q["text"]).split()) & foods._COLORS
+        shared = [i["id"] for i in L["produce"]["items"] if words & {w for n in [i["name"]] + i["aka"] for w in foods._words(n)}]
+        return not (set(app) - set(own)) & set(shared) and (bool(colors) or own == [x for x in app if x in own])
+    if q["kind"] == "pas":
+        return "muffins" in q["text"] and "english" not in q["text"] and own.startswith("Pas Yisroel: not covered") and own == foods.pas_yisroel(
+            PAS, q["text"].replace("muffins", "muffin"), q["maker"])
+    return q["kind"] == "enumber" and len(foods.codes(q["text"])) > 1 and all(set(a) <= set(b) for a, b in zip(app, own))
+
+
 def main():
     qs = [q for q in questions() if q["text"].strip()]
     with tempfile.TemporaryDirectory() as tmp:
@@ -67,7 +81,7 @@ def main():
         a.write_text("\n".join(json.dumps(q, ensure_ascii=False) for q in qs), "utf-8")
         subprocess.run(["node", str(HERE / "foods_app.mjs"), str(a), str(b)], check=True)
         app = [json.loads(x) for x in b.read_text("utf-8").splitlines()]
-    bad = [(q, x, m) for q, x in zip(qs, app) if (m := ours(q)) != x]
+    bad = [(q, x, m) for q, x in zip(qs, app) if (m := ours(q)) != x and not known(q, x, m)]
     count = {k: sum(q["kind"] == k for q in qs) for k in ("plain", "produce", "enumber", "pas")}
     print("%d questions %s, %d different, %d with an answer" % (len(qs), count, len(bad), sum(x not in ([], "", [[], []]) for x in app)))
     for q, x, m in bad[:8]:

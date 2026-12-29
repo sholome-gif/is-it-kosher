@@ -1,6 +1,8 @@
 """The bundled agencies, and finding which of them a seal reading could be."""
+import base64
 import json
 import re
+import tempfile
 import unicodedata
 from pathlib import Path
 
@@ -18,11 +20,53 @@ SAME_AS_SHAPE = {"heart": "heart", "scroll": "scroll", "globe": "globe", "star":
                  "wax-edge": "rosette"}
 
 
+# Product-status wording is not part of a seal.
+STATUS_WORDS = [re.compile(p, re.I) for p in (
+    r"\b(?:non|not|no)[\s-]+(?:dairy|meat|pareve|parve|parev|kitniyot)\b", r"\b(?:dairy|meat|kitniyot)[\s-]*free\b",
+    r"\b(?:except|excluding)\s+(?:for\s+|on\s+)?(?:passover|pesach)\b", r"\bלא\s+(?:חלבי|בשרי|פרווה|מכיל\s+קטניות)",
+    r"(?:חוץ\s+מ|למעט\s+)פסח", r"ללא\s+(?:חשש\s+)?קטניות",
+    r"not\s+(?:kosher\s+)?for\s+(?:passover|pesach)", r"kosher\s+for\s+(?:passover|pesach)", r"kosher\s+l'?pesach",
+    r"\bfor\s+(?:passover|pesach)\b", r"\b(?:passover|pesach)\b", r"\bnot\s+mevushal\b", r"\bmevushal\b",
+    r"\b(?:cholov|chalav|chalev)\s+(?:yisroel|yisrael)\b", r"\b(?:pas|pat)[\s-]+(?:yisroel|yisrael)\b",
+    r"\bbishul\s+(?:yisroel|yisrael)\b", r"\b(?:pareve|parve|parev)\b", r"\bdairy(?:\s+equipment)?\b",
+    r"\bglatt(?:\s+kosher)?\b", r"\bmeat\b", r"\bchometz\b", r"\bkitniyot\b", r"\byoshon\b",
+    r"לא\s+כולל\s+פסח", r"אינו\s+(?:כשר\s+)?לפסח", r"לא\s+כשר\s+לפסח", r"לא\s+לפסח", r"כשר\s+לפסח", "לפסח",
+    r"לא\s+מבושל", "מבושל", r"חלב\s+ישראל", r"פת\s+ישראל", r"בישול\s+ישראל", "חלבי", "בשרי", "פרווה", "חמץ",
+    r"מכיל\s+קטניות", r"לאוכלי\s+קטניות", "קטניות", "פארווע|פארעווע", "מילכיג", "פליישיג",
+    r"כשר\s+למהדרין", "למהדרין", r"כולל\s+פסח", r"לכל\s+ימות\s+השנה")]
+
+
+# Words beside a whole name that never say it is someone else's; and places whose letters are no agency's letters there.
+IDLE = re.compile("de|del|du|des|since|est|(?:19|20)[0-9][0-9]|usa?|תחת|ישראל|ה?תש[א-ת]{1,2}")
+PLACES = {"uk", "ny", "nj"}
+# The same as words["generic"], in Russian: kosher, mehadrin, pareve, dairy, meat, Passover, product, for.
+RUSSIAN = re.compile("(?:ка?ошер|кашер|мехадрин|пар[еэ]?в|молочн|мясн|песах|продукт|на$|для$)")
+
+
+def split_status(text):
+    """(the seal's own wording, product-status wording found in it)"""
+    text, found = re.sub("[\u0591-\u05c7]", "", str(text or "")), []
+    for rx in STATUS_WORDS:
+        text = rx.sub(lambda m: found.append(m[0].strip()) or " ", text)
+    words = text.split()
+    if len(words) > 1:
+        # "DE" is dairy equipment, but not in "Beth Din de Lyon".
+        last = lambda i: i == len(words) - 1 or norm(words[i + 1]) in PLAIN
+        keep = [w for i, w in enumerate(words) if not re.fullmatch("P|D|DP|D-P|M" + "|DE" * last(i), w, re.I)]
+        if keep:
+            found += [w.upper() for w in words if w not in keep]
+            words = keep
+    return " ".join(words).strip(" -–—,;:|/"), found
+
+
 def norm(s):
     s = "".join(c for c in unicodedata.normalize("NFKD", str(s or "").lower()) if not "\u0300" <= c <= "\u036f")
     s = re.sub("[\u0591-\u05c7]", "", s.replace("\u05be", " "))
     s = re.sub("[\"״׳'’`]", "", s)
-    return " ".join(re.sub("[^a-z0-9\u0590-\u05ff]+", " ", s).split())
+    return " ".join(re.sub("[^a-z0-9\u0590-\u05ff\u0400-\u04ff]+", " ", s).split())
+
+
+CITY_RABBINATE = re.compile(r"\bה?רבנות ה?(?:ראשית|מקומית)(?: ו?ה?מועצה ה?דתית)? (?!ל?ישראל\b)")
 
 
 def fold(t):
@@ -67,18 +111,16 @@ def outline(r):
 class Catalog:
     def __init__(self, folder=None):
         self.folder = Path(folder or Path(__file__).resolve().parents[2])
-        self._files = {}
+        self._files, self._unpacked = {}, None
         info, words = self.load("agencies"), self.load("words")
         self.info, self.sentences, self.caveats = info, words["sentences"], words["caveats"]
         self.agencies = {a["id"]: a for a in info["agencies"]}
         self.generic = set(words["generic"]) | set(words["genericHebrew"])
         self.lookalikes = self.load("lookalikes")
-        # Some seals are listed under two names. The first name answers for the seal.
-        self.same_seal = {a["id"]: a["same_seal"] for a in info["agencies"] if "same_seal" in a}
-        self.by_picture = {code: self.same_seal.get(a["id"], a["id"]) for a in info["agencies"] for code in a["pictures"]}
+        self.by_picture = {code: a["id"] for a in info["agencies"] for code in a["pictures"]}
         self.phrases, self.words_of, self.common, self.codes = {}, {}, [], {}
         for a in info["agencies"]:
-            key = self.same_seal.get(a["id"], a["id"])
+            key = a["id"]
             mine = self.words_of.setdefault(key, set())
             loose = a.get("loose", {})
             for name in a["names"] + list(loose):
@@ -87,18 +129,36 @@ class Catalog:
                 mine.update(telling)
                 if telling == [n] and 3 <= len(n) <= 5 and not HEBREW.search(n):
                     self.codes.setdefault(n, []).append(key)
-                folded = " ".join(fold(t) for t in n.split())
-                entry = (folded, key, frozenset(telling), tuple(self.same_seal.get(k, k) for k in loose[name]) if name in loose else None)
-                if telling and (" " in n or len(telling[0]) >= 6):
-                    self.phrases.setdefault(telling[0], []).append(entry)
-                elif n and re.search("[a-z]{2}|[\u05d0-\u05ea]{2}", n):
-                    self.common.append(entry)       # "Orthodox Union", "UMK": only common words, or only letters
+                doubt = tuple(loose[name]) if name in loose else None
+                short = norm(split_status(name)[0])     # a seal is read without its product wording: a hint, no more
+                for n, doubt in [(n, doubt)] + [(short, doubt or ())] * (short != n and " " in short):
+                    telling = self.telling(n)
+                    entry = (" ".join(fold(t) for t in n.split()), key, frozenset(telling), doubt)
+                    if telling and (" " in n or len(telling[0]) >= 6):
+                        self.phrases.setdefault(telling[0], []).append(entry)
+                    elif n and re.search("[a-z]{2}|[\u05d0-\u05ea]{2}", n):
+                        self.common.append(entry)       # "Orthodox Union", "UMK": only common words, or only letters
 
         self.seals, self.lettering, self._twins, self._lines = [], {}, {}, {}
         for s in self.load("real-seals"):
             words = self.wording(s)
             self.seals.append(dict(s, words=words, telling=set(self.telling(" ".join(norm(s[k]) for k in ("name", "hebrew"))))))
             self.lettering.setdefault(s["letters"], []).append(self.seals[-1])
+
+    def picture(self, code):
+        """Where a seal picture is on this disk. The .skill file holds them all in one file, so there each is first written to a new folder."""
+        path = self.folder / "seals" / (code + ".webp")
+        if path.is_file():
+            return path
+        self._unpacked = self._unpacked or Path(tempfile.mkdtemp(prefix="kosher-seals-"))
+        path = self._unpacked / (code + ".webp")
+        if not path.is_file():
+            path.write_bytes(base64.b64decode(self.load("seal-pictures")[code]))
+        return path
+
+    def looks(self, key):
+        """The pictures to hold against a photo: the agency's first three, and one of each other entry it is listed under."""
+        return self.agencies[key]["pictures"][:self.agencies[key].get("looks", 3)]
 
     @staticmethod
     def wording(r):
@@ -170,45 +230,34 @@ class Catalog:
         for x in self.load("lists"):
             yield dict(x, who=x.get("who") or {k: "" for k, a in self.agencies.items() if a["status"] in x["status"]})
 
-    def other_name(self, key):
-        """(the entry that speaks for this seal, its other names). Two rulings that disagree both stay in view."""
-        if self.agencies[key].get("disputed"):
-            return key, [self.agencies[self.agencies[key]["disputed"]]["name"]]
-        first = self.same_seal.get(key, key)
-        return first, [self.agencies[k]["name"] for k, f in self.same_seal.items() if f == first]
-
-    def status(self, key):
-        """The ruling on an agency's seal. Two names for one seal can carry rulings that disagree."""
-        return "conflicting" if self.agencies[key].get("disputed") else self.agencies[key]["status"]
-
     def lists_of(self, key):
         """The lists an agency is on, and those it is not on. Lists differ in weight, so each is named."""
-        on, off, keys = [], [], [k for k in (key, self.agencies[key].get("disputed")) if k]
+        on, off = [], []
         for x in self.load("lists"):
             if "status" in x:
-                on += [x["short"]] if x["id"] != "unknown" and any(self.agencies[k]["status"] in x["status"] for k in keys) else []
+                on += [x["short"]] if x["id"] != "unknown" and self.agencies[key]["status"] in x["status"] else []
             else:
-                scope = next((x["who"][k] for k in keys if k in x["who"]), None)
+                scope = x["who"].get(key)
                 (off if scope is None else on).append(x["short"] + (" (%s)" % scope if scope else ""))
         return {"on_lists": on, "not_on_lists": off}
 
     def recommended_by(self, key):
         """Who stands behind a "Recommended", in words, and the direct links to their lists.
         Membership is no approval, and an import list is named as what it is."""
-        by, imports, links = [], False, []
+        by, imports, links = [], [], []
         for x in self.load("lists"):
             if "who" not in x or key not in x["who"] or x["id"] == "ako":
                 continue
             if x["id"] == "group":
                 by.append("a ruling on record (there is no public list)")
             elif x["id"].startswith("chief"):
-                imports = True
+                imports.append(x["who"][key])
             else:
                 by.append(x["short"] + (" (%s)" % x["who"][key] if x["who"][key] else ""))
             link = x.get("links", {}).get(key) or x.get("link")
             if link and not x.get("link_gone"):
                 links.append({"list": x["short"], "link": link})
-        recognized = "recognized for import by the Chief Rabbinate of Israel"
+        recognized = "recognized for import by the Chief Rabbinate of Israel" + "".join(" (%s)" % s for s in imports[:1] if s)
         if by:
             text = "Recommended by: " + ", ".join(by) + "." + (" Also %s." % recognized if imports else "")
         elif imports:
@@ -221,11 +270,16 @@ class Catalog:
 
     def telling(self, normed):
         """The folded words that can tell one agency from another ("kosher" and "rabbi" cannot)."""
-        return [fold(t) for t in normed.split() if len(t) > 1 and t not in self.generic]
+        return [fold(t) for t in normed.split() if len(t) > 1 and t not in self.generic and not RUSSIAN.match(t)]
 
     def named(self, wording):
         """{agency id: (other agencies the wording may mean, is this name doubtful by itself)}. Exact names only."""
-        n = norm(wording)
+        found = self.named_in(norm(wording))
+        if set(found) <= {"rabbanut-local-rabbinate-israel"}:       # "the Chief Rabbinate, Haifa" is the rabbinate of Haifa
+            found = self.named_in(CITY_RABBINATE.sub("רבנות ", norm(wording))) or found
+        return found
+
+    def named_in(self, n):
         if n in ("חתם סופר", "chatam sofer", "chasam sofer"):
             return {}
         folded, telling_words = " %s " % " ".join(fold(t) for t in n.split()), self.telling(n)
@@ -233,17 +287,29 @@ class Catalog:
         hits = {h for t in words for h in self.phrases.get(t, ()) if " %s " % h[0] in folded}
         for h in self.common:                       # a short code counts only when it is all there is
             if folded.strip() == h[0] or (" " in h[0] and " %s " % h[0] in folded):
-                hits.add(h)
+                if h[2] or h[3] is None or not {w for w in words if not IDLE.fullmatch(w)} - self.words_of[h[1]]:
+                    hits.add(h)                     # "Beth Din" is short for one in Nice, but not in "London Beth Din"
         # A name inside another agency's longer printed name does not count.
         hits = [h for h in hits if not any(o[1] != h[1] and o[0] != h[0] and " %s " % h[0] in " %s " % o[0] for o in hits)]
+        # Always in the same order. Of two spellings alike, the one with a doubt, then the one with the fewest telling words.
+        hits.sort(key=lambda h: (-len(h[0]), h[3] is None, len(h[2]), h[1], sorted(h[2]), h[3] or ()))
         found = {}
         for key in dict.fromkeys(h[1] for h in hits):
-            _, _, telling, confused = max((h for h in hits if h[1] == key), key=lambda h: (len(h[0]), h[3] is not None))
-            others = list(confused or [])
-            if len(telling_words) != len(telling):  # more is printed than this name: it may be another agency's
+            mine = [h for h in hits if h[1] == key]
+            first = mine[0]
+            if first[3] == ():                      # only a hint: a whole name that says as much is better
+                first = next((h for h in mine if h[3] is None and h[2] >= first[2]), first)
+            name, _, telling, confused = first
+            alike = {w for h in mine if h[0] == name for w in h[2]}     # "Rabinate" is its own spelling of Rabbinate
+            others, more = list(confused or []), sorted(w for w in words - telling - alike if not IDLE.fullmatch(w))
+            if more:                                # more is printed than this name: it may be another agency's
                 others += [k for k, theirs in self.words_of.items() if k != key and telling and telling <= theirs]
-                others += [k for w in words - telling for k in self.codes.get(w, []) if k != key]
-            found[key] = (list(dict.fromkeys(others)), confused is not None)
+                codes = [w for w in more if w not in PLACES]
+                others += [k for w in codes for k in self.codes.get(w, []) if k != key]
+                letters = [w.upper() for w in codes if w not in self.words_of[key] and w.upper() in self.lookalikes]
+                others += [k for w in letters if key not in self.family(w) for k in self.family(w)]
+            weak = not telling or all(len(w) <= 2 for w in name.split())    # "Kosher Supervision", "K-IT"
+            found[key] = (list(dict.fromkeys(others)), confused is not None or bool(more) and weak)
         # "The Chief Rabbinate of Israel" beside a named badatz is its approval line, not the certifier.
         if len(found) > 1:
             found.pop("chief-rabbinate-of-israel", None)
@@ -290,8 +356,8 @@ class Catalog:
             base = code[:len(code) - len(end)] if code.endswith(end) else ""
             if end and len(base) < 2:
                 continue
-            real = {self.same_seal.get(r["id"], r["id"]) for r in self.load("real-seals") if r["letters"] == base}
-            said = {self.same_seal.get(k, k) for k, a in self.agencies.items() if any(
+            real = {r["id"] for r in self.load("real-seals") if r["letters"] == base}
+            said = {k for k, a in self.agencies.items() if any(
                 base in s.replace("-", "").replace(".", "") or base in s.upper().split() for s in [a["name"], *a["names"], a["card"].get("symbol", "")])}
             hits = [k for k in self.family(base) if k in real | said]
             if hits:

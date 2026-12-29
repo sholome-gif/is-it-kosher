@@ -2,7 +2,7 @@
 
 Give each list's own words, its source and its date. If a command finds nothing, say that the item is not on the list; that does not mean it is not kosher.
 
-- **`drink`**: put the brand in `--brand` and the rest of the name in `--version` (flavor, age, cask), as printed. Add `--type beer`, `wine` or `spirits` if known, `--symbol` for a symbol on the bottle, and `--passover` for Passover. Give `headline`, `say` and the source line. When the headline is a question or says that lists differ, show the rows and ask which one is on the bottle. `this_kind_of_drink` is general guidance; an exact row comes before it.
+- **`drink`**: put the brand in `--brand` and the rest of the name in `--version` (flavor, age, cask), as printed. A name typed in one piece works too. Add `--type beer`, `wine` or `spirits` if known, and `--passover` for Passover. Use `--symbol` only for a kosher symbol that is on the bottle: `--symbol OU`. Leave it out when there is none. Give `headline`, `say` and the source line. When the headline is a question or says that lists differ, show the rows and ask which one is on the bottle. `this_kind_of_drink` is general guidance; an exact row comes before it.
 - **`slurpee`**: the same, with the brand and flavor on the machine. Use `--sign` for a handwritten or generic sign. A list for Canada does not cover the United States.
 - **`plain`**: give the conditions together with the item. They are part of the answer.
 - **`produce`**: give the level (must check, or how much checking), then the steps in order. For produce from Israel, add the `israel` note.

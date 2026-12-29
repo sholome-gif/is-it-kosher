@@ -18,7 +18,7 @@ sys.path[:0] = [str(ROOT / "claude-plugin/skills/is-it-kosher/scripts"), str(ROO
 import appdata  # noqa: E402
 import harvest  # noqa: E402
 from kosherlib import seals  # noqa: E402
-from kosherlib.catalog import HEBREW, Catalog  # noqa: E402
+from kosherlib.catalog import HEBREW, Catalog, norm  # noqa: E402
 
 CAT = Catalog()
 SHAPES = ["none", "circle", "double-circle", "square", "box", "oval", "triangle", "star", "diamond", "hexagon", "shield",
@@ -50,7 +50,11 @@ CAT_SHAPES = {"none": "none", "circle": "circle-single-ring", "double-circle": "
 def readings(n, seed=5):
     rnd = random.Random(seed)
     rows = [dict(a, names=[*a["names"], *a.get("loose", {})] or [a["name"]]) for a in CAT.agencies.values()]
-    codes = list(CAT.lookalikes)
+    codes, called = list(CAT.lookalikes), collections.defaultdict(set)
+    for a in rows:
+        for name in [a["name"], *a["names"]]:
+            called[norm(name)].add(a["id"])
+    nobody_else = lambda words, a: called.get(norm(" ".join(words)), {a["id"]}) == {a["id"]}
     text = lambda s: {"hebrew": s} if HEBREW.search(s) else {"name": s}
     out = [dict(read(shape=rnd.choice(["circle", "other"]), **text(s)), truth=a["id"]) for a in rows for s in a["names"][:5]]
     letters_of = {}
@@ -58,7 +62,7 @@ def readings(n, seed=5):
         for b in CAT.family(code):
             letters_of.setdefault(b, []).append(code)
     for a in rows:                              # the right name around its own letters
-        for code in letters_of.get(CAT.same_seal.get(a["id"], a["id"]), [])[:2]:
+        for code in letters_of.get(a["id"], [])[:2]:
             out.append(dict(read(code, rnd.choice(SHAPES[:7]), 0, (), **text(a["names"][0])), truth=a["id"]))
     for r in out:
         if r["shape"] == "star":
@@ -73,30 +77,34 @@ def readings(n, seed=5):
             r.update(text(rnd.choice(FILLER)))
         elif how == 2:
             r.update(text(" ".join(said)))
-            if CAT.same_seal.get(a["id"], a["id"]) in CAT.family(r["letters"]):
+            if a["id"] in CAT.family(r["letters"]):
                 r["truth"] = a["id"]
         elif how == 3:                          # the name with one word missing
-            said.pop(rnd.randrange(len(said)))
+            gone = said.pop(rnd.randrange(len(said)))
             r.update(text(" ".join(said)), letters="")
+            if CAT.telling(norm(" ".join(said))) and not CAT.telling(norm(gone)) and nobody_else(said, a):
+                r["truth"] = a["id"]            # without "Vaad" it is still the same name
         elif how == 4:                          # one wrong letter
             i = rnd.randrange(len(said))
             w = said[i]
             j = rnd.randrange(len(w))
             said[i] = w[:j] + rnd.choice("אבגדהוזחט" if HEBREW.search(w) else "AEIORST") + w[j + 1:]
             r.update(text(" ".join(said)), letters="")
+            if nobody_else(said, a) and len(w) > 1:
+                r["truth"] = a["id"]
         elif how == 5:                          # the name with other wording around it
             around = rnd.choice(FILLER), rnd.choice(FILLER)
             whole = " ".join(said) in CAT.agencies[a["id"]]["names"] and not any(CAT.named(f) for f in around)
             r.update(text(" ".join([around[0]] + said + [around[1]])), letters="")
             if whole:                           # beside another rabbi's name it says nothing about whose seal it is
-                r["truth"] = a["id"]
+                r["truth"], r["wrapped"] = a["id"], True
         elif how == 6:                          # two names on one seal
             b = rnd.choice(rows)
             r.update(text(" ".join(said + b["names"][0].split())), letters="")
         out.append(r)
     for r in out:                               # "KA" is only letters, and "OU Kitniyot" is OU's seal with a product word
-        c = seals.clean(r)
-        if c["status"] or c["letters"] != r["letters"]:
+        c, wrapped = seals.clean(r), r.pop("wrapped", False)            # "kosher for Passover" beside a name changes nobody
+        if c["status"] and not wrapped or c["letters"] != r["letters"]:
             r.pop("truth", None)
     rnd.shuffle(out)
     return out[:max(n, 0)] if n < len(out) else out
@@ -104,21 +112,23 @@ def readings(n, seed=5):
 
 def main():
     asked = readings(int(sys.argv[1]) if len(sys.argv) > 1 else 9000, int(sys.argv[2]) if len(sys.argv) > 2 else 5)
-    ids = {ref: CAT.same_seal.get(key, key) for ref, key, _ in appdata.rows()}     # two names for one and the same seal
+    ids = {ref: key for ref, key, _ in appdata.rows()}
     app = harvest.ask([app_form(r) for r in asked])
     tally, bad, other, lost, wrong = collections.Counter(), [], [], [], {"plugin": [], "app": []}
     for r, theirs in zip(asked, app):
         mine = seals.compare_reads(CAT, seals.clean(r), seals.clean(r))
-        if "truth" in r:
-            r["truth"] = CAT.same_seal.get(r["truth"], r["truth"])
         cands = [(ids.get(c["ref"], c["ref"]), c["green"]) for c in theirs.get("cands", [])]
         app_sure = theirs["type"] in ("agency", "not") and len(cands) == 1
         agency = CAT.agencies[mine["ids"][0]] if mine["sure"] else {}       # without a picture, only its full name will do
-        green = mine["sure"] and CAT.status(mine["ids"][0]) in ("recommended", "limited") and bool(agency["pictures"] or mine.get("spelled"))
+        green = mine["sure"] and agency["status"] in ("recommended", "limited") and bool(agency["pictures"] or mine.get("spelled"))
         line = {"read": {k: v for k, v in r.items() if v}, "plugin": mine["ids"][:4], "app": [theirs["type"]] + [c[0] for c in cands[:4]]}
         # "כשר לפסח" is about the product: the app then also offers its separate "OU Kitniyot" entry, but it is OU's seal.
         same = {c[0] for c in cands} - {"ou-kitniyot"} == {"orthodox-union"} == {*mine["ids"]}
         only = {c[0] for c in cands} == {*mine["ids"]}                  # the app has no other either, but asks
+        # "כשר" and "Certified" name nobody: the app then asks, its first choice first, and the plugin holds the same agency's pictures
+        # against the photo.
+        c = seals.clean(r)
+        same = same or (r["name"] or r["hebrew"]) and not CAT.telling(norm(c["name"] + " " + c["hebrew"])) and cands and mine["ids"][:1] == [cands[0][0]]
         if green and mine["ids"][0] not in (app_sure and cands[0][0], r.get("truth")) and not same and not only:
             bad.append(line)
         if mine["sure"] and not green and not (app_sure and cands[0][0] == mine["ids"][0]):

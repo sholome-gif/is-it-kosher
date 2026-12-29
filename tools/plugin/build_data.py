@@ -13,12 +13,15 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
+sys.path[:0] = [str(Path(__file__).resolve().parents[2] / "claude-plugin/skills/is-it-kosher/scripts")]
 import appdata
 from extra_pictures import shrink
+from kosherlib.catalog import PLAIN, norm
 
 HERE = Path(__file__).resolve().parent
 SKILL = appdata.ROOT / "claude-plugin/skills/is-it-kosher"
@@ -78,35 +81,12 @@ def names(row):
     return [n for n in dict.fromkeys(out) if n and not remark.search(n) and not NO_NAME.fullmatch(n)]
 
 
-def one_answer_per_seal(agencies):
-    """A seal listed under two names gets one answer. Where the two rulings disagree, the answer says so, in the app's words."""
-    conflict = next(a["answer"]["picked"] for a in agencies.values() if a["status"] == "conflicting")
-    told = next(a["name"] for a in agencies.values() if a["status"] == "conflicting")
-    say = lambda name: {k: t.replace(told, name).replace("You picked this symbol. ", "") for k, t in conflict.items()}
-    for a in agencies.values():
-        if a["status"] == "conflicting":        # the app shows "Conflicting rulings" on its card but answers "Not recommended"
-            a["answer"]["found"] = say(a["name"])
-    again = {}
-    for first, second in json.loads((HERE / "same-seals.json").read_text("utf-8"))["pairs"]:
-        a, b = agencies[first], agencies[second]
-        again[second] = b["same_seal"] = first
-        if {a["status"], b["status"]} == {"recommended", "not-recommended"}:
-            a["disputed"], b["disputed"] = second, first
-            for x in (a, b):
-                x["answer"]["disputed"] = say(x["name"])
-        elif (a["status"], b["status"]) != ("recommended", "no-ruling"):
-            raise SystemExit("same-seals.json: %s is %s and %s is %s" % (first, a["status"], second, b["status"]))
-    return again
-
-
-def renamed(x, again):
-    """The same data with the first name of a seal wherever its second one stood."""
-    if isinstance(x, dict):
-        return {k: renamed(v, again) for k, v in x.items()}
-    if isinstance(x, list):
-        out = [renamed(v, again) for v in x]
-        return list(dict.fromkeys(out)) if all(isinstance(v, str) for v in out) else out
-    return again.get(x, x) if isinstance(x, str) else x
+def seal_pictures(key, row):
+    """[(code, file, how many come before it)] for the seals of one entry. The code stays the same when the entry is joined to another."""
+    pics = [str(appdata.SITE / p) for p in appdata.pictures(row)]
+    main = HERE / "extra-pictures" / (key + ".webp")        # the picture the app shows first, by a link
+    pics = [str(main)] * main.is_file() + pics
+    return [(hashlib.sha1(("%s %d" % (key, i)).encode()).hexdigest()[:6], src, i) for i, src in enumerate(pics[:4])]
 
 
 # The skill stands alone, so its texts do not speak of an app.
@@ -116,7 +96,14 @@ ALONE = [("in this app", "here"), ("paraphrased in app;", "paraphrased;")]
 DEAD_LINKS = {"Kansas City Vaad"}      # the page is gone (checked 2026-12-28), so the link is not offered to people
 
 
-def the_lists(app, ids):
+def names_it(list_id, ref, row):
+    """Whether the list itself has this entry, before it was joined to another one."""
+    flag = {"kosharot": "kosharotRecommended", "chief2026": "chiefRabbinateImport2026", "chief2017": "chiefRabbinateImport", "ako": "akoMember"}
+    return ref[0] == "a" if list_id == "crc" else row.get(flag[list_id]) is True if list_id in flag else any(
+        a["source"] == list_id for a in row.get("sourceApprovals") or [])
+
+
+def the_lists(app, rows, again):
     """Every list the app draws on: its own words about it, and who is on it. The rest follow from each agency's status."""
     words, seen = app["lists"]["words"], {x["organization"].split(" ")[0]: x for x in appdata.load("recommended-lists.json")}
     links = {"crc": appdata.load("agencies.json")["meta"]["sourceUrl"], "kosharot": "https://www.kosharot.co.il/",
@@ -125,12 +112,22 @@ def the_lists(app, ids):
                     "link": seen["AKO"]["url"]}
     short = {"crc": "cRc", "kosharot": "Kosharot", "group": "Rulings on record", "ako": "AKO members",
              "chief2026": "Chief Rabbinate of Israel import list, Aug 2026", "chief2017": "Chief Rabbinate of Israel import list, 2017"}
+    ids = {ref: key for ref, key, _ in rows}
     order = ["crc", "group", "kosharot", "COR", "Seattle Vaad", "KA Australia", "Kansas City Vaad", "Dallas Kosher", "chief2026", "chief2017", "ako"]
     who = {k: {ids[ref]: on[k] for ref, on in app["lists"]["on"].items() if k in on} for k in order}
     out = [dict(words[k], id=k, short=short.get(k, k), **({"link": links[k]} if k in links else {}), who=who[k]) for k in order if who[k]]
     # Kosharot keeps its lists on separate pages, so each agency has the page it is on.
-    pages = {ids[ref]: row["kosharotSourceUrl"] for ref, _, row in appdata.rows() if row.get("kosharotSourceUrl")}
+    pages = {}
+    for _, key, row in sorted(rows, key=lambda r: r[1] in again):
+        if row.get("kosharotSourceUrl"):
+            pages.setdefault(again.get(key, key), row["kosharotSourceUrl"])
+    # A list names an agency its own way. Where that is not the name we show, or the list has it twice, it says so.
+    called = {key: row.get("name") or row["symbol"] for _, key, row in rows}
     for x in out:
+        on_it = [key for ref, key, row in rows if names_it(x["id"], ref, row)]
+        for first in {again[key] for key in on_it if key in again}:
+            as_named = " and ".join(called[key] for key in sorted(on_it, key=lambda k: k != first) if again.get(key, key) == first)
+            x["who"][first] = "; ".join(filter(None, (x["who"][first], "as " + as_named)))
         if x["id"] == "kosharot":
             x["links"] = {key: pages[key] for key in x["who"] if key in pages}
         if x["id"] in DEAD_LINKS:
@@ -138,6 +135,35 @@ def the_lists(app, ids):
     for k, statuses in (("not-recommended", ["not-recommended", "conflicting"]), ("unknown", ["no-ruling"])):
         out.append(dict(words[k], id=k, short=words[k]["name"], status=statuses))
     return out
+
+
+def unidentified(rows, by_id):
+    """{id: [ids]} for each agency whose very same seal is also on record as a mark that nobody has identified."""
+    words = lambda s: set(norm("%s %s" % (s.get("printed", ""), s.get("hebrew", ""))).split()) - PLAIN
+    looks = {key: [s for s in row.get("printedSeals") or [] if len(s.get("letters", "")) > 1] for _, key, row in rows}
+    out = {}
+
+    def alike(mark, key):
+        theirs = [s for s in looks[key] if s["letters"] == mark["letters"]]
+        if not words(mark):                     # letters alone: only where the agency's own seal has no words either
+            return any(s["shape"] == mark["shape"] for s in theirs) and not any(map(words, theirs))
+        return any(words(s) == words(mark) for s in theirs) or bool(theirs) and any(
+            len(n.split()) > 1 and set(norm(n).split()) <= words(mark) for n in names(by_id[key]))
+
+    for _, mark, row in rows:
+        if str(row.get("agency", "")).startswith("Agency identity not verified"):
+            for key in looks:
+                if key != mark and any(alike(s, key) for s in looks[mark]):
+                    out.setdefault(key, []).append(mark)
+    return out
+
+
+def check(ids, **files):
+    """The files from harvest.py must name agencies that exist, or the engine fails on them later."""
+    for name, used in files.items():
+        gone = sorted(set(used) - ids)
+        if gone:
+            raise SystemExit("%s names %s, which the data no longer has: run harvest.py first" % (name.replace("_", "-"), ", ".join(gone[:5])))
 
 
 def picture(job):
@@ -186,24 +212,51 @@ def main():
     meta, lookalikes = appdata.load("agencies.json")["meta"], json.loads((HERE / "lookalikes.json").read_text("utf-8"))
     loose = json.loads((HERE / "loose-names.json").read_text("utf-8"))
     agencies, jobs, used, no_ruling = [], [], set(), {}
-    for ref, key, row in appdata.rows():
+    rows, again = appdata.rows(), appdata.repeats()
+    by_id = {key: row for _, key, row in rows}
+    seals = json.loads((HERE / "real-seals.json").read_text("utf-8"))
+    parts = [p for table in lookalikes.values() for cell in table.values() for p in (cell, *cell.get("marks", {}).values())]
+    check(set(by_id) - set(again), lookalikes=[b for p in parts for b in p["bodies"]], real_seals=[s["id"] for s in seals],
+          loose_names=[k for key, found in loose.items() for k in (key, *(b for ids in found.values() for b in ids))])
+    nameless = {k: v for k, v in unidentified(rows, by_id).items() if again.get(k) not in v}
+    for ref, key, row in rows:
+        if key in again:                        # its names, seals and lists stand with the entry it repeats
+            continue
+        every = [key, *(k for k, first in again.items() if first == key)]
+        row = app["rows"].get(ref, row)         # with what the app gave it from its other entries
         if "kosharot" in without:
             row = {k: v for k, v in row.items() if not k.startswith("kosharot")}
         if "community" in without and row.get("groupNote", "").startswith("Group"):
             row = dict(row, groupVerdict="unknown", goodLabel="")
-        pics = [str(appdata.SITE / p) for p in appdata.pictures(row)]
-        main = HERE / "extra-pictures" / (key + ".webp")    # the picture the app shows first, by a link
-        pics = [str(main)] * main.is_file() + pics
-        codes = []
-        for i, src in enumerate(pics[:4]):
-            code = hashlib.sha1(("%s %d" % (key, i)).encode()).hexdigest()[:6]
+        codes, seen, looks = [], set(), 0
+        # Held against a photo: its own first three, and the first of each other entry. The rest come after them.
+        pics = [(i >= (3 if k == key else 1), code, src) for k in every for code, src, i in seal_pictures(k, by_id[k])]
+        for later, code, src in sorted(pics, key=lambda p: p[0]):
+            if (same := hashlib.sha1(Path(src).read_bytes()).digest()) in seen:
+                continue
+            seen.add(same)
             if code in used:
                 raise SystemExit("two pictures share the code " + code)
             used.add(code)
             codes.append(code)
+            looks += not later
             jobs.append((code, src))
+        called = list(dict.fromkeys(n for r in (row, *(by_id[k] for k in every)) for n in names(r)))
         a = {"id": key, "name": row.get("name") or row["symbol"], "status": STATUSES[app["statuses"][ref]],
-             "basis": basis(ref, row), "names": [n for n in names(row) if n not in loose.get(key, {})], "pictures": codes, "card": app["cards"][ref]}
+             "basis": basis(ref, row), "names": [n for n in called if n not in loose.get(key, {})], "pictures": codes, "card": app["cards"][ref]}
+        if looks > 3:
+            a["looks"] = looks
+        if key in nameless:
+            a["same_seal"] = nameless[key]
+        if every[1:]:
+            a["also"] = [by_id[k].get("name") or by_id[k]["symbol"] for k in every[1:]]
+        if row.get("connectedTo"):              # linked to another agency, but not the same one: no ruling goes along
+            to = row["connectedTo"]
+            other = [k for _, k, r in rows if k not in again and to.get("entry", to["name"]) in (r.get("name") or r["symbol"], r.get("agency"))]
+            if len(other) != 1:
+                raise SystemExit("agencies.json: connectedTo of %s names %d entries" % (key, len(other)))
+            a["connected"] = {"id": other[0], "name": to["name"], "how": to["how"], "link": to["source"],
+                              **({"probably": True} if to.get("probably") else {})}
         if key in loose:                        # names the app itself does not take as certain
             a["loose"] = dict(loose[key])
         hints = [n for n in a["names"] if n.lower() in HINTS]
@@ -229,11 +282,14 @@ def main():
         if link:
             a["link"] = link
         agencies.append(a)
-    again = one_answer_per_seal({a["id"]: a for a in agencies})
+    conflict, told = next(((a["answer"]["picked"], a["name"]) for a in agencies if a["status"] == "conflicting"), ({}, ""))
+    for a in agencies:
+        if a["status"] == "conflicting":        # the app shows "Conflicting rulings" on its card but answers "Not recommended"
+            a["answer"]["found"] = {k: t.replace(told, a["name"]).replace("You picked this symbol. ", "") for k, t in conflict.items()}
     data = {
         "agencies": {"crcChecked": meta["retrieved"], "crcUrl": meta["sourceUrl"], "agencies": agencies},
-        "lookalikes": renamed(lookalikes, again),
-        "real-seals": renamed(json.loads((HERE / "real-seals.json").read_text("utf-8")), again),
+        "lookalikes": lookalikes,
+        "real-seals": seals,
         "words": {"sentences": app["sentences"], "noRuling": no_ruling["answer"], "close": app["answers"]["a0"]["found"]["close"],
                   "generic": app["generic"], "genericHebrew": app["genericHebrew"],
                   "caveats": [c for c in meta["caveats"] if not re.search("hot-linked|symbol images", c, re.I)]},
@@ -242,7 +298,7 @@ def main():
         "other-marks": [{k: m.get(k) for k in ("symbol", "description", "meaning", "organization", "sourceUrl") if m.get(k)}
                         for m in appdata.load("non-hechsher-symbols.json")],
     }
-    data["lists"] = the_lists(app, {ref: key for ref, key, _ in appdata.rows()})
+    data["lists"] = the_lists(app, rows, again)
     for f in DRINK_FILES:
         data[f] = {k: v for k, v in appdata.load(f + ".json").items() if k != "auditNote"}
     lists = json.loads(subprocess.run(["node", str(HERE / "export_lists.mjs"), str(appdata.SITE)], capture_output=True,

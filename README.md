@@ -3,7 +3,7 @@
 Tells you whose kosher symbol (hechsher) is on a package and what the published lists say about it. This repo holds two versions that share the same data:
 
 - **The web app** (v249), live at https://is-it-kosher.netlify.app. It is an installable site that scans a photo of a package.
-- **The Claude plugin** (v0.2.7), which does the same inside Claude. The lists come with it, so it needs no API key and no website.
+- **The Claude plugin** (v0.2.9), which does the same inside Claude. The lists come with it, so it needs no API key and no website.
 
 In both, the AI reads the symbol, and code and the lists decide the answer. A symbol that cannot be settled comes back as "Check needed", never as a yes. Accuracy is still being proven, so for a final ruling, ask your rabbi.
 
@@ -43,7 +43,7 @@ See [`claude-plugin/README.md`](claude-plugin/README.md) for claude.ai and the C
 ## Web app
 
 - **Photo scan:** finds the seals on a package, separates wording such as pareve, dairy, meat and Passover, and answers Recommended, Check needed or Not recommended. It shows your symbol beside the one on file. When a seal fits two to four agencies equally, it shows the information for each. Otherwise, when it is unsure, it asks you to tap the picture that matches, and names the agency after that.
-- **Agency directory:** 1,351 agencies. The data file has 1,466 entries, 132 from the cRc list and 1,334 others; 115 of them repeat another agency and are shown with it.
+- **Agency directory:** 1,375 agencies. The data file has 1,466 entries, 132 from the cRc list and 1,334 others; 91 of them repeat another agency and are shown with it.
 - **Other lists:** alcohol, Slurpee, foods that need no hechsher, produce checking, E-numbers, and about 4,900 kosher establishments.
 - **Barcode lookup:** finds the product in Open Food Facts. A newer lookup through `barcode.mjs` is built, but switched off.
 

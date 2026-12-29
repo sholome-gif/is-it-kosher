@@ -18,7 +18,7 @@ CAT = Catalog()
 kosher.norm = functools.lru_cache(None)(norm)       # the same names are asked thousands of times here
 NAMES = {}
 for key, x in CAT.agencies.items():
-    for name in x["names"]:
+    for name in [x["name"], *x["names"]]:
         NAMES.setdefault(norm(name), []).append(key)
 
 FIRST = {"orthodox-union": ["OU kosher", "ou symbol", "the OU", "ou hechsher", "is OU reliable", "OU pareve", "ou certified", "OU כשר",
@@ -28,12 +28,12 @@ FIRST = {"orthodox-union": ["OU kosher", "ou symbol", "the OU", "ou hechsher", "
          "vaad-hair-of-montreal": ["MK kosher Montreal"]}
 # What these found before question words were dropped.
 SAME = {"Earth Kosher": "Earth Kosher Certification Agency", "is Earth Kosher reliable": "Earth Kosher Certification Agency",
-        "OK Kosher Brussels": "OK Kosher (Brussels)", "Mexico Kosher": 'Hashgacha Charedis of Mexico "Koshermex"',
+        "OK Kosher Brussels": "OK Kosher Certification", "Mexico Kosher": 'Hashgacha Charedis of Mexico "Koshermex"',
         "Monterrey Kosher": "MK", "Edmonton Kollel": "EK"}
 
 
 def found(words):
-    return list(dict.fromkeys(CAT.other_name(k)[0] for k in kosher.asked(CAT, words)))
+    return kosher.asked(CAT, words)
 
 
 def heads(words):
@@ -62,6 +62,27 @@ class Lookup(unittest.TestCase):
                 self.assertTrue(heads(words)[0].endswith("— " + name), heads(words)[:2])
         self.assertEqual(heads("Real Kosher"), [])
 
+    def test_other_spellings_and_word_order(self):
+        """People write "Vaad Hakashrut", "KofK" and "Beth Din of Manchester"; each is the agency meant, and first."""
+        for words, name in {
+                "Vaad Hakashruth of Austin": "Vaad HaKashrus of Austin", "Vaad Hakashrut of Baltimore": "Star-K Kosher Certification",
+                "Vaad Hakashruth of Las Vegas": "Va'ad HaKashrus of Las Vegas", "Beth Din of Manchester": "Manchester Beis Din",
+                "Beis Din Manchester": "Manchester Beis Din", "KofK": "KOF-K Kosher Supervision", "StarK": "Star-K Kosher Certification",
+                "EarthKosher": "Earth Kosher Certification Agency", "Edah HaChareidis": "Beth Din Zedek of Eda HaCharedith of Jerusalem",
+                "Badatz Eidah Hachareidis": "Beth Din Zedek of Eda HaCharedith of Jerusalem", "Jerusalem Rabbinate": "Rabbanut Jerusalem",
+                "Haifa Rabbinate": "Rabbanut Haifa", "Montreal Vaad": "Vaad Hair of Montreal", "Denver Vaad": "Vaad Hakashrus of Denver",
+                "Vaad of Tidewater": "Vaad Hakashrus of Tidewater", "Va'ad Ha'Kashrut Montreal": "Va'ad Ha'Kashrut (Montreal, Rabbi Yudel Rosenberg)"}.items():
+            with self.subTest(words):
+                self.assertEqual(CAT.agencies[found(words)[0]]["name"], name)
+        for words, names in {
+                "Philadelphia Vaad Hakashrut": ["Philadelphia Vaad Hakashrus (Committee of Kosher Supervision)"], "Rav Landau": ["Rabbi Chaim Yitzchok Eizik Landau"],
+                "Shomron rabbinate": ["Rabbanut Shomron (Samaria)", "Rabbanut Shomron Mehadrin"],
+                "Mateh Binyamin rabbinate": ["Rabbanut Mateh Binyamin (Binyamin)", "Rabbanut Mateh Binyamin Mehadrin"]}.items():
+            with self.subTest(words):
+                self.assertLessEqual(set(names), {CAT.agencies[k]["name"] for k in found(words)})
+        for words in ("Vaad Hakashruth of Austin", "Vaad Hakashrut of San Diego", "Vaad Hakashrut of Baltimore"):      # no other city's vaad
+            self.assertNotIn("Montreal", str([CAT.agencies[k]["name"] for k in found(words)]), words)
+
     def test_only_question_words(self):
         self.assertEqual(found("is kosher")[:3], found("kosher")[:3])
         self.assertTrue(found("בד״ץ"))
@@ -74,7 +95,7 @@ class Lookup(unittest.TestCase):
 
     def test_short_names_of_the_recommended(self):
         for name, keys in NAMES.items():
-            if len(name) > 12 or not any(CAT.status(k) == "recommended" for k in keys):
+            if not name or len(name) > 12 or not any(CAT.agencies[k]["status"] == "recommended" for k in keys):
                 continue
             for words in (name + " kosher", name + " symbol"):
                 if norm(words) not in NAMES:

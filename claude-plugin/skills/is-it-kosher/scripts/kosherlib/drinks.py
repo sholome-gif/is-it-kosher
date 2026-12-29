@@ -21,7 +21,7 @@ def norm(s):
     got = _norm_seen.get(s)
     if got is None:
         t = unicodedata.normalize("NFD", s.lower())
-        t = re.sub("[\u0300-\u036f]", "", t).replace("&", " and ")
+        t = re.sub(r"['’]s\b", "s", re.sub("[\u0300-\u036f]", "", t)).replace("&", " and ")      # "Titos" is Tito's
         t = " ".join(re.sub(r"[^a-z0-9]+", " ", t).split())
         for rx, to in _SPELLINGS:
             t = rx.sub(to, t)
@@ -53,6 +53,11 @@ def _strip_suffix(text, rx):
     return "STAR-D" if text.strip().lower() == "star-d" else rx.sub("", text)
 
 
+def bare_symbol(seen):
+    """Without the letter for dairy or Passover beside it."""
+    return _strip_suffix(seen, SUFFIX_SEEN)
+
+
 def symbol_matches(listed, seen):
     """Is the symbol on the bottle the one the list requires? A plain K never is."""
     listed = str(listed or "")
@@ -76,7 +81,15 @@ def symbol_gate_ok(entry, q):
         return True
     if entry.get("hashgacha"):
         return symbol_matches(entry["hashgacha"], q.get("symbolSeen"))
-    return norm(q.get("symbolSeen")) not in ("", "k", "plain k")
+    return known_symbol(q)
+
+
+def known_symbol(q):
+    """The row asks for a kosher symbol without saying whose: only one that is known to be reliable will do, not any word."""
+    if "symbolKnown" in q:
+        return bool(q["symbolKnown"])
+    seen = norm(bare_symbol(q.get("symbolSeen")))
+    return seen not in ("mk", "") and any(seen in names or seen.replace(" ", "") in names for names in SYMBOL_NAMES.values())
 
 
 WILDCARD = re.compile(r"^(all|assorted|any)( varieties| flavors| versions)?$")
@@ -84,6 +97,7 @@ SLOGAN = {"anno", "est", "established", "since", "heritage", "brewing", "years",
           "traditional", "founded"}
 TYPE_TOKENS = set("""vodka whisky whiskey bourbon scotch beer ale lager pilsner pils stout porter ipa cider seltzer
     wine liqueur gin tequila rum sake soju slurpee soda drink beverage spirit spirits liquor alcohol""".split())
+OTHER_DRINK = {"seltzer", "seltzers", "cider", "ciders"}
 PLAIN_TOKENS = {"original", "plain", "regular", "classic"}
 SCOPE_TOKENS = {"usa", "us", "canada", "uk", "belgium", "israel", "europe", "domestic", "imported"}
 DAIRY_TOKENS = {"cream", "milk", "latte", "cappuccino", "macchiato", "dairy"}
@@ -142,8 +156,11 @@ def score_entry(entry, q):
     if scope_set & {"usa", "us"}:
         scope_set |= {"usa", "us"}
 
+    # A beer's row that needs no symbol does not speak for the seltzer or cider of the same brand.
+    other = OTHER_DRINK - set(eb) - set(ev) if str(entry.get("recommendation")).startswith("Acceptable") else set()
+
     def extra_benign(t):
-        return (t in TYPE_TOKENS or _is_size(t) or (t in SCOPE_TOKENS and t in scope_set)
+        return t not in other and (t in TYPE_TOKENS or _is_size(t) or (t in SCOPE_TOKENS and t in scope_set)
                 or (not ev and t in PLAIN_TOKENS))
 
     def missing_benign(t):
@@ -247,7 +264,9 @@ def verdict_for(entry, q):
                          "bottle/package for a reliable hechsher.")
         ride = extra and not re.search("when bearing", extra, re.I)
         return out("recommended", "Recommended — dairy" if dairy else "Recommended",
-                   f"Certified by {hashgacha or org}, listed by {org}{'; dairy' if dairy else ''}."
+                   (f"Listed by {org} when bearing a kosher symbol (agency not named); symbol seen: {q.get('symbolSeen')}"
+                    if entry.get("symbolRequired") and not hashgacha else f"Certified by {hashgacha or org}, listed by {org}")
+                   + ("; dairy" if dairy else "") + "."
                    + (" Note: " + re.sub(r"^note:\s*", "", note, flags=re.I) if ride else ""))
     return check(f'{org} lists this as "{rec or "Other"}"{tail}.')
 
@@ -536,10 +555,39 @@ def match(entries, q):
         return 1 if re.search(r"\b(original|plain|regular|classic)\b", e.get("version") or "", re.I | re.A) else 2
 
     order = sorted(scored, key=lambda x: (x[0] < 120, rank(x[1]), -x[0]))
-    return {"kind": "picker", "headline": "Which one matches yours?", "matches": [verdict_for(e, q) for _, e in order[:8]],
+    return which([e for _, e in order], q)
+
+
+def which(rows, q):
+    return {"kind": "picker", "headline": "Which one matches yours?", "matches": [verdict_for(e, q) for e in rows[:8]],
             "detail": "Close matches on the lists checked — tap the exact brand/version. If none matches yours (for "
                       "example the plain/original), do not pick a flavored variant — type the brand and type above, or ask "
                       "a rabbi."}
+
+
+def split_name(entries, words):
+    """(brand, the rest) of a name given in one piece: the longest listed brand that it starts with. ("", "") when it starts with none."""
+    said, best = sig(words), []
+    while said and (said[0] in TYPE_TOKENS or _is_size(said[0]) or said[0] in ("a", "bottle", "year", "old") or said[0].isdigit()) and not any(
+            _parts(e)[0] == said[:len(_parts(e)[0])] for e in _candidates(entries, {"brand": said[0]})):
+        said = said[1:] + said[:1]                              # "12 year Glenfiddich"
+        if said == sig(words):
+            break
+    for e in _candidates(entries, {"brand": words}):
+        brand = _parts(e)[0]
+        if len(brand) > len(best) and said[:len(brand)] == brand:
+            best = brand
+    return (" ".join(best), " ".join(said[len(best):])) if best else ("", "")
+
+
+def of_brand(entries, brand):
+    return [e for e in entries if _parts(e)[0] == sig(brand)]
+
+
+def same_name(entries, words):
+    """Rows with exactly these words as brand and version, in whatever order."""
+    want = set(sig(words)) - TYPE_TOKENS
+    return [e for e in entries if want and set(sig(e.get("brand")) + sig(_version(e))) - TYPE_TOKENS == want and _parts(e)[0] != sig(words)]
 
 
 def with_names(entries):
@@ -588,11 +636,16 @@ def look_up(entries, q):
     others = [] if q.get("genericSign") else other_lists(entries, q, found)
     if others and not found["matches"] and len({v["kind"] for v in others}) == 1:
         return dict(others[0], matches=others), []
-    if found["kind"] == "picker" and found["matches"] and set(sig(_version(q))) & _FLAVORS:
+    kind_of = [t for t in sig(_version(q)) if t not in TYPE_TOKENS | PLAIN_TOKENS | SCOPE_TOKENS and not _is_size(t)]
+    if (found["kind"] == "picker" or not found["matches"] and not q.get("genericSign")) and kind_of:
         # "Assorted Flavored Vodkas" speaks for a flavor that has no row of its own, so it goes first.
-        have, brand = {id(v["entry"]) for v in found["matches"]}, {tuple(sorted(_parts(v["entry"])[0])) for v in found["matches"]}
+        have = {id(v["entry"]) for v in found["matches"]}
+        brand = {tuple(sorted(_parts(v["entry"])[0])) for v in found["matches"]} or {tuple(sorted(sig(q.get("brand"))))}
         flavored = [e for e in entries if re.search(r"\bflavou?r(ed|s)\b", _version(e), re.I) and id(e) not in have
                     and tuple(sorted(_parts(e)[0])) in brand and not (set(sig(_version(e))) & _FLAVORS) - {"flavored", "flavoured"}]
+        if flavored and not found["matches"]:
+            found = dict(found, kind="picker", headline="Which one matches yours?", detail="This kind has no row of its own on the lists "
+                         "checked. What they say about this brand's flavored kinds is below.")
         found = dict(found, matches=([verdict_for(e, q) for e in flavored] + found["matches"])[:8])
     return found, others
 
@@ -635,7 +688,7 @@ def source_line(entry, now):
     if not until and entry.get("extractedAt"):
         got = entry["extractedAt"][:10]
         age = dates.age_label(got, now)
-        bits.append("app copy extracted " + got + (f" ({age})" if age else "") + (
+        bits.append("copied " + got + (f" ({age})" if age else "") + (
             " — no accurate-until date on source; recheck before relying" if entry.get("listUpdated") else
             " — undated source list, no accurate-until date; recheck before relying"))
     if entry.get("scope"):

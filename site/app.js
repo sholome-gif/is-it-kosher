@@ -1985,8 +1985,10 @@ const LABEL_RULES = {
     "\\b(?:עקבות|שאריות)\\b(?:(?!\\b(?:contains?|contient|allergens?|allergenes?|ingredients?|ingr|רכיבים|אלרגנים|מכיל)\\b)[^.;·)])*",
     "\\b(?:מיוצר|מיוצרת|יוצר|נארז|נארזת)\\b[^.;·]{0,60}?\\b[בהל]?(?:מפעל|קו|ציוד|מתקן)\\b(?:(?!\\b(?:contains?|contient|allergens?|allergenes?|ingredients?|ingr|רכיבים|אלרגנים|מכיל)\\b)[^.;·)])*",
     "\\b(?:directions?|instructions?|preparation|to prepare|serving suggestions?)\\b(?:(?!\\b(?:contains?|contient|allergens?|allergenes?|ingredients?|ingr|רכיבים|אלרגנים|מכיל)\\b)[^.;·)])*",
-    "\\b(?:serve|served|enjoy|goes|great|perfect|delicious)(?: \\w+){0,3}? (?:with|after|before|in|over)\\b(?:(?!\\b(?:contains?|contient|allergens?|allergenes?|ingredients?|ingr|רכיבים|אלרגנים|מכיל)\\b)[^.;·)])*",
-    "\\b(?:stir|mix|add|pour|whisk|blend|combine|dissolve)\\b[^.;·,]{0,40}?\\b(?:(?:whipped|whipping|sour|mozzarella|cheddar|parmesan) )?(?:milk|butter|cream cheese|cream|cheese|yogh?urt|dairy)\\b",
+    "\\b(?:serve|served|enjoy|goes|great|perfect|delicious|ideal|adds flavou?r)(?: \\w+){0,3}? (?:with|after|before|in|on|over|to)\\b(?:(?!\\b(?:contains?|contient|allergens?|allergenes?|ingredients?|ingr|רכיבים|אלרגנים|מכיל)\\b)[^.;·)])*",
+    "\\b(?:stir|mix|add|pour|whisk|blend|combine|dissolve)\\b[^.;·,]{0,40}?\\b(?:(?:(?:whipped|whipping|sour|mozzarella|cheddar|parmesan) )?(?:milk|butter|cream cheese|cream|cheese|yogh?urt|dairy)|(?:ground |minced |cooked )?meat)\\b",
+    "\\bmeats?[ -]*(?:made )?from (?:plants|vegetables|soya?|peas?)\\b|\\bplant[ -]based (?:\\w+ ){0,2}meats?\\b",
+    "\\b(?:not|never)(?: \\w+)? from (?:dairy|meat|milk|whey|casein(?:ate)?|lactose|cheese|cream|butter|eggs?|(?:tree )?nuts?|peanuts?|soy|gluten|wheat|fish|sesame|sugar|animal)(?: (?:products?|ingredients?|powder|solids|proteins?|derivatives))?\\b(?:(?:, ?| )(?:(?:or|and|nor) )?(?:dairy|meat|milk|whey|casein(?:ate)?|lactose|cheese|cream|butter|eggs?|(?:tree )?nuts?|peanuts?|soy|gluten|wheat|fish|sesame|sugar|animal)(?: (?:products?|ingredients?|powder|solids|proteins?|derivatives))?\\b)*",
     "\\b(?:non[ -]*dairy|(?:dairy|milk)[ -]*free|vegan|plant[ -]based|coconut) (?:\\w+ )?(?:(?:whipped|whipping|sour|mozzarella|cheddar|parmesan) )?(?:milk|butter|cream cheese|cream|cheese|yogh?urt|dairy)\\b(?: (?:(?:whipped|whipping|sour|mozzarella|cheddar|parmesan) )?(?:milk|butter|cream cheese|cream|cheese|yogh?urt|dairy)\\b)?",
     "\\bnon[ -]*(?:dairy|meat)\\b",
     "\\bdairy (?:and|&) \\w+[ -]free\\b",
@@ -1997,13 +1999,13 @@ const LABEL_RULES = {
     "\\b(?:sans|pas de) (?:lait|lactose|produits laitiers)\\b|\\blaits? (?:de |d')?(?:coco|soja|soya|riz|avoine|amandes?|cajou)\\b|\\bbeurre (?:de |d')?(?:cacao|arachides?|karite|amandes?)\\b",
     "\\b(?:coconut|almond|soya?|oat|rice|cashew|hazelnut|hemp|pea|macadamia|walnut|pistachio|flax|peanut|cocoa|cacao|shea|apple|nut|seed|sunflower|sesame|pumpkin|mango|banana|quinoa|pecan|chickpea|cookie|vegan|vegetable|plant(?:[ -]based)?|imitation)[ -]*(?:seed )?(?:(?:(?:whipped|whipping|sour|mozzarella|cheddar|parmesan) )?(?:milk|butter|cream cheese|cream|cheese|yogh?urt|dairy)|meat)s?\\b(?: powder)?",
     "\\b(?:vegetarian|veggie|mock|faux|fake) meats?\\b",
-    "\\bmeat[ -]*(?:substitutes?|alternatives?|analogues?|replacements?|replacers?|tenderi[sz]ers?|seasonings?|rubs?|marinades?)\\b",
+    "\\bmeat(?:,? ?(?:and|or|&|,) ?\\w+)*[ -]*(?:substitutes?|alternatives?|analogues?|replacements?|replacers?|tenderi[sz]ers?|seasonings?|rubs?|marinades?)\\b",
     "\\bfor (?:(?:both|all|your|any|use|with|on|red|grilling|\\w+ (?:and|or|&)|\\w+,) )*(?:meats?|dairy)\\b(?:,? (?:and |or |& )?(?:meats?|dairy|poultry|fish)\\b)*",
     "\\b(?:meat|dairy) (?:and|or|&) (?:dairy|meat) (?:meals?|dishes|foods?)\\b|\\bלארוח(?:ה|ות)(?: \\w+){1,2}",
     "\\b(?:(?:eat|eaten|consumed?)(?: \\w+){0,2}? with|(?:sprinkle|rub|brush)(?: \\w+){0,2}? (?:on|over|onto)|(?:looks|tastes) like|tenderi[sz]es|alternative to|replaces|instead of|than|as much \\w+ as)(?: dairy)? (?:meats?|dairy|milk|butter)\\b(?: (?:or|and) (?:meat|dairy|milk)\\b)?",
     "\\b(?:(?:whipped|whipping|sour|mozzarella|cheddar|parmesan) )?(?:milk|butter|cream cheese|cream|cheese|yogh?urt|dairy)[ -]*(?:substitutes?|alternatives?|replacements?|replacers?)\\b",
     "\\bcream of (?:tartar|coconut|wheat|rice)\\b|\\bcream[ -](?:soda|crackers?|fillings?|style)\\b|\\bbutter (?:beans?|lettuce)\\b|\\bmilk thistle\\b",
-    "\\b(?:milk|butter|cream|cheese) flavou?r(?:s|ed|ing)?\\b",
+    "\\b(?:milk|butter|cream|cheese)(?: (?:and|&) \\w+)? flavou?r(?:s|ed|ing)?\\b",
     "\\bתחלי(?:ף|פי) חלב\\b|\\b(?:חלב|חמאת|קרם|שמנת|משקה) (?:קוקוס|שקדים|סויה|שיבולת שועל|אורז|קשיו|אגוזים|בוטנים|קקאו|שומשום|צמחית?)\\b"],
   NOT_PAREVE: "\\b(?:non|not|no)[ -]*(?:pareve|parve|parev)\\b|\\b(?:לא|אינו|אינה) פרווה",
   PAREVE: "\\b(?:pareve|parve|parev)\\b|פרווה",
@@ -2011,13 +2013,13 @@ const LABEL_RULES = {
   MEAT_SAID: "\\b(?:meat|glatt|fleishig)\\b|בשרי",
   LISTED: "\\b(?:contains?|contient|allergens?|allergenes?|allergy (?:advice|information)|ingredients?|ingr|made with|ה?מ?רכיבים|אלרגנים|מכיל(?:ה|ים)?)\\b((?:(?!\\.(?: |$))[^·])*)",
   DAIRY: "\\b(?:milk|milkfat|whey|casein|caseinates?|lactose|buttermilk|butterfat|butter ?oil|cheeses?|cream|butter|yogh?urt|ghee|parmesan|romano|mozzarella|cheddar|ricotta|lactalbumin|lait|lactoserum|caseine|beurre|fromages?|creme fraiche)\\b|\\b[וה]?(?:חלב|לקטוז|קזאין|קזאינט|קזאינאט|חמאה|חמאת|יוגורט|שמנת|גבינה|גבינות)\\b",
-  NO_KITNIYOT: "\\b(?:no|non|not|without|free of|free from|not contain|n't contain)(?:[ -](?:any|added|contain|containing|consume|eat|use))*[ -]kitniyo[ts]\\b|\\bkitniyo[ts][ -]*free\\b|\\b(?:לא|ללא|בלי|אין|אינו|אינה|נטול|נטולת)(?: (?:מכיל|מכילה|בו|בה|חשש|תוספת))* קטניות",
+  NO_KITNIYOT: "\\b(?:no|non|not|without|free of|free from|not contain|n't contain)(?:,?[ -](?:any|added|contain|containing|consume|eat|use|cha?o?metz|gebrokts|or|and|nor))*[ -]kitniy?o[ts]\\b|\\bkitniy?o[ts]\\b[ -]*free\\b|\\bו?(?:לא|ללא|בלי|אין|אינו|אינה|נטול|נטולת)(?: ו?(?:מכיל|מכילה|בו|בה|חשש|תוספת|שרויה|חמץ))* ו?קי?טניו?ת",
   NOT_PASSOVER: [
-    "\\b(?:(?:not(?! only\\b)|n0t|n o t|no|non|pas|never|without|cannot|can'?t|(?:is|are|was|were|does|do|has|have|should|must)n'?t|unsuitable|unfit|forbidden|prohibited)(?:[ -]+(?:longer|yet|certified|approved|endorsed|suitable|intended|meant|valid|acceptable|appropriate|recommended|permitted|allowed|supervised|considered|kosher|cacher|cachere|kascher|casher|for|pour|as|use|used|using|eat|eaten|consume|consumed|consumption|only|or|at|over|kasher|a|an|the|la|to|be|been|it|is|this|product|on|during|in|by|under|holiday|week|of|include|includes|including|cover|supervision|certification|ou|ok|cor|crc|star|kof|k|orthodox|union|rabbinate))*|(?:except|excluding|excludes|excl\\.?|other than|apart from|sauf|excepte|with the exception of)(?: (?:for|on|during|the|use|pour|à|la))*)[ -]+(?:l'? ?|le[ -]?|li[ -]?)?(?:passover|pesach|pessa'?[hc]h?|paques?)\\b|\\b(?:passover|pesach) (?:use )?(?:is )?(?:not included|excluded)\\b|\\bfor (?:passover|pesach) ?[:?-] ?not?(?= ?(?:[.,;·]|$))",
-    "(?:\\b[וש]?(?:לא|בלתי|אינו|אינה|אינם|איננו|איננה|ללא|אין|בלי|אסור|אסורה)(?: (?:מאושר|מאושרת|מיועד|מיועדת|מתאים|מתאימה|ככשר|כשר|כשרה|כשרים|כשרות|בכשרות|בחזקת|המוצר|מוצר|במוצר|זה|כולל|כוללת|לשימוש|להשתמש|לאכילה|לאכול|לצריכה|גם|בימי|לימי|ימי|בחג|לחג|חג))* ?|\\b(?:חוץ מ|למעט |פרט ל|מלבד |להוציא )-?(?:ימי |חג )?)[לב]?ה?פסח"],
+    "\\b(?:(?:not(?! only\\b)|n0t|n o t|no|non|pas|never|without|cannot|can'?t|(?:is|are|was|were|does|do|has|have|should|must)n'?t|unsuitable|unfit|forbidden|prohibited)(?:[ -]+(?:longer|yet|certified|approved|endorsed|suitable|intended|meant|valid|acceptable|appropriate|recommended|permitted|allowed|supervised|considered|kosher|cacher|cachere|kascher|casher|for|pour|as|use|used|using|eat|eaten|consume|consumed|consumption|only|or|at|over|kasher|a|an|the|la|to|be|been|it|is|this|product|on|during|in|by|under|holiday|week|of|include|includes|currently|presently|specifically|officially|formally|independently|necessarily|actually|generally|normally|fully|properly|otherwise|always|also|even|now|present|time|moment|any|circumstances|fact|way|means|actuellement|certifie|certifiee|approuve|adapte|convient|including|cover|supervision|certification|ou|ok|cor|crc|star|kof|k|orthodox|union|rabbinate))*|(?:except|excluding|excludes|excl\\.?|other than|apart from|sauf|excepte|with the exception of)(?: (?:for|on|during|the|use|pour|à|la))*)[ -]+(?:l'? ?|le[ -]?|li[ -]?)?(?:passover|pesach|pessa'?[hc]h?|paques?)\\b|\\b(?:passover|pesach) (?:use )?(?:is )?(?:not included|excluded)\\b|\\bfor (?:passover|pesach) ?[:?-] ?not?(?= ?(?:[.,;·]|$))",
+    "(?:\\b[וש]?(?:לא|בלתי|אינו|אינה|אינם|איננו|איננה|ללא|אין|בלי|אסור|אסורה)(?: (?:מאושר|מאושרת|מיועד|מיועדת|מתאים|מתאימה|ככשר|כשר|כשרה|כשרים|כשרות|בכשרות|בחזקת|המוצר|מוצר|במוצר|זה|כולל|כוללת|לשימוש|להשתמש|לאכילה|לאכול|לצריכה|גם|בימי|לימי|ימי|בחג|לחג|חג|כרגע|כיום|כעת|עדיין|עוד|יותר|בשום|אופן|מקרה|בהכרח))* ?|\\b(?:חוץ מ|למעט |פרט ל|מלבד |להוציא )-?(?:ימי |חג )?)[לב]?ה?פסח"],
   YEAR_ONLY: "\\bfor year[- ]round use only\\b|\\byear[- ]round (?:use )?only\\b|לימות השנה בלבד|\\bcontains cha?o?metz\\b|\\bמכיל(?:ה)? חמץ\\b",
   NO_CHAMETZ: "\\b(?:לא|אינו|אינה) מכיל(?:ה)? חמץ\\b",
-  ONLY_WHEN: "\\bfor (?:passover|pesach)(?: use)?[:,]? (?:(?:only )?(?:when|if|unless|until)|only with|with (?:a |the )?(?:special|sticker|stamp|label|seal)|see|check|(?:please )?(?:consult|ask|contact))\\b|\\bkosher[ -]for[ -](?:passover|pesach) ?[?]|\\b(?:look for|try|ask for|see|visit|for|also available:?)(?: (?:our|the|all|other|in))* kosher[ -]for[ -](?:passover|pesach)\\b|\\bkosher[ -]for[ -](?:passover|pesach) (?:(?:products?|items?) )?(?:varieties|versions?|are|available|information|status|seasonal)\\b|להשיג (?:גם )?ב?כשר(?:ות)? לפסח|לפסח (?:(?:רק|אך ורק) )?(?:בצירוף|בתנאי|כאשר|אם)\\b|לפסח (?:רק|אך ורק) עם\\b",
+  ONLY_WHEN: "\\bfor (?:passover|pesach)(?: use)?[ :,(–—-]+(?:(?:but |only )*(?:when|if|unless|until|where)|only (?:with|in|as|by)|as (?:marked|indicated|labell?ed|stamped|noted)|with (?:a |the )?(?:special|sticker|stamp|label|seal)|see|check|(?:please )?(?:consult|ask|contact)|(?:is )?(?:subject to|pending|provided|depending))\\b(?:[^.;·]{0,60}?\\bkosher[ -]for[ -](?:passover|pesach)\\b)?|\\bkosher[ -]for[ -](?:passover|pesach) ?[?]|\\b(?:look for|try|ask for|see|visit|for|also available:?)(?: (?:our|the|all|other|in))* kosher[ -]for[ -](?:passover|pesach)\\b|\\b(?:look for|also try|try our|ask for|other|our)\\b[^.;·]{0,40}?\\b(?:kosher|certified|approved|suitable)[ -]for[ -](?:passover|pesach)\\b|\\bto be (?:certified )?kosher[ -]for[ -](?:passover|pesach)\\b|\\bkosher[ -]for[ -](?:passover|pesach) (?:(?:products?|items?) )?(?:varieties|versions?|are|available|information|status|seasonal)\\b|להשיג (?:גם )?ב?כשר(?:ות)? לפסח|לפסח[ ,(–—-]+(?:(?:רק|אך ורק) (?!ל)|(?:בצירוף|בתנאי|כאשר|אם)\\b|כש(?!ר))(?:[^.;·]{0,60}?כשר(?:ה|ים|ות)? לפסח)?",
   YES_PASSOVER: "\\b(?:kosher|certified|approved|suitable|acceptable)(?: (?:pareve|parve|dairy|meat))*[ -]for[ -](?:use (?:on|during) )?(?:the )?(?:passover|pesach)\\b|\\b(?:passover|pesach) use\\b|\\b(?:including|incl\\.?|includes) (?:passover|pesach)\\b|כשר(?:ה|ים|ות)?(?: (?:למהדרין|מהדרין|פרווה|חלבי|בשרי))* לפסח|כולל(?:ת)? פסח|כשר(?:ה)? לכל (?:ימות )?השנה (?:וגם |ו)ל?פסח|\\b(?:kasher|kosher) (?:le|li|l')[ -]*pesach|\\b(?:cacher|cachere|kascher|casher|kasher) pour (?:la )?(?:pessa'?[hc]h?|paques?)\\b",
 };
 const hebAsCaps = s => s.replace(/[\u05d0-\u05ea]/g, c => 'ABCDEFGHIJKLMNOPQRSTUVWXYZ_'[c.charCodeAt(0) - 0x5d0]);
@@ -2868,6 +2870,27 @@ function kosharotBadgeHtml(n) {
     ? ` <span class="badge unknown">Kosharot: ${esc(kosharotScopeLabel(n))}</span>`
     : ' <span class="badge kosharot-badge">✓ Recommended by Kosharot</span>';
 }
+/* An entry that is linked to another agency but is not the same one says how, and what is on record for that
+   agency. connectedTo holds the agency's name (and its entry, where two have that name), the reason, the page it
+   was read on, and "probably" where no page says so outright. The ruling is looked up each time and is never lent
+   to this entry. */
+function connectionHtml(e) {
+  const to = e && e.connectedTo;
+  const other = to && [...AGENCIES, ...NOT_ON_LIST].find(x => [x.name || x.symbol, x.agency].includes(to.entry || to.name));
+  if (!other) return '';
+  const name = bdi(to.name);
+  const good = AGENCIES.includes(other) ? ['on the cRc acceptable list']
+    : [...(generallyRecommended(other) ? ['a general ruling on record'] : []),
+      ...(kosharotTier(other) && !kosharotLimited(other) ? ['on the Kosharot list'] : []),
+      ...(sourceApprovedGeneral(other) ? sourceApprovalPhrases(other) : [])];
+  const ruling = other.groupVerdict === 'not-recommended' ? name + ' is not recommended.'
+    : other.groupVerdict === 'conflicting' ? 'There are conflicting rulings on ' + name + '.'
+    : good.length ? name + ' is recommended (' + esc(good.join('; ')) + ').' : '';
+  const page = safeUrl(to.source);
+  return `<p class="meta connected-to"><strong>${to.probably ? 'Probably connected' : 'Connected'} with ${name}.</strong> ${esc(to.how)} `
+    + (ruling ? ruling + ' That is not a ruling on this symbol.' : name + ' has no ruling on record either.')
+    + (page ? ` <a href="${esc(page)}" target="_blank" rel="noopener noreferrer">Source</a>` : '') + '</p>';
+}
 function notOnCrcCard(n, opts) {
   // Public wording only (no WhatsApp attribution); a product/wine-specific
   // approval is amber, never a green badge under a Check-needed headline
@@ -2937,6 +2960,7 @@ function notOnCrcCard(n, opts) {
     <p class="meta"><strong>Symbol:</strong> ${bdi(n.symbolDescription || '')}</p>
     <p class="meta"><strong>Agency behind it:</strong> ${bdi(n.agency || 'Not identified')}</p>
     <p>${esc(publicNote)}</p>
+    ${connectionHtml(n)}
     ${opts && opts.passoverLine && (kosharot || n.groupVerdict === 'recommended') ? passoverGenericLineHtml() : ''}
     ${kosharot ? `<p class="meta"><a href="${esc(safeUrl(n.kosharotSourceUrl) || 'https://www.kosharot.co.il/index2.php?id=281&lang=HEB')}" target="_blank" rel="noopener noreferrer">Kosharot recommended list (source)</a></p>${kosharotNote ? `<p class="meta">${esc(kosharotNote)}</p>` : ''}${n.sealDescriptor ? `<p class="meta"><strong>Seal:</strong> ${esc(n.sealDescriptor)}</p>` : ''}${n.referenceImageSource ? `<p class="meta">Reference seal image: ${esc(n.referenceImageSource)}</p>` : ''}` : ''}${sourceBadgesHtml(n, false, { noVerdictBadges: (kosharot || srcGeneral) && n.groupVerdict === 'unknown' })}
     ${safeUrl(n.sourceUrl) ? `<p class="meta"><a href="${esc(safeUrl(n.sourceUrl))}" target="_blank" rel="noopener noreferrer">Source / more info</a></p>` : ''}
@@ -7532,7 +7556,7 @@ function allAgencyEntries() {
     ruling: 'NOT on cRc list · ' + (GROUP_VERDICT[n.groupVerdict] || 'No ruling yet — ask'),
     ...agencySealImage(n),
     identity: [n.symbol, n.agency, n.symbolDescription,
-      (n.aliases || []).join(' ')].join(' ') }));
+      (n.aliases || []).join(' '), (n.printedSeals || []).map(s => s.printed || '').join(' ')].join(' ') }));
   return [...crc, ...not];
 }
 window.showNotOnByIndex = idx => {
@@ -7561,7 +7585,9 @@ function renderAgencies() {
   /* Ordinary words never exclude an agency while another word is left. */
   const allWords = q ? q.split(' ') : [];
   const keyWords = allWords.filter(w => !/^(?:kosher|hechsher|heksher|symbol|logo|seal|certification|certified|the|is|a|an|are|what|who|about|reliable|good|recommended|dairy|pareve|parve|d|de|p|כשר|הכשר)$/.test(w));
-  const words = keyWords.length ? keyWords : allWords;
+  /* A name in letters that are left out above (Russian, Georgian) is looked up as it was typed. */
+  const typed = q ? '' : String($('#agencySearch').value || '').toLowerCase().trim();
+  const words = keyWords.length ? keyWords : allWords.length ? allWords : typed.match(/[\p{L}\p{M}\p{N}]+/gu) || [];
   const keyQ = words.join(' ');
   const countEl = $('#agencyCount');
   if (DATA_STATE !== 'ready' && !AGENCIES.length) {
@@ -7596,7 +7622,8 @@ function renderAgencies() {
       const hay = norm(e.identity);
       let score = 0;
       for (const w of words) {
-        if (norm(e.title) === q || norm(e.title) === keyQ) score += 100;
+        if (typed) { if (e.identity.toLowerCase().includes(w)) score += 10; else return null; }
+        else if (norm(e.title) === q || norm(e.title) === keyQ) score += 100;
         else if (nameToks.includes(w)) score += 60;
         else if (w.length >= 4 && nameToks.some(t => t.startsWith(w))) score += 30;
         else if (w.length >= 4 && hay.includes(w)) score += 10;
@@ -7705,8 +7732,9 @@ function validNonHechsherPayload(d) {
    agency. The second entry says so in sameSealAs, with the reason and the page
    it was checked on in sameSealProof. Here its names, seals and list marks go
    to the first entry and only that one is kept, so search, the galleries and a
-   scan all show the agency once, with every list it is on. JOINED leads from the
-   name of an entry that is gone to the one that stayed. */
+   scan all show the agency once, with every list it is on. A warning in the second
+   entry, or a limit on an approval that only it has, goes along with it. JOINED leads
+   from the name of an entry that is gone to the one that stayed. */
 const JOINED = new Map();
 function joinDoubles(d) {
   const all = [...d.agencies, ...d.notOnCrcList], gone = new Set();
@@ -7719,6 +7747,12 @@ function joinDoubles(d) {
     if (!first) continue;
     gone.add(x); JOINED.set((x.name || x.symbol).toUpperCase(), first);
     if (/^Agency identity not verified/.test(first.agency || '') && x.agency) first.agency = x.agency;
+    else if (first.agency && x.agency) {
+      const [, ...said] = x.agency.split(/\s+—\s+/), brings = f => (f(x) || []).length > (f(first) || []).length;
+      const more = entryAlertText(x) && !entryAlertText(first) ? [said.join(' — ')]
+        : brings(sourceApprovalsOf) || (chiefApproved(x) && !chiefApproved(first)) ? said.join('; ').split(/;\s+/).filter(t => /\bonly\b/i.test(t)) : [];
+      if (more.join('')) first.agency += '; ' + more.join('; ');
+    }
     /* A cRc agency's card is titled with its first alias: with none, that stays its own name. */
     const own = first.name && !(first.aliases || []).length ? [first.name] : first.aliases || [];
     first.aliases = [...new Set([...own, ...names(x).filter(n => n !== (first.name || first.symbol))])];
@@ -8065,7 +8099,7 @@ function renderGallery(keepDetail) {
         : (n.groupVerdict === 'not-recommended' || n.groupVerdict === 'conflicting'))
       .map(([n, i]) => ({ title: n.symbol, sub: n.symbol, img: entrySealImg(n), fallbacks: entrySealImgs(n), variants: (n.symbolImages && n.symbolImages.length ? n.symbolImages : n.torahIndexImages), note: entrySealProvenance(n),
         kind: 'notOn', idx: i,
-        label: n.symbol + (n.groupVerdict === 'conflicting' ? ' — conflicting rulings' : ' — not recommended'),
+        label: n.symbol + ({ conflicting: ' — conflicting rulings', unknown: ' — no ruling yet' }[n.groupVerdict] || ' — not recommended'),
         identity: [n.symbol, n.agency, (n.aliases || []).join(' ')].join(' ') }));
   } else {
     if (!NON_HECHSHER.length) {
@@ -12205,6 +12239,15 @@ function settleSealOwner(d, r) {
   const read = ownerWords([word, d.sealPrintedText ?? d.printedAgencyText, d.sealHebrewText ?? d.hebrewRaw].filter(Boolean).join(' '));
   /* DAIRY or MEHADRIN is set apart from the seal's wording, but can be part of a name (KOSHER DAIRY MIAMI). */
   const full = ownerWords([d.printedAgencyText, d.hebrewRaw].filter(Boolean).join(' '));
+  /* Russian wording is not compared below. Only a whole recorded name is that agency, and an approval still needs the picture confirmed.
+     Beside a K, any other Russian name can be somebody else's. */
+  const russian = t => (String(t || '').toLowerCase().match(/[\u0400-\u04ff]+/g) || []).filter(w => !/^(ка?ошер|кашер|мехадрин|пар[еэ]?в|молочн|мясн|песах|продукт|на$|для$)/.test(w)).join(' ');
+  const inRussian = russian(d.sealPrintedText ?? d.printedAgencyText);
+  if (inRussian.length > 2 && !read.plain.trim() && /^K?$/.test(letters)) {
+    const o = owners.find(({ x }) => [x.name || x.symbol, ...(x.aliases || [])].some(n => russian(n) === inRussian)), t = o && (o.x.name ? candAgency(o.x) : candNot(o.x));
+    if (o && !o.x.name && !generallyRecommended(o.x) && !kosharotApplies(o.x) && !sourceApprovedGeneral(o.x)) return { type: 'not', det: d, cands: [t], basis: 'seal-owner' };
+    return o || r.type === 'agency' || r.type === 'not' ? { ...r, type: 'picker', cands: dedupeCands([t, ...(r.cands || [])].filter(Boolean)) } : r;
+  }
   const line = ownerLine(d.shape || d.enclosingShape, d.starPoints);
   const marks = new Set(Object.keys(OWNER_MARKS).filter(m => OWNER_MARKS[m].test(marksText) && m !== line && !(m === 'star' && line.startsWith('star'))));
   owners.drawn.forEach(([m, rx]) => { if (rx.test(marksText) && m.replace(/s$/, '') !== line) marks.add(m); });
@@ -12234,7 +12277,7 @@ function settleSealOwner(d, r) {
   hits.forEach(h => { if (!best.has(h.o) || h.n.length > best.get(h.o).n.length) best.set(h.o, h); });
   /* All that is printed is one agency's own short name (K-ALEPH). */
   const exactly = owners.filter(o => o.full.has(read.said.trim())), itself = exactly.length === 1 && read.tells.size > 0;
-  if (itself && !best.has(exactly[0])) best.set(exactly[0], { o: exactly[0], n: read.said, own: true, exact: true, tells: read.tells, all: read.all });
+  if (read.tells.size) exactly.forEach(o => { if (!best.has(o)) best.set(o, { o, n: read.said, own: true, exact: true, tells: read.tells, all: read.all }); });
   /* The chief rabbinate beside a named body is its approval line, not the certifier. */
   if (best.size > 1) [...best.keys()].filter(o => /chief rabbinate of israel/i.test(o.x.name || o.x.symbol)).forEach(o => best.delete(o));
 
@@ -12341,7 +12384,9 @@ function settleSealOwner(d, r) {
     if (hinted.length && hinted.length <= 4 && !spoken) return pick(hinted.map(tile), cands);
     /* A certifying body, or, beside a bare K, any name at all (TULSA): many agencies put their own name around a K. */
     const other = t => (OWNER_BODY.test(t) || (letters === 'K' && t.length > 2 && t !== 'fish' && read.tells.has(ownerFold(t)))) && !said[0].words.has(ownerFold(t));
-    return wordless && read.plain.trim().split(' ').some(other) ? pick(cands) : r;
+    if (wordless && read.plain.trim().split(' ').some(other)) return pick(cands);
+    /* Letters in an outline that was not made out: everybody whose real seal has them. */
+    return r.type === 'picker' && letters.length > 1 && line === 'other' && !read.tells.size ? pick(cands, owners.filter(bears).map(tile)) : r;
   }
   const whole = o => best.has(o) && [read.said, full.said].includes(best.get(o).n);   /* its name is all that is printed */
   if (sure && named.includes(said[0]) && (!worded.size || worded.has(said[0]) || whole(said[0]))) {
@@ -12371,10 +12416,31 @@ function settleSealOwner(d, r) {
   if (doubt || others.length || !fits || !drawn) return pick(tile(it), others.map(tile), cands);
   return { type: it.x.name ? 'agency' : 'not', det: d, cands: [tile(it)], basis: 'seal-owner' };
 }
+/* A mark whose agency nobody has identified (KJ, KR, SKA) is known by its seal alone. When a named agency prints the same
+   seal, reading that agency's name does not rule the other one out: both are shown, each with its own ruling. */
+function withUnidentified(d, r) {
+  const owners = sealOwners(), of = c => owners.find(o => o.x === (c.kind === 'agency' ? agencyByName(c.name) : c.entry || notBySymbol(c.symbol)[0]));
+  const said = (r.cands || []).map(of).filter(o => o && !o.x.name);
+  const same = (u, o) => u.looks.some(s => { const theirs = s.letters.length > 1 ? o.looks.filter(t => t.letters === s.letters) : [];
+    return theirs.length && (s.tells.size ? theirs.some(t => t.tells.size === s.tells.size && [...t.tells].every(w => s.tells.has(w))) || [...o.names.keys()].some(n => s.said.includes(n))
+      : theirs.every(t => !t.all.size) && theirs.some(t => t.line === s.line)); });
+  const more = owners.filter(u => /^Agency identity not verified/.test(u.x.agency || '') && !said.includes(u) && said.some(o => same(u, o)));
+  return more.length ? { ...r, type: 'picker', oneOf: undefined, cands: dedupeCands([...r.cands, ...more.map(u => candNot(u.x))]) } : r;
+}
+/* One agency without a picture on file cannot be tapped. When its whole name was read and it has no approval, the answer names it. */
+function withoutPicture(d, r) {
+  const c = r.type === 'picker' && (r.cands || []).length === 1 && r.cands[0];
+  if (!c || c.kind !== 'not' || safeUrl(c.img)) return r;
+  const o = sealOwners().find(y => y.x === (c.entry || notBySymbol(c.symbol)[0]));
+  const read = ownerWords([d.sealPrintedText ?? d.printedAgencyText, d.sealHebrewText ?? d.hebrewRaw].filter(Boolean).join(' '));
+  const named = o && [...o.names].some(([n, how]) => how.own && read.said.includes(n) && (how.tells.size > 1 || read.tells.size === 1));   /* RABBI MENDY COHEN is not Rabbi Mendy */
+  return named && !generallyRecommended(o.x) && !kosharotApplies(o.x) && !sourceApprovedGeneral(o.x)
+    ? { ...r, type: 'not' } : r;
+}
 function classifySymbol(d) {
   let r = classifySymbolRaw(d);
   if (r && r.type === 'not' && r.cands && r.cands.length && r.cands.every(c => c && c.kind === 'agency')) r = { ...r, type: 'agency' };
-  if (r && d && typeof d === 'object' && !Array.isArray(d)) r = settleSealOwner(d, r);
+  if (r && d && typeof d === 'object' && !Array.isArray(d)) r = withoutPicture(d, withUnidentified(d, settleSealOwner(d, r)));
   /* P4/v180 not-recommended evidence bar: see
      notRecommendedEvidence -- dated citation + distinctive
      wording/geometry/key letter + no contradicting name, else
@@ -17024,7 +17090,7 @@ window.submitPicker = function (btn) {
     ? '<ul class="outcome-list">' + outcomes.map(o =>
         `<li>${esc(o.head)}</li>`).join('') + '</ul>' : '';
   target.innerHTML = oneScanResponse(
-    `<article class="card verdict"><h3>${esc(head)}</h3><p class="plain-verdict"${shareAttrsHtml(shareWhy, shareSource)}>${esc(plain)}</p>${outcomeList}${factsHtml}${resultSourceLineHtml(shareSource)}${passoverLineHtml()}</article>`
+    `<article class="card verdict"><h3>${esc(head)}</h3><p class="plain-verdict"${shareAttrsHtml(shareWhy, shareSource)}>${esc(plain)}</p>${outcomes.map(o => connectionHtml(o.entry)).join('')}${outcomeList}${factsHtml}${resultSourceLineHtml(shareSource)}${passoverLineHtml()}</article>`
     + uploadedSymbolHtml({ matched: outcomes.map(o => o.matched) })
     + safetyNotesHtml({ alertEntries: outcomes.map(o => o.entry).filter(Boolean) })
     + pickerCorrectionBtn
@@ -17438,7 +17504,7 @@ function verdictCard(matches, symbolHits, decision) {
      data-share-* so Share/Copy still carry the scope caveat. */
   const sourceText = sourceStampText(dec).replace(/^Source:\s*/i, '');
   const factsOnly = facts.length ? `<p><strong>On the label: ${esc(facts.join(' · '))}</strong></p>` : '';
-  return `<article class="card verdict ${productTheme().cls}">${themePill()}<h3>${esc(v)}</h3><p class="plain-verdict"${shareAttrsHtml(why, sourceText)}>${esc(plain || why)}</p>${factsOnly}${resultSourceLineHtml(sourceText)}${passoverLineHtml()}${btn}<p class="ask-rav-line">When in doubt, ask your rabbi.</p></article>`;
+  return `<article class="card verdict ${productTheme().cls}">${themePill()}<h3>${esc(v)}</h3><p class="plain-verdict"${shareAttrsHtml(why, sourceText)}>${esc(plain || why)}</p>${notEntries.map(connectionHtml).join('')}${factsOnly}${resultSourceLineHtml(sourceText)}${passoverLineHtml()}${btn}<p class="ask-rav-line">When in doubt, ask your rabbi.</p></article>`;
 }
 
 /* Correction log (audit Dec 19): local-only, never read back into a

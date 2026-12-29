@@ -116,6 +116,70 @@ class Rows(unittest.TestCase):
         row = ask(kosher.LIQUOR, "Grey Goose", "Cherry Vodka")["rows"][0]
         self.assertEqual((row["version"], row["headline"]), ("Assorted Flavored Vodkas", "Not recommended"))
 
+    def test_a_row_that_names_no_certifier(self):
+        """Such a row needs a kosher symbol on the bottle, so a word that is no kosher symbol is not enough, and nobody is made the certifier."""
+        unnamed = [e for e in rows(kosher.LIQUOR) if e["symbolRequired"] and not e["hashgacha"]]
+        self.assertGreater(len(unnamed), 10)
+        for e in unnamed:
+            for seen in ("", "K", "plain K", "none", "no", "unknown", "vegan", "unreadable", "recycling", "kosher", "R", "triangle K", "gluten free"):
+                got = drinks.verdict_for(e, {"today": TODAY, "symbolSeen": seen})
+                self.assertNotIn(got["kind"], YES, (names(e), seen))
+        for seen in ("OU", "OK", "Star-K", "cRc", "KLBD", "KSA"):
+            out = ask(kosher.LIQUOR, "Camino", "Camino Real", seen)
+            self.assertEqual(out["headline"], "Recommended", seen)
+            self.assertNotIn("Certified by STAR-K", out["say"])
+            self.assertNotIn("certified_by", out["rows"][0])
+
+    def test_a_name_in_one_piece(self):
+        """The whole name without --brand and --version gives the same answer as with them."""
+        def whole(files, words):
+            return kosher.drink(CAT, argparse.Namespace(brand="", version="", words=words, symbol="", today="2026-12-20"), files)["headline"]
+        for files, brand, version in ((kosher.LIQUOR, "Grey Goose", "VX Vodka"), (kosher.LIQUOR, "Grey Goose", "Cherry Vodka"),
+                                      (kosher.LIQUOR, "Grey Goose", "Vodka"), (kosher.LIQUOR, "Belvedere", "Mango Vodka"),
+                                      (kosher.LIQUOR, "Buffalo Trace", ""), (kosher.SLURPEE, "7-Up", "USA"), (kosher.LIQUOR, "Jim Beam", "Apple")):
+            words = (brand + " " + version).strip()
+            self.assertEqual(whole(files, words), ask(files, brand, version)["headline"], words)
+
+    def test_whose_row_a_name_gets(self):
+        """A name gets its own row or a question, and never the row of another brand or another drink of the brand."""
+        def said(words="", brand="", version="", files=kosher.LIQUOR):
+            out = kosher.drink(CAT, argparse.Namespace(brand=brand, version=version, words=words, symbol="", today="2026-12-20"), files)
+            return out["headline"], [(r["brand"], r["version"]) for r in out["rows"]]
+        ask_which = "Which one matches yours?"
+        for words in ("Heineken 0.0", "Heineken 0.0 beer"):
+            self.assertEqual(said(words), (ask_which, [("Heineken 0.0", "Alcohol-Free Beer")]))
+        for words in ("Grey Goose La Poire", "Bacardi Coconut", "Bacardi Limon", "Zubrowka Mango"):       # what the list says about flavors comes first
+            for got in (said(words), said(brand=words), said(brand=" ".join(words.split()[:-1]) if "La" not in words else "Grey Goose", version=words.split()[-1])):
+                self.assertEqual(got[0], ask_which, words)
+                self.assertRegex(got[1][0][1], "Flavored", words)
+        for words, brand in (("Bud Light Seltzer", "Bud Light"), ("Budweiser Seltzer", "Budweiser"), ("Stella Artois Cider", "Stella Artois")):
+            self.assertEqual(said(words)[0], ask_which)
+            self.assertEqual(said(brand=brand, version=words.split()[-1])[0], ask_which)
+            self.assertEqual(said(brand + " beer")[0], "Acceptable (not certified)")
+        for words in ("Green Flash West Coast IPA", "Stone West Coast IPA", "Captain Lawrence IPA", "Absolut Lemon"):      # Coast, Lawrence, Lemon
+            self.assertEqual(said(words)[1], [], words)
+        for words, row in (("DeKuyper Sour Apple Pucker", ("DeKuyper", "Sour Apple Pucker")), ("12 year Glenfiddich", ("Glenfiddich", "12")),
+                           ("Leinenkugel Imperial Russian Stout", ("Leinenkugel", "Imperial Russian Stout")), ("Dewar's 12", ("Dewars", "12 Year Old")),
+                           ("Titos Handmade Vodka", ("Tito's", "Handmade Vodka")), ("Titos", ("Tito's", "Handmade Vodka")), ("Baileys", ("Bailey's", "Original Irish Cream")),
+                           ("Effen Vodka", ("Effen Vodka", "Effen Vodka (Flavored)")), ("Terra Brazilis", ("Terra Brazilis (cachaca)", "Terra Brazilis (cachaca)"))):
+            self.assertIn(row, said(words)[1], words)
+        self.assertEqual(said("Sprite Zero", files=kosher.SLURPEE)[0], ask_which)
+
+    def test_every_row_by_its_name_in_one_piece(self):
+        """No row of the lists gets another product's ruling."""
+        for files in (kosher.LIQUOR, kosher.SLURPEE):
+            entries = [e for f in files for e in drinks.expand(CAT.load(f))]
+            for e in entries[::11]:
+                brand, version = str(e["brand"] or ""), str(e["version"] or "")
+                if "(" in brand or re.match("all|assorted|unflavored|flavored", version, re.I):
+                    continue
+                words = version if version.lower().startswith(brand.lower()) else (brand + " " + version).strip()
+                out = kosher.drink(CAT, argparse.Namespace(brand="", version="", words=words, symbol=e.get("hashgacha") or "", today="2026-12-20"), files)
+                own = drinks.verdict_for(e, {"symbolSeen": e.get("hashgacha") or "", "today": "2026-12-20", "symbolKnown": True})
+                if (e["brand"] or e["version"], e["version"]) not in [(r["brand"], r["version"]) for r in out["rows"]]:
+                    self.assertTrue(out["headline"].split(" —")[0] == own["headline"].split(" —")[0]
+                                    or re.match("Which|Check|Lists", out["headline"]), (words, out["headline"], own["headline"]))
+
 
 if __name__ == "__main__":
     unittest.main()

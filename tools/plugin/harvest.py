@@ -72,8 +72,9 @@ def codes():
 def loose_names():
     """Recorded names the app does not take as certain, with the agencies it offers instead."""
     from build_data import names
-    ids = {ref: key for ref, key, _ in appdata.rows()}
-    asked = [(key, name, shape) for _, key, row in appdata.rows() for name in names(row) for shape in ("none", "circle-single-ring")]
+    ids, again = {ref: key for ref, key, _ in appdata.rows()}, appdata.repeats()
+    asked = list(dict.fromkeys((again.get(key, key), name, shape) for _, key, row in appdata.rows() for name in names(row)
+                               for shape in ("none", "circle-single-ring")))
     forms = []
     for _, name, shape in asked:
         field = "hebrewText" if re.search("[\u0590-\u05ff]", name) else "printedText"
@@ -92,7 +93,7 @@ def real_seals():
     """real-seals.txt as data. "sure": letters alone in this outline are enough for the app to name this agency."""
     sys.path[:0] = [str(HERE.parents[1] / "claude-plugin/skills/is-it-kosher/scripts")]
     from kosherlib.seals import clean
-    ids, rows = {ref: key for ref, key, _ in appdata.rows()}, []
+    ids, again, rows = {ref: key for ref, key, _ in appdata.rows()}, appdata.repeats(), []
     for line in (HERE / "real-seals.txt").read_text("utf-8").splitlines():
         if not line or line.startswith("#"):
             continue
@@ -102,7 +103,7 @@ def real_seals():
         star = int(shape[4:]) if shape.startswith("star") else 0
         r = clean({"letters": letters, "shape": "star" if star else shape, "star_points": star, "marks": [mark] if mark else [],
                    "name": name, "hebrew": hebrew})
-        rows.append({"id": key, **{k: r[k] for k in ("letters", "shape", "star_points", "marks", "name", "hebrew")}})
+        rows.append({"id": again.get(key, key), **{k: r[k] for k in ("letters", "shape", "star_points", "marks", "name", "hebrew")}})
     app = {"circle": "circle-single-ring", "double-circle": "circle-double-wall", "map": "map-outline"}
     forms = [dict(reading(r["letters"], "star%d" % r["star_points"] if r["star_points"] else app.get(r["shape"], r["shape"]), (r["marks"] or [""])[0]),
                   printedText=r["name"], hebrewText=r["hebrew"]) for r in rows]
