@@ -104,7 +104,9 @@ def readings(n, seed=5):
         out.append(r)
     for r in out:                               # "KA" is only letters, and "OU Kitniyot" is OU's seal with a product word
         c, wrapped = seals.clean(r), r.pop("wrapped", False)            # "kosher for Passover" beside a name changes nobody
-        if c["status"] and not wrapped or c["letters"] != r["letters"]:
+        level = CAT.agencies[r["truth"]]["name"] if "truth" in r else ""        # without "mehadrin" in print it is the other level
+        if c["status"] and not wrapped or c["letters"] != r["letters"] or r.get("truth") in CAT.rabbinates.ids and (
+                "mehadrin" in level.lower() and not seals.mehadrin_words(" · ".join((r["name"], r["hebrew"])))["yes"]):
             r.pop("truth", None)
     rnd.shuffle(out)
     return out[:max(n, 0)] if n < len(out) else out
@@ -113,10 +115,16 @@ def readings(n, seed=5):
 def main():
     asked = readings(int(sys.argv[1]) if len(sys.argv) > 1 else 9000, int(sys.argv[2]) if len(sys.argv) > 2 else 5)
     ids = {ref: key for ref, key, _ in appdata.rows()}
+    # Entries that name one local rabbinate twice: the plugin answers for the rabbinate.
+    twice = {"rabbi-moshe-cohen-rabbanut-har-hevron": "rabbanut-har-hebron", "rabbinate-of-safed-dairy": "rabbanut-tzfat",
+             "rabbanut-ramat-hagolan-mehadrin": "rabbanut-ramat-hagolan-golan", "rabbanut-mateh-yehuda-mehadrin": "rabbanut-mateh-yehuda"}
+    ids = {ref: twice.get(key, key) for ref, key in ids.items()}
     app = harvest.ask([app_form(r) for r in asked])
     tally, bad, other, lost, wrong = collections.Counter(), [], [], [], {"plugin": [], "app": []}
     for r, theirs in zip(asked, app):
+        r.update({"truth": twice.get(r["truth"], r["truth"])} if "truth" in r else {})
         mine = seals.compare_reads(CAT, seals.clean(r), seals.clean(r))
+        mine["ids"] = [twice.get(k, k) for k in mine["ids"]]
         cands = [(ids.get(c["ref"], c["ref"]), c["green"]) for c in theirs.get("cands", [])]
         app_sure = theirs["type"] in ("agency", "not") and len(cands) == 1
         agency = CAT.agencies[mine["ids"][0]] if mine["sure"] else {}       # without a picture, only its full name will do
@@ -129,6 +137,7 @@ def main():
         # against the photo.
         c = seals.clean(r)
         same = same or (r["name"] or r["hebrew"]) and not CAT.telling(norm(c["name"] + " " + c["hebrew"])) and cands and mine["ids"][:1] == [cands[0][0]]
+        only = only or mine["ids"][:1] and mine["ids"][0] in CAT.rabbinates.ids and (mine["ids"][0], True) in cands      # its level is printed
         if green and mine["ids"][0] not in (app_sure and cands[0][0], r.get("truth")) and not same and not only:
             bad.append(line)
         if mine["sure"] and not green and not (app_sure and cands[0][0] == mine["ids"][0]):

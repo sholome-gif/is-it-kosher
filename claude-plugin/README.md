@@ -9,7 +9,7 @@ It also answers questions about kosher alcohol, Slurpee flavors, foods that usua
 **Claude Code**
 
 ```
-/plugin marketplace add NYCandrun/is-it-kosher
+/plugin marketplace add sholome-gif/is-it-kosher
 /plugin install is-it-kosher@is-it-kosher
 ```
 
@@ -22,7 +22,7 @@ Attach a photo and ask, for example: "Is this kosher symbol good?", "Whose hechs
 - One package in each photo, close enough to read the symbol. A second photo of just the symbol helps.
 - When two symbols look alike, Claude shows you pictures and asks which one is yours.
 - A "Recommended" answer says who recommends the symbol. Claude then asks if you want a link directly to the list.
-- "Check needed" means that the lists do not settle it.
+- "Check needed" means that the lists do not settle it. For an Israeli hechsher that is on no list, Claude says what it is, gives a link, and tells you to ask your rav.
 - Some lists carry an end date. After it, their answers become "Check needed" until the list is updated. Ask "How old are the lists?" to see the dates.
 
 For a final ruling, ask your rabbi.

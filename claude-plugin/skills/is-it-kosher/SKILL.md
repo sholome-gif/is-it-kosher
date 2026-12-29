@@ -31,7 +31,7 @@ It needs only Python, and no network. Keep the photo pieces and notes you make i
 5. **Run `seal readings.json --out DIR`** and do what `next` says:
    - `search`: look for seals again.
    - `read-again`: a second reading is missing, or the two readings do not agree about dairy, meat or pareve beside the seal. `do` says what to look at again.
-   - `compare`: open the sheet it made and hold the seal in the photo against each picture. Then put every code in that seal's `same` or `different`, and run it again. Similar is not the same, and if the photo does not let you tell, it is `different`. Color, tilt, thicker or thinner lines, a bend in the package, and an added plant number or dairy or pareve wording are not differences.
+   - `compare`: open the sheet it made and hold the seal in the photo against each picture. Then put every code in that seal's `same` or `different`, and run it again. Similar is not the same, and if the photo does not let you tell, it is `different`. Two pictures can show one seal; then both are `same`. Color, tilt, thicker or thinner lines, a bend in the package, and an added plant number or dairy or pareve wording are not differences.
    - `ask`: first give every answer that is already there, in `other_seals` and `in_words`. Then show the person the sheet and ask them the question it gives. Put the code of their choice in `picked` (`none` if none matches exactly) and run it again. Do not choose for them, and do not say which agencies the pictures belong to. If none matches, or the seal in the photo is small or blurred, ask for a closer photo of just the seal.
    - `answer`: finished. With more than one hechsher, `other_seals` holds the answers for the other symbols, and `in_words` those for supervision that is stated in words only.
 
@@ -44,8 +44,9 @@ If a photo cannot be opened as a file, read it as you see it. Ask for a close-up
 Read `references/answers.md` before the first answer. In short:
 
 - **Respond to every hechsher in the picture, not only the first or the best one.** Say how many there are. Give the main answer, then one for each entry in `other_seals`, with its own headline and who recommends it, then each entry in `in_words`.
-- Give `headline`, then `say`, **word for word**. Then `recommended_by`, the label line and `source` if there are any, and `close`.
+- Give `headline`, then `say`, **word for word**. Then `recommended_by`, `about`, the label line and `source` if there are any, and `close`.
 - **Say who recommends it.** With every "Recommended", give `recommended_by` word for word. Then end with the question in `ask_link`. Give the links in `list_links` only when the person says yes, and only those links, each with its list's name.
+- **An answer with `about`** is for an Israeli hechsher that is on no list: `say` tells what it is and to ask a rav, and `about` has a link to its website or to an official page. Give both, also for an entry in `in_words`.
 - Add nothing of your own about an agency, a rabbi or a ruling, good or bad. If the person wants to know more, show what `more` holds, in its own words.
 - A symbol that is not recommended, or not found, does not make the food not kosher. Never say that it does.
 - Do not turn "Check needed" into a yes or a no.
@@ -69,7 +70,7 @@ Read `references/food-lists.md` for these.
 | a logo that is not a kosher symbol (halal, vegan, gluten-free) | `mark WORDS` |
 | how old the lists are | `about` |
 
-The symbol on the package comes before any of these lists.
+The symbol on the package comes before any of these lists. When a bottle has no symbol, or none that could be settled, look the drink up as well.
 
 ## Always
 

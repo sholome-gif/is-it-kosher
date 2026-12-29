@@ -24,7 +24,7 @@ def answer(row, passover):
 
 def ours(row):
     line = answer(row, True).get("answer", {}).get("passover") or ""
-    passover = ("no" if "label says NOT" in line else "yes" if "wording read on the label" in line
+    passover = ("no" if "label says NOT" in line or "does not cover Passover, and no" in line else "yes" if "wording read on the label" in line
                 else "unknown" if "not confirmed" in line else "no line: " + line)
     out = answer(row, False)
     say = json.dumps(out.get("answer", {}).get("say", ""), ensure_ascii=False).lower()

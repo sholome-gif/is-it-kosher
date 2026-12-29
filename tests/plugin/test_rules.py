@@ -93,17 +93,18 @@ class Known(unittest.TestCase):
         s.update(same=own, different=[c for c in out["seals"][0]["pictures"] if c not in own])
         self.assertTrue(headline(ask(s)).startswith("✅"))
 
-    def test_plain_k_only_after_the_real_seals(self):
-        """United Mehadrin prints a K in an oval: hold its picture against the photo before saying "plain K"."""
+    def test_a_k_in_an_oval_is_not_the_plain_k(self):
+        """United Mehadrin prints a K in an oval, and the ring of OK Kosher looks oval on a can: hold their pictures against the photo."""
         s = seal(letters="K", shape="oval")
-        out = ask(s)
-        self.assertEqual(out["next"], "compare")
-        shown = out["seals"][0]["pictures"]
-        self.assertEqual({CAT.by_picture[c] for c in shown}, {"united-mehadrin-kosher"})
-        self.assertEqual(headline(ask(dict(s, same=[], different=shown))), "❌ Not recommended — Plain K")
-        same = ask(dict(s, same=shown, different=[]))
-        self.assertEqual(same["next"], "ask")
-        self.assertEqual(CAT.by_picture[same["seals"][0]["pictures"][0]] if same["seals"] else "", "united-mehadrin-kosher")
+        shown = ask(s)["seals"][0]["pictures"]
+        self.assertEqual({CAT.by_picture[c] for c in shown}, {"united-mehadrin-kosher", "ok-kosher-certification"})
+        for key in ("united-mehadrin-kosher", "ok-kosher-certification"):
+            same = [c for c in shown if CAT.by_picture[c] == key][:1]
+            self.assertEqual(headline(ask(dict(s, same=same, different=[c for c in shown if c not in same]))), "✅ Recommended — " + CAT.agencies[key]["name"])
+        none = dict(s, same=[], different=shown)
+        self.assertEqual(ask(none)["next"], "ask")
+        self.assertTrue(headline(ask(dict(none, picked="none"))).startswith("⚠️"))
+        self.assertEqual(headline(ask(seal(letters="K", shape="none"))), "❌ Not recommended — Plain K")
 
     def test_real_seals(self):
         """Every real seal is known: never another agency's answer, and its own picture is there whenever we ask."""
@@ -251,11 +252,12 @@ class Known(unittest.TestCase):
                              ("CERTIFIED KOSHER BY U.S. Kosher Supervision SINCE 1957", "u-s-kosher-supervision"),
                              ("CERTIFIED BY Orthodox Union USA", "orthodox-union"), ("Rabbinical Council of California USA", "rabbinical-council-of-california"),
                              ("Badatz Iggud Rabbonim Kosher - Parev", "bir-badatz-iggud-rabbonim"), ("Shomron Rabinate Mehadrin", "rabbanut-shomron-mehadrin"),
+                             ("Rabbanut Shomron Mehadrin", "rabbanut-shomron-mehadrin"),
                              ("תחת השגחת מועצה דתית ירושלים", "rabbanut-jerusalem"), ("רבנות ירושלים ישראל", "rabbanut-jerusalem"),
                              ('בד"ץ מהדרין תשפ"ד', "badatz-mehadrin")):
             found = name(wording)
             self.assertEqual((found["sure"], found["ids"]), (True, [key]), wording)
-        for wording in ("Congregation Beth Israel NY", "BADATZ MEHADRIN DE MEXICO", "KEHILLA KOSHER UK", "KOSHER SUPERVISION USA", "KOSHER UK UKRAINE", "KASHER DE OK", "KASHER DE KLBD", "Rabbanut Shomron Mehadrin", "KOSHER DE UK"):
+        for wording in ("Congregation Beth Israel NY", "BADATZ MEHADRIN DE MEXICO", "KEHILLA KOSHER UK", "KOSHER SUPERVISION USA", "KOSHER UK UKRAINE", "KASHER DE OK", "KASHER DE KLBD", "KOSHER DE UK"):
             self.assertFalse(name(wording)["sure"], wording)
 
     def test_russian_beside_the_letters(self):
@@ -384,8 +386,8 @@ class Known(unittest.TestCase):
         self.assertTrue(out["do"].startswith("First give the person every answer"))
         self.assertIn("לא כולל פסח", out["seals"][0]["on_the_label"])
         self.assertNotIn("note", out["other_seals"][0])                                                             # the other seal says that
-        self.assertEqual((out["note"], out["close"]), ("the package says it is not for Passover", CAT.load("words")["close"]))
-        self.assertIn("NOT Kosher for Passover", settle(gat, eidah, product="Bamba", real="nobody", passover=True)["passover"])
+        self.assertEqual((out["note"], out["close"]), ("one hechsher on the package says that it does not cover Passover", CAT.load("words")["close"]))
+        self.assertIn("so it is not confirmed for Pesach", settle(gat, eidah, product="Bamba", real="nobody", passover=True)["passover"])
         self.assertIn("depends on which symbol", settle(seal(letters="K", shape="circle"), real="nobody", passover=True)["passover"])
         words = lambda *lines, seals=(eidah,), **more: settle(*seals, in_words=list(lines), **more)
         say = lambda out: [w["say"] for w in out.get("in_words", [])]
@@ -482,6 +484,17 @@ class Known(unittest.TestCase):
             for need in ("yes", "usually-not"):
                 got = headline(ask(product=product, label=label, needs_symbol=need, searched=True))
                 self.assertEqual(got == "ℹ️ Usually no hechsher needed", none_needed, (product, label, got))
+
+    def test_a_food_with_a_drink_in_its_name(self):
+        said = lambda product, kind: headline(ask(product=product, product_type=kind, needs_symbol="yes", searched=True))
+        for food in ("rye bread", "sourdough rye", "seeded rye", "rye crackers", "rye flour", "crispbread rye", "pasta sauce vodka", "scotch broth",
+                     "scotch eggs", "scotch bonnet sauce", "bourbon biscuits", "bourbon pecan pie", "irish whiskey marmalade"):
+            for product, kind in (("Some brand", food), (food, food), (food.title(), "")):
+                self.assertEqual(said(product, kind), "❌ No hechsher found on this photo", (product, kind))
+        for product, kind in (("Smirnoff", "vodka"), ("Smirnoff Vodka 750 ml", ""), ("Jim Beam", "Kentucky straight bourbon whiskey"),
+                              ("Old Overholt", "straight rye whiskey"), ("Glenfiddich 12 Year Old Single Malt Scotch Whisky", ""), ("Luksusowa", "potato vodka"),
+                              ("Bulleit", "rye whiskey, 90 proof")):
+            self.assertEqual(said(product, kind), "ℹ️ Usually no hechsher needed", (product, kind))
 
     def test_passover_and_milk_in_the_answer(self):
         line = lambda s=OU, **more: settle(seal(**s), passover=True, **more)["answer"]
@@ -690,13 +703,60 @@ class NeverBreak(unittest.TestCase):
                     agency = CAT.agencies[a["ids"][0]]
                 else:                           # several fit: one picture alone is the same, and both readings fit that seal
                     hits = {CAT.by_picture[c] for c in s["same"]} & set(a["fits"]) & set(b["fits"])
+                    if not hits and all(not s[k].get("letters") and s[k].get("shape") not in seals.DRAWN for k in ("first", "second")):
+                        hits = {CAT.by_picture[c] for c in s["same"]} & set(a["named"]) & set(b["named"])      # words only, with its whole name
                     agency = CAT.agencies[min(hits)] if hits else {"pictures": [], "status": ""}
                 spelled = not agency["pictures"] and a.get("spelled") and b.get("spelled")
                 matched = spelled or set(s["same"]) & set(agency["pictures"]) and not set(s["same"]) - set(agency["pictures"])
-                fits = agency["status"] in ("recommended", "limited") and seals.covers(agency, text, "")
+                fits = agency["status"] in ("recommended", "limited") and seals.covers(agency, text)
                 good += bool(matched and fits and not s["first"].get("registered"))
             self.assertGreater(good, 0, json.dumps([out['answer'], p], ensure_ascii=False))
         return green
+
+    def test_what_never_creates_a_yes(self):
+        with ProcessPoolExecutor(4) as pool:
+            done = [sum(x) for x in zip(*pool.map(never_a_yes, range(10, 14)))]
+        for n in done:
+            self.assertGreater(n, 60, done)     # each kind of yes must come up
+
+    def never_a_yes(self, seed):
+        """The order of the two readings changes nothing, and neither a denial nor less evidence turns an answer into a yes."""
+        self.codes, self.rows = list(CAT.lookalikes), list(CAT.agencies.values())
+        self.pictures = list(CAT.by_picture)
+        rnd, count = random.Random(seed), [0, 0, 0]
+        words = ["", "", "Kosher for Passover", "כשר לפסח", "Not for Passover", "Mehadrin", "כשר למהדרין", "Not Mehadrin", "Not kosher", "Kosher for Passover certification pending"]
+        mehadrin = [k for k, a in CAT.agencies.items() if a["basis"] == ["kosharot-mehadrin"] and "ehadrin" not in a["name"] and a["pictures"]]
+        yes = lambda out: (headline(out).startswith("✅"), str(out.get("answer", {}).get("passover")).startswith("Kosher for Passover"))
+        said = lambda out: (headline(out), out.get("answer", {}).get("passover"))
+        for _ in range(600):
+            if rnd.random() < .6:               # a seal that both readings know
+                key = rnd.choice(["orthodox-union", "ok-kosher-certification", rnd.choice(mehadrin)])
+                r = {"orthodox-union": dict(OU), "ok-kosher-certification": dict(letters="K", shape="circle")}.get(key) or dict(name=CAT.agencies[key]["name"], shape="circle")
+                near = seals.look_beside(CAT, key, seals.clean(r), [])[1]
+                p = {"photo": PHOTO, "product": "Cookies", "seals": [{"first": dict(r), "second": dict(r), "same": CAT.agencies[key]["pictures"], "different": near}]}
+            else:
+                key, p = "", self.package(rnd)
+            p.update(passover=rnd.random() < .6, label=rnd.choice(words + [""] * 6))
+            for s in p["seals"]:
+                for k in ("first", "second"):
+                    if s[k] and rnd.random() < .7:
+                        s[k]["status_words"] = rnd.choice(words)
+                if s["second"] and rnd.random() < .6:
+                    s["second"]["status_words"] = s["first"].get("status_words", "")
+            out = answers.package(CAT, p)
+            green, passover = yes(out)
+            count = [count[0] + green, count[1] + passover, count[2] + (green and key in mehadrin)]
+            if all(s["second"] for s in p["seals"]):
+                swapped = dict(p, seals=[dict(s, first=s["second"], second=s["first"]) for s in p["seals"]])
+                self.assertEqual(said(answers.package(CAT, swapped)), said(out), json.dumps(p, ensure_ascii=False))
+            for denied in answers.LABEL_SAYS:
+                more = yes(answers.package(CAT, dict(p, label_says=[denied])))
+                self.assertFalse(more[0] and not green or more[1] and not passover, (denied, p))
+            self.assertEqual(yes(answers.package(CAT, dict(p, label_says=["passover-unclear"]))), (green, False), p)
+            self.assertFalse(yes(answers.package(CAT, dict(p, label_says=["not-kosher"])))[0] or yes(answers.package(CAT, dict(p, label_says=["not-certified"])))[0], p)
+            less = yes(answers.package(CAT, dict(p, seals=[{k: v for k, v in s.items() if k != "same"} for s in p["seals"]])))
+            self.assertFalse(less[0] and not green, p)
+        return count
 
     def test_nonsense_is_refused(self):
         rnd = random.Random(4)
@@ -706,7 +766,7 @@ class NeverBreak(unittest.TestCase):
             if rnd.random() < .5:
                 s["first"] = {k: rnd.choice(junk) for k in ("letters", "shape", "marks", "star_points", "name", "hebrew", "beside")}
                 s["second"] = {k: rnd.choice(junk) for k in ("letters", "shape", "marks", "star_points", "name", "hebrew", "beside")}
-            p = {k: rnd.choice(junk) for k in ("photo", "product", "label", "passover", "needs_symbol", "searched", "view")}
+            p = {k: rnd.choice(junk) for k in ("photo", "product", "label", "label_says", "passover", "needs_symbol", "searched", "view")}
             p["seals"] = rnd.choice([[s], [s, s], rnd.choice(junk)])
             out = answers.package(CAT, p)
             self.assertFalse(headline(out).startswith("✅"), json.dumps(p))
@@ -714,6 +774,10 @@ class NeverBreak(unittest.TestCase):
 
 def random_packages(seed):
     return NeverBreak().random_packages(seed)
+
+
+def never_a_yes(seed):
+    return NeverBreak().never_a_yes(seed)
 
 
 if __name__ == "__main__":

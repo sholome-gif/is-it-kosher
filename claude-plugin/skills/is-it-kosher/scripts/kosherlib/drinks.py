@@ -305,6 +305,25 @@ def _has(words, text):
     return bool(re.search(r"\b(" + words + r")\b", text, re.A))
 
 
+_SPIRITS = {"vodka", "whisky", "whiskey", "bourbon", "scotch", "rye"}
+_SAID_OF_SPIRITS = set("american blended bottle cl distilled from grain grains plain unflavored unflavoured irish kentucky tennessee straight single "
+                       "double malt malts malted corn wheat wheated barley potato potatoes a the of and in years year yr yrs old aged small batch "
+                       "barrel cask strength proof abv alc vol liquor spirit spirits alcohol alcoholic beverage drink premium classic original pure "
+                       "neutral highland speyside islay lowland peated smoky bottled bond sour mash ml l liter litre style product".split())
+
+
+_DISH = set("sauce pasta penne rigatoni bread crackers cake cream chicken cheese cookies glaze soup jam mustard sausage chips chocolate fudge".split())
+
+
+def is_a_spirit(product, kind):
+    """Whether the food named is the spirit itself, and not a food that has the word in its name (rye bread, scotch broth)."""
+    words = norm(kind or product).split()
+    at = [i for i, w in enumerate(words) if w in _SPIRITS]
+    if not at or not kind and (_DISH & set(words) or {words[i] for i in at} == {"rye"}):
+        return False
+    return all(w in _SPIRITS or w in _SAID_OF_SPIRITS or w[:1].isdigit() for w in (words if kind else words[at[-1]:]))
+
+
 def requirement(q):
     """Does this kind of drink need a symbol at all? None when the text names no kind of drink."""
     text = norm(q.get("text") or " ".join(x for x in (q.get("brand"), q.get("version"), q.get("flavor"),

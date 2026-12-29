@@ -1,7 +1,7 @@
 {
   "name": "is-it-kosher",
-  "version": "0.2.9",
+  "version": "0.2.11",
   "description": "Reads the kosher symbols on a photo of a package and looks them up; also alcohol, Slurpee, produce and ingredient lists.",
   "author": { "name": "NYCandrun" },
-  "repository": "https://github.com/NYCandrun/is-it-kosher"
+  "repository": "https://github.com/sholome-gif/is-it-kosher"
 }

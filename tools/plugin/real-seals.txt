@@ -100,6 +100,7 @@ nirbater-rav-rabbi-aaron-teitelbaum | | circle | | נעשה תחת השגחת ה
 rabbi-nuchem-efraim-teitelbaum-volover-rav | VK | circle | VOLOVE KASHRUS
 rabbi-nuchem-efraim-teitelbaum-volover-rav | | circle | | נעשה תחת השגחת הרה״ג נחום אפרים טייטלבוים אבדק״ק וואלאווע
 vaad-hakashrus-belz-usa | | diamond | BELZ KOSHER SUPERVISION RABBI ASHER ECKSTEIN | וועד הכשרות מחזיקי הדת בפיקוח הרב אשר עקשטיין שליט״א
+badatz-belz-israel | | oval | | בהשגחת הבד״צ בא״י מחזיקי הדת | crown
 vaad-harabanim-of-flatbush | VHF | oval | | בהשגחת ועד הכשרות דפלטבוש כשר למהדרין
 vaad-harabanim-of-flatbush | | circle | | ועד הרבנים דפלטבוש מחלקת כשרות
 vaad-hakashrus-of-five-towns-and-far-rockaway | | none | VAAD HAKASHRUS Five Towns Far Rockaway
@@ -140,6 +141,7 @@ kosher-supervisors-of-wisconsin | KSW | circle | KOSHER SUPERVISORS OF WISCONSIN
 orthodox-rabbinical-council-of-british-columbia | BCK | box
 orthodox-rabbinical-council-of-british-columbia | BCK | circle | Orthodox Rabbinical Council of British Columbia | ועד הרבנים
 orthodox-rabbinical-council-of-british-columbia | KV | none | KOSHER CHECK
+orthodox-rabbinical-council-of-british-columbia | K | none | KOSHER CHECK
 orthodox-rabbinical-council-of-british-columbia | | box | KOSHER CHECK
 ottawa-vaad-hakashrut | VH | circle
 ottawa-vaad-hakashrut | | circle | UNDER THE SUPERVISION OF THE OTTAWA VAAD HAKASHRUTH KOSHER
@@ -164,6 +166,7 @@ kosher-supervision-c-i-o-p | | circle | RAV M. ROTTENBERG C.I.O.P. PARIS | הר�
 rabbinate-kehal-yereim-paris | | circle | Rabbinat Orthodoxe Kehal Yereim Paris | קהל יראים פאריס
 rabbi-chaim-yitzchok-eizik-landau | | oval | | בהשגחת משה יהודא ליב לנדא רב אב״ד דבני ברק
 rabbi-chaim-yitzchok-eizik-landau | | oval | | בהשגחת חיים יצחק אייזיק לנדא שבח צבי רוזנבלט
+rabbi-chaim-yitzchok-eizik-landau | | oval | | בהשגחת חיים יצחק אייזיק לנדא שבח צבי רוזנבלט רבני העיר בני ברק
 badatz-she-eris-yisroel | | other | | בהשגחת בד״ץ שארית ישראל
 beth-din-zedek-of-eda-hacharedith-of-jerusalem | | other | | בהשגחת הבד״ץ של העדה החרדית ירושלים
 badatz-mehadrin | | circle | | בהשגחת בד״ץ מהדרין הרב אברהם רובין
@@ -183,7 +186,9 @@ emirates-agency-for-kosher-certificate-eakc | | other | Emirates Agency For Kosh
 kosher-vietnam | KV | circle
 badatz-amsterdam | | circle | Beth Din Tzedek Amsterdam | בית דין צדק דק״ק אמשטרדם
 badatz-beit-yosef | | other | | בהשגחת בד״צ בית יוסף הגאון רבי עובדיה יוסף שליט״א | crown
+badatz-beit-yosef | | other | | בהשגחת בד״צ בית יוסף מיסודו של מרן מאור ישראל הגאון רבי עובדיה יוסף זצוק״ל | crown
 badatz-yoreh-deah | | oval | | בהשגחת בד״ץ יורה דעה הרה״ג שלמה מחפוד שליט״א
+badatz-yoreh-deah | | oval | | בהשגחת בד״ץ יורה דעה בפיקוח הרה״ג שלמה מחפוד שליט״א
 badatz-chatam-sofer-bnei-brak | | circle | | בהשגחת הבד״ץ חוג חתם סופר בני ברק כשר למהדרין
 kashrut-lemehadrin-efrati | | other | | כשרות למהדרין בראשות הגר״י אפרתי שליט״א שע״י מרכז החקלאות ע״פ התורה
 badatz-agudat-israel | | other | | בהשגחת הבד״צ של אגודת ישראל | leaf

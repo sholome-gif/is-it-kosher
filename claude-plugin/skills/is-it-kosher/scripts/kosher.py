@@ -42,7 +42,7 @@ def seal(cat, a):
         return {"error": "The readings could not be read as JSON: %s" % e}
     if not isinstance(given, dict):
         return {"error": "The readings must be one JSON object."}
-    out = answers.package(cat, given)
+    out = answers.package(cat, dict(given, today=a.today))
     for part in [*out.get("seals", []), *(p for p in out.get("other_seals", []) if p.get("next") == "ask")]:
         if a.out and isinstance(part, dict):
             n = part["seal"] if isinstance(part["seal"], int) else part["seal"][0]
@@ -161,7 +161,8 @@ def agency(cat, a):
         by = cat.recommended_by(k) if cat.agencies[k]["status"] == "recommended" else {}
         out.append({"headline": answers.words_for(cat, k, cat.agencies[k]["status"], True)["head"], **by, **cat.lists_of(k),
                     **({"also_listed_as": x["also"]} if "also" in x else {}), **answers.connected(cat, k), "card": x["card"],
-                    "pictures": x["pictures"], **{f: x[f] for f in ("place", "link") if x.get(f)}})
+                    "pictures": x["pictures"], **{f: x[f] for f in ("place", "link") if x.get(f)},
+                    **({"say": "%s %s" % (x["israel"]["what"], answers.ON_NO_LIST), "about": answers.read_about(cat, k)} if "israel" in x else {})})
     res = {"found": len(ids), "agencies": [pictures_in(cat, {"more": x})["more"] for x in out]}
     if len(ids) > 1:
         res["note"] = "Several agencies fit. The same letters can belong to different agencies, so look at the seal itself."
