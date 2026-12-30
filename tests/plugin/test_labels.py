@@ -303,7 +303,8 @@ KOSHER PASSOVER PARVE KITNIOT|CACHER LE PESSAH PAS DE KITNIOT|PAREVE MEHADRIN FO
                            ("כשר לפסח בהשגחת הרבנות. לימות השנה הרגילים בלבד ולא לפסח, הרב לנדא", "split"), ("Supervision does not include Passover. Kosher for Passover, OU-P", "split"),
                            ("השגחת הבד״צ לא כולל פסח", "one"), ("כשר פרווה. השגחת הבד\"ץ אינה כוללת פסח", "one"), ("Our certification does not cover Passover", "one"),
                            ("השגחת הבד״צ לא כולל פסח. לא כשר לפסח", ""), ("Not for Passover. כשר לפסח", ""), ("כשר לכל ימות השנה לא כולל פסח", ""),
-                           ("כשר לימות השנה בלבד", ""), ("Not for Passover", ""), ("כשר לפסח", "")):
+                           ("כשר לימות השנה בלבד", ""), ("Not for Passover", ""), ("כשר לפסח", ""),
+                           ("כשר לפסח קטניות. כשרות הבד״צ לא לפסח", "split"), ("כשרות הבד״ץ אגודת ישראל לא לפסח", "one"), ("כשרות המוצר לא לפסח. כשר לפסח", ""), ("מיץ לא לפסח. כשר לפסח", "")):
             with self.subTest(text):
                 self.assertEqual(seals.leaves_out(text), what)
 

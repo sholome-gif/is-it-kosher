@@ -1,4 +1,4 @@
-# How seals are really printed: each line is read off the pictures bundled for that agency, at full size. Wording
+# How seals are really printed: each line is read off the pictures bundled for that agency, at full size, or off a package. Wording
 # that cannot be read there is left out. The Hamburg seal is read off the
 # picture its entry links to. harvest.py asks the app about each one and makes real-seals.json.
 #
@@ -315,3 +315,58 @@ badatz-she-eris-yisroel | | other | | בהשגחת בד״ץ שארית ישרא�
 badatz-beit-yosef | | other | | בהשגחת בד״צ בית יוסף בנשיאות מרן הראש״ל הגאון רבי עובדיה יוסף שליט״א | crown
 badatz-chug-chatam-sofer-petach-tikva | | other | | למהדרין מן המהדרין בהשגחת הבד״ץ חוג חתם סופר פתח תקוה הכשרות בפיקוח הרב
 rabbinat-hamburg | HK | double-circle | UNDER THE SUPERVISION OF THE RABBINATE HAMBURG | בהשגחת הרב דב לוי ברזילי - ראב״ד דק״ק המבורג כשר | star
+chief-rabbinate-of-russia | KR | circle | KOSHER RUSSIA КОШЕР РОССИЯ | כשר רוסיה
+croatia-kosher | K | oval | CROATIA Chief rabbi Kotel Da-Don | | hebrew-letter-shape
+croatia-kosher | | circle | Kosher Zagreb, Croatia Chief Rabbi Dr. Kotel Da-Don | הרב הראשי כותל דא-דון ק״ק בית ישראל כשר
+eek | EEK | oval | | ועד הכשרות שע״י רבני מזרח אירופה
+eek | EEK | oval | KOSHER
+bk-kosher-balkan-kosher | BK | none | KOSHER | | crown
+tablet-k | K | tablet
+metropolitan-kashruth-council-of-michigan | K | shield
+apple-k | K | other | | | leaf
+apple-k | K | rosette | NFC certified | | leaf
+cherry-k-cherry-k | K | other | | | stem
+crown-k | K | other | | כשר למהדרין | crown
+samech-k | K | other | | | hebrew-letter-shape
+pure-k | K | other
+half-moon-k | K | other
+bk-kosher-balkan-kosher | | circle | UNDER THE HOSHGOCHO OF KOSHER BALKAN RABBI YOEL KAPLAN
+bk-kosher-balkan-kosher | | circle | UNDER THE HOSHGOCHO OF KOSHER BALKAN RABBI YOEL KAPLAN Rav Hamachshir Chief Rabbi of Albania and Montenegro
+badatz-mekor-chaim | | shield | | בהשגחת בד״צ מקור חיים בראשות הרה״ג אליהו בן חיים שליט״א | crown
+badatz-mekor-chaim | BMH | shield | | בהשגחת בד״צ מקור חיים בראשות הרה״ג אליהו בן חיים שליט״א | crown
+lighthouse-kosher | K | other | | | building
+vaad-ha-ir-of-winnepeg | WK | oval
+kosher-certification-service | CK | none
+valley-kosher | VK | none
+canadian-kosher-supervision-inc | CKS | oval
+hawaii-kosher | K | none | KOSHER | | palm
+irvine-vaad-hakashrus | K | none | | | palm
+palm-k | K | other | KEYS KOSHER UNDER THE SUPERVISION OF RABBI YAAKOV ZUCKER | תחת השגחת הרב יעקב צוקער | palm
+kosher-technical-konsultants | K | shield
+vaad-kashrut-hague-kosher-certification-europe | | oval | | פינחס אברהם מייערס אבד״ק האג חופ״ק אנטווערפען יצ״ו
+vaad-kashrut-hague-kosher-certification-europe | | oval | | פינחס אברהם מייערס אב״ד בד״צ כשרות האג
+rabbi-moshe-seckbach | S | circle
+rabbi-moshe-seckbach | SK | none | | בהשגחת הרב מרדכי זעקבאך ובנו הרב משה חיים | hebrew-ring
+rabbi-moshe-seckbach | SK | rosette | | בהשגחת הרב מ.ח. זעקבאך מיסודו של הרב מרדכי זעקבאך זצ״ל | hebrew-ring
+rabbi-moshe-seckbach | S | rosette
+rabbi-moshe-seckbach | SK | rosette
+rabbi-mordechai-seckbach | | circle | | בהשגחת הרב מרדכי זעקבאך אב״ד דק״ק שטראסבורק
+siks | K | oval
+siks | K | oval | | | dots
+siks | SIKS | oval
+rabbi-h-weinberger | | oval | | הלל וויינבערגער אבד״ק סערדאהעלי דיין ומו״צ דק״ק ניטרא מאונט קיסקא
+klbd-london-beis-din | KLBD | circle | | בהשגחת הבד״ץ דקהילה קדושה לונדון והמדינה
+new-square-beth-din-of-kashrus | NSKC | diamond | | בהשגחת בד״ץ לעניני כשרות דשיכון סקווירא יע״א
+kosher-miami-dade-vaad | KM | double-circle | | בהשגחת ועד הכשרות ד׳מיאמי
+kehilla-kosher-heart-k-igud-hakashrus-of-los-angeles | | circle | | איגוד הכשרות לאס אנדזשעלעס השגחת קהילה כשר
+rav-avraham-dov-auerbach-tiberias | | other | | הרב א.ד. אוירבך אב״ד טבריה עוף טוב
+beth-din-de-paris-kbdp | K | none | BDP | | star
+beth-din-de-paris-kbdp | K | circle | BDP | | star
+beth-din-de-paris-kbdp | K | none | | | star
+beth-din-de-paris-kbdp | K | circle | | | star
+beth-din-de-paris-kbdp | K | none | BDP | | dots
+beth-din-de-paris-kbdp | K | circle | BDP | | dots
+beth-din-de-paris-kbdp | K | none | | | dots
+beth-din-de-paris-kbdp | K | circle | | | dots
+beth-din-de-paris-kbdp | K | oval | | | dots
+beth-din-de-paris-kbdp | | double-circle | SOUS LE CONTROLE DU GRAND RABBINAT DE PARIS | כשר

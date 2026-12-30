@@ -181,5 +181,33 @@ class Rows(unittest.TestCase):
                                     or re.match("Which|Check|Lists", out["headline"]), (words, out["headline"], own["headline"]))
 
 
+class EveryBottle(unittest.TestCase):
+    def test_every_whisky_and_vodka_on_the_lists(self):
+        """Under the wordings of a label each is found, and with another age or edition it is not taken for the same bottle."""
+        drinks.find(CAT, drinks.LIQUOR, "x")
+        rows, plain = drinks._rows[drinks.LIQUOR], lambda e: drinks.norm("%s %s" % (e["brand"], drinks._version(e)))
+        words = lambda e: drinks._row_words(str(e["brand"]), drinks._version(e))[1]
+        count, missed = 0, []
+        for e in rows:
+            text, version = plain(e), re.sub(r"\((?:19|20)\d\d\)", "", drinks._version(e))
+            kind = re.search(r"\b(vodka|bourbon|irish|scotch|(?:single )?malt|\d+ (?:year|yo))\b", text)
+            if not kind or re.search(r"\b(?:beer|ale|lager|stout|ipa|cider|wine|port|liqueur|cream|tequila|rum|gin|brandy|cognac|sake|triple sec|vermouth)\b", text):
+                continue
+            count += 1
+            brand = re.sub(r"\([^)]*\)", " ", str(e["brand"]))
+            version = "" if drinks.norm(version) == drinks.norm(brand) or drinks.WILDCARD.match(drinks.norm(version)) else version
+            aged = re.sub(r"\b(\d+) ?(?:years? old|year|yo)\b", r"Aged \1 Years", version, flags=re.I)
+            after = {"vodka": "Vodka 750 ml", "bourbon": "Kentucky Straight Bourbon Whiskey", "irish": "Irish Whiskey"}.get(kind[1], "Whisky 43% alc/vol")
+            for name in {"%s %s" % (brand, version), "The %s %s %s" % (brand, aged, after)}:
+                if not any(x is e or x["sourceOrg"] == e["sourceOrg"] and words(x) >= words(e) - drinks._KIND_OF_BOTTLE for x in drinks._rows_of(rows, name)[0]):
+                    missed.append((name, e["sourceOrg"]))
+            for other in (re.sub(r"\b(\d\d?)\b", lambda m: str(int(m[1]) + 1), "%s %s" % (brand, version), count=1), "%s %s Amontillado" % (brand, version)):
+                if other != "%s %s" % (brand, version):
+                    for x in drinks._rows_of(rows, other)[0]:
+                        self.assertTrue(x is not e or drinks.WILDCARD.match(drinks.norm(drinks._version(e))), (other, e["brand"], drinks._version(e)))
+        self.assertGreater(count, 500)
+        self.assertEqual(missed, [])
+
+
 if __name__ == "__main__":
     unittest.main()

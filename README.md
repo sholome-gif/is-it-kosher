@@ -3,7 +3,7 @@
 Tells you whose kosher symbol (hechsher) is on a package and what the published lists say about it. This repo holds two versions that share the same data:
 
 - **The web app** (v249), live at https://is-it-kosher.netlify.app. It is an installable site that scans a photo of a package.
-- **The Claude plugin** (v0.2.11), which does the same inside Claude. The lists come with it, so it needs no API key and no website.
+- **The Claude plugin** (v0.2.14), which does the same inside Claude. The lists come with it, so it needs no API key and no website.
 
 In both, the AI reads the symbol, and code and the lists decide the answer. A symbol that cannot be settled comes back as "Check needed", never as a yes. Accuracy is still being proven, so for a final ruling, ask your rabbi.
 

@@ -128,7 +128,7 @@ def main():
         cands = [(ids.get(c["ref"], c["ref"]), c["green"]) for c in theirs.get("cands", [])]
         app_sure = theirs["type"] in ("agency", "not") and len(cands) == 1
         agency = CAT.agencies[mine["ids"][0]] if mine["sure"] else {}       # without a picture, only its full name will do
-        green = mine["sure"] and agency["status"] in ("recommended", "limited") and bool(agency["pictures"] or mine.get("spelled"))
+        green = mine["sure"] and agency["status"] in ("recommended", "import-only", "limited") and bool(agency["pictures"] or mine.get("spelled"))
         line = {"read": {k: v for k, v in r.items() if v}, "plugin": mine["ids"][:4], "app": [theirs["type"]] + [c[0] for c in cands[:4]]}
         # "כשר לפסח" is about the product: the app then also offers its separate "OU Kitniyot" entry, but it is OU's seal.
         same = {c[0] for c in cands} - {"ou-kitniyot"} == {"orthodox-union"} == {*mine["ids"]}

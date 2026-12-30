@@ -69,7 +69,7 @@ class Lists(unittest.TestCase):
         for w, a in said.items():
             real = w in ("European Kashruth", "Vaad Hair of Montreal")
             self.assertEqual("Chief Rabbinate of Israel import list, 2017" in a["on_lists"], real, w)
-            self.assertEqual("✅ Recommended" in a["headline"], real, w)
+            self.assertEqual(a["headline"].startswith(("✅ Recommended", "ℹ️ Approved for import")), real, w)
 
     def test_cor_is_who_the_card_shows(self):
         """The card's CK, AK and Diamond K belong to Los Angeles, Ajdut and Massachusetts, not to others with those letters."""
@@ -92,7 +92,7 @@ class Lists(unittest.TestCase):
                 self.assertIn(rows[key][1].get("name") or rows[key][1]["symbol"], x["who"][AGAIN[key]], x["id"])
             for key in set(x["who"]) - {AGAIN[k] for k in theirs & set(AGAIN)}:
                 self.assertFalse(x["who"][key].startswith("as "), (x["id"], key))
-        self.assertIn("(as Moscow Beth Din)", CAT.recommended_by("rabbinical-court-of-moscow")["recommended_by"])
+        self.assertIn("(as Moscow Beth Din; only in its own country, Russia)", CAT.lists_of("rabbinical-court-of-moscow")["on_lists"][0])
 
     def test_every_addition_says_where_it_was_seen(self):
         for m in MORE["marks"]:

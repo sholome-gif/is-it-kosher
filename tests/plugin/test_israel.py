@@ -12,9 +12,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 SKILL = ROOT / "claude-plugin/skills/is-it-kosher"
 sys.dont_write_bytecode = True
-sys.path.insert(0, str(SKILL / "scripts"))
+sys.path[:0] = [str(SKILL / "scripts"), str(ROOT / "tests/plugin")]
 from kosherlib import answers, seals  # noqa: E402
 from kosherlib.catalog import Catalog  # noqa: E402
+from test_answers import ask as matched  # noqa: E402
 
 CAT = Catalog()
 TABLE = json.loads((ROOT / "tools/plugin/israel.json").read_text("utf-8"))
@@ -145,6 +146,15 @@ class Answers(unittest.TestCase):
             self.assertTrue(ask("Rabbanut %s Mehadrin" % name)["answer"]["headline"].startswith("✅ Recommended"), name)
             self.assertTrue(ask("Rabbanut " + name)["answer"]["headline"].startswith("⚠️ Check needed"), name)
 
+    def test_the_mehadrin_level_of_another_hechsher(self):
+        lachish = {"shape": "circle", "hebrew": "הרב נח וז׳ונסקי רבנות מ.א. לכיש"}
+        for more in ({"in_words": ["בהשגחת בד״ץ מהדרין הרב אברהם רובין"]}, {"in_words": ["בהשגחת ועדת מהדרין תנובה"]}, {"label": "בד״ץ מהדרין"}, {"in_words": ["כשר למהדרין בהשגחת בד״ץ בית יוסף"]}):
+            with self.subTest(more):
+                self.assertEqual(matched(lachish, **more)["headline"], "⚠️ Check needed — Rabbanut Lachish")
+        for more in ({"label": "כשר למהדרין"}, {"in_words": ["כשר למהדרין בהשגחת הרבנות לכיש"]}):
+            with self.subTest(more):
+                self.assertEqual(matched(lachish, **more)["headline"], "✅ Recommended — Rabbanut Lachish")
+
     def test_in_words_without_a_symbol(self):
         eilat = in_a_line("כשר בהשגחת הרבנות אילת")
         self.assertIn("Rabbanut Eilat: This is the local rabbinate of Eilat", eilat["say"])
@@ -163,7 +173,7 @@ class Answers(unittest.TestCase):
                 self.assertEqual(in_a_line(line)["say"], "The package says this in words, without a symbol to compare. Chief Rabbinate of Israel has no ruling on record.")
 
     def test_two_supervisors_in_one_line(self):
-        for line, names in (("בהשגחת בד״צ חת״ס פ״ת והרבנות בית שמש", ("Badatz Chug Chatam Sofer Petach Tikva is recommended.", "Rabbanut Beit Shemesh has no ruling on record.")),
+        for line, names in (("בהשגחת בד״צ חת״ס פ״ת והרבנות בית שמש", ("No list here recommends Badatz Chug Chatam Sofer Petach Tikva.", "Rabbanut Beit Shemesh has no ruling on record.")),
                             ("Sous le contrôle du Beth Din de Paris et du Rabbinat de Rosh Ha'ayin", ("Beth Din de Paris (KBDP) is only approved", "Rabbanut Rosh HaAyin: This is the local rabbinate"))):
             with self.subTest(line):
                 say = in_a_line(line)["say"]

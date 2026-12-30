@@ -59,6 +59,10 @@ class Rabbinates:
                 return self.levels[name][key]
         return key
 
+    def levels_of(self, key):
+        """A local rabbinate and its higher levels are one office."""
+        return {i for x in self.levels.values() for base, level in x.items() if key in (base, level) for i in (base, level)} or {key}
+
     def rest(self, key, wording):
         """What is printed beside the words for the office, the place and its own rabbi."""
         own = next((base for x in self.levels.values() for base, level in x.items() if level == key), key)

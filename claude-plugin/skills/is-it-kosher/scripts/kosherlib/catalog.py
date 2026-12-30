@@ -42,9 +42,19 @@ IDLE = re.compile("de|del|du|des|since|est|(?:19|20)[0-9][0-9]|usa?|תחת|יש�
 PLACES = {"uk", "ny", "nj"}
 # "Under the strict supervision of the ..." in French, Spanish, Portuguese, Italian, German and Dutch.
 UNDER = set("sous le les du des del stricte strict surveillance controle control bajo estricta estricto sob supervisao sotto stretta sorveglianza "
-            "controllo della unter aufsicht streng strenger der dem onder streng toezicht".split())
+            "controllo della unter aufsicht streng strenger der dem onder streng toezicht elabore elabores elaboree elaborado elaborada".split())
 # The same as words["generic"], in Russian: kosher, mehadrin, pareve, dairy, meat, Passover, product, for.
 RUSSIAN = re.compile("(?:ка?ошер|кашер|мехадрин|пар[еэ]?в|молочн|мясн|песах|продукт|на$|для$)")
+
+
+# Words that say no more than that somebody supervises it.
+SAID_OF_ANY = {fold(w) for w in "בהשגחת השגחת ההשגחה בפיקוח באישור בדצ הבדצ של כשר כשרה הרב הגאון שליטא under the strict rabbinical supervision of is by and certified kosher".split()}
+OFFICES = {fold(w) for w in "rabbinate rabbinat rabinat rabbi rabbiner vaad beth beis din kashrus kashruth kashrut council ועד וועד רבנות הרבנות דין כשרות הכשרות רב".split()}
+
+
+# General words that do tell something in a name: "Orthodox Union", "Kehilla Kosher", "קהל מחזיקי הדת", "Rabbanut".
+NAMING = {fold(w) for w in "orthodox union jewish community congregation congregations kehilla kehillah kahal chabad house supervisores calidad רבנות הרבנות ירושלים קהל קהילת קהלות מחזיקי הדת למען".split()}
+COURT, LEVEL = re.compile(r"bdz|badatz|\bb(?:e|ei|a|ai)(?:t|s|th|is)? din|בד[ץצ]|ביד|בית דין", re.I), re.compile("mehadrin|מהדרין", re.I)
 
 
 def split_status(text):
@@ -84,7 +94,10 @@ class Catalog:
         self.info, self.sentences, self.caveats = info, words["sentences"], words["caveats"]
         self.agencies = {a["id"]: a for a in info["agencies"]}
         self.generic = set(words["generic"]) | set(words["genericHebrew"]) | UNDER | {
-            "בדצ", "ובהשגחת", "ירושלם", "שליטא", "זצל", "זצוקל", "זל", "הגאון", "הרהג", "בראשות"}      # other spellings, and what is said of any rabbi
+            "בדצ", "ובהשגחת", "ירושלם", "קהלת", "וקהלת", "שליטא", "זצל", "זצוקל", "זל", "הגאון", "הרהג", "בראשות", "מיסודו", "יצו", "יעא", "מוהרר", "מהורר", "מוהר", "מהור"}      # other spellings, and what is said of any rabbi
+        self.titles = {fold(w) for w in self.generic} - NAMING | {fold(w) for w in (
+            "bdz badatz tzedek tzedeck zedek zedeck tsedek hatzedek rav dayan rabbinic harabonim harabanim harabbonim horabonim horabbonim rabbonim mehadrine lemehadrin hamehadrin min "
+            "בד ביד בידצ בדצ הבדצ הצדק הבית המהדרין מן השגחה ההשגחה של הועד וועד הרבנים כשרה").split()}
         self.lookalikes = self.load("lookalikes")
         self.rabbinates = Rabbinates(self.load("israel"))
         self.by_picture = {code: a["id"] for a in info["agencies"] for code in a["pictures"]}
@@ -110,7 +123,7 @@ class Catalog:
                         self.common.append(entry)       # "Orthodox Union", "UMK": only common words, or only letters
 
         self.holders = Counter(w for mine in self.words_of.values() for w in mine)      # how many agencies have each word in their names
-        self.seals, self.lettering, self._twins, self._lines = [], {}, {}, {}
+        self.seals, self.lettering, self._twins, self._lines, self._capitals, self._printed = [], {}, {}, {}, None, None
         for s in self.load("real-seals"):
             words = self.wording(s)
             self.seals.append(dict(s, words=words, telling=set(self.telling(" ".join(norm(s[k]) for k in ("name", "hebrew"))))))
@@ -137,7 +150,7 @@ class Catalog:
         words = {fold(t) for t in norm(r["name"] + " " + r["hebrew"]).split() if len(t) > 1 and not t.isdigit()}
         return {"he": {w for w in words if HEBREW.search(w)}, "en": {w for w in words if not HEBREW.search(w)}}
 
-    def printed(self, r):
+    def printed(self, r, any_letters=False):
         """Real seals this reading fits: {"named": by their wording, "bare": by letters, outline and marks, "partly": the rest}."""
         words = self.wording(r)
         said = words["he"] | words["en"]
@@ -158,7 +171,7 @@ class Catalog:
             here = lambda script: [w for w in s["words"][script] if any(near(w, t) for t in words[script])]
             most = lambda some, all_: bool(all_) and len(some) >= .75 * len(all_)
             full = any(most(here(x), s["words"][x]) and most(set(here(x)) & s["telling"], s["words"][x] & s["telling"]) for x in ("he", "en"))
-            if telling and full and loose and not extra and not strange and (r["letters"] == s["letters"] or s["id"] in mine):
+            if telling and full and loose and not extra and not strange and (any_letters or r["letters"] == s["letters"] or s["id"] in mine):
                 kind = "named"
             elif not telling and not s["telling"] and same and marks == set(s["marks"]) and r["letters"] == s["letters"]:
                 kind = "bare"
@@ -168,8 +181,9 @@ class Catalog:
                 continue
             if s["id"] not in out[kind]:
                 out[kind].append(s["id"])
-            if kind == "partly":                # the nearest first: the same words, then the same outline
-                close[s["id"]] = min(close.get(s["id"], (9,)), (len(strange), bool(said) != bool(theirs) or said != theirs and not telling, shape != line))
+            if kind == "partly":                # the nearest first: the same words, the same outline, a mark that both have
+                close[s["id"]] = min(close.get(s["id"], (9,)), (len(strange), bool(said) != bool(theirs) or said != theirs and not telling, shape != line,
+                                                                         not marks & set(s["marks"])))
             if kind == "bare" and s.get("sure") and said == theirs:
                 out.setdefault("sure", []).append(s["id"])
         out["partly"].sort(key=close.get)
@@ -215,9 +229,26 @@ class Catalog:
                 (off if scope is None else on).append(x["short"] + (" (%s)" % scope if scope else ""))
         return {"on_lists": on, "not_on_lists": off}
 
+    def elsewhere(self, key, name):
+        """For an agency with another ruling than "recommended": the lists that do have it, in sentences. None of them changes the ruling."""
+        on = {x["id"]: (x["short"], x["who"][key]) for x in self.load("lists") if key in x.get("who", {})}
+        out = []
+        by = [short for k, (short, _) in on.items() if k not in ("crc", "group", "kosharot", "ako") and not k.startswith("chief")]
+        if by:
+            out.append("%s approve%s %s; that does not change the answer above." % (" and ".join(by), "" if len(by) > 1 else "s", name))
+        if "chief2026" in on:
+            limit = [x for x in on["chief2026"][1].split("; ") if x and not x.startswith("as ")]
+            out.append("The Chief Rabbinate of Israel does recognize %s for import (Aug 2026 list%s). That is import recognition, not a recommendation."
+                       % (name, ": " + limit[0] if limit else ""))
+        elif "chief2017" in on:
+            out.append("The Chief Rabbinate of Israel had %s on its 2017 import list, and not on the Aug 2026 one. That was import recognition, not a recommendation." % name)
+        if "ako" in on:
+            out.append("%s is an AKO member; membership is not a recommendation." % (name[0].upper() + name[1:]))
+        return " ".join(out)
+
     def recommended_by(self, key):
-        """Who stands behind a "Recommended", in words, and the direct links to their lists.
-        Membership is no approval, and an import list is named as what it is."""
+        """Who stands behind a "Recommended", in words, and the direct links to their lists. Only links for an agency that is on
+        nothing but the import list. Membership is no approval."""
         by, imports, links, beef = [], [], [], []
         for x in self.load("lists"):
             if "who" not in x or key not in x["who"] or x["id"] == "ako":
@@ -233,19 +264,32 @@ class Catalog:
                 links.append({"list": x["short"], "link": link})
         recognized = "recognized for import by the Chief Rabbinate of Israel" + "".join(" (%s)" % s for s in imports[:1] if s)
         by, beef = (by, beef) if by else (beef, [])
-        if by:
-            text = "Recommended by: " + ", ".join(by) + "." + "".join(" Also on this list: %s." % b for b in beef) + (" Also %s." % recognized if imports else "")
-        elif imports:
-            text = "R" + recognized[1:] + ". That import list is the only approval here; no other list in this plugin recommends it. " \
-                   "Some rabbinic authorities do not rely on this list."
-        else:
-            return {}
-        return {"recommended_by": text, **({"ask_link": "Do you want a link directly to the list%s?" % ("s" if len(links) > 1 else ""),
+        text = "Recommended by: " + ", ".join(by) + "." + "".join(" Also on this list: %s." % b for b in beef) + (" Also %s." % recognized if imports else "")
+        return {**({"recommended_by": text} if by else {}), **({"ask_link": "Do you want a link directly to the list%s?" % ("s" if len(links) > 1 else ""),
                                             "list_links": links} if links else {})}
 
     def telling(self, normed):
         """The folded words that can tell one agency from another ("kosher" and "rabbi" cannot)."""
         return [fold(t) for t in normed.split() if len(t) > 1 and t not in self.generic and not RUSSIAN.match(t)]
+
+    def only_titles(self, text):
+        """Is this only what many have? "Badatz" is a court (beis din tzedek) and "mehadrin" a level: neither is a name."""
+        words = [fold(w) for w in norm(text).split()]
+        return bool(words) and all(w in self.titles for w in words)
+
+    def standing(self, key, line):
+        """Those of this agency's names that stand in the line, each as its words."""
+        printed = " %s " % " ".join(fold(w) for w in norm(line).split())
+        names = [[fold(w) for w in norm(n).split()] for n in [*self.agencies[key]["names"], *self.agencies[key].get("loose", {})]]
+        return [n for n in names if " %s " % " ".join(n) in printed]
+
+    def by_title(self, key, line):
+        """Does only such a title of this agency stand in the line? "with name": the title, and beside it the name that tells whose it is."""
+        standing, words = self.standing(key, line), {fold(w) for w in norm(line).split()}
+        if not standing or not all(set(n) <= self.titles for n in standing):
+            return ""
+        names = [[fold(w) for w in norm(n).split()] for n in [*self.agencies[key]["names"], *self.agencies[key].get("loose", {})]]
+        return "with name" if any(0 < len(set(n) - self.titles) and set(n) - self.titles <= words for n in names) else "alone"
 
     def named(self, wording, mehadrin=None):
         """{agency id: (other agencies the wording may mean, is this name doubtful by itself)}. Exact names only.
@@ -297,14 +341,35 @@ class Catalog:
             found.pop("chief-rabbinate-of-israel", None)
         return found
 
+    def printed_in(self, line):
+        """The agencies whose real seal has its wording in this line: {agency id: those words}."""
+        core = lambda text: [w for w in map(fold, norm(text).split()) if w not in SAID_OF_ANY]
+        within = lambda few, many: any(many[i:i + len(few)] == few for i in range(len(many) - len(few) + 1))
+        if self._printed is None:
+            places = {w for a in self.agencies.values() for w in core(a.get("place") or "")} | {"united", "states"}
+            tells = lambda words, text: set(words) & (set(self.telling(norm(text))) - places | OFFICES)
+            self._printed = [(s["id"], core(s[k])) for s in self.seals for k in ("name", "hebrew") if s[k] and tells(core(s[k]), s[k])]
+        said, out = core(line), {}
+        for key, words in self._printed:
+            if len(words) > 1 and (sorted(words) == sorted(said) or (len(words) > 2 or set(words) & OFFICES) and within(words, said)):
+                out[key] = max(out.get(key, []), words, key=len)
+        return {k: words for k, words in out.items() if len(words) == max(map(len, out.values()))}
+
     def strangers(self, key, wording):
         """Other agencies that words beyond this one's name point to (at least two of their telling words)."""
         stray = set(self.telling(norm(wording))) - self.words_of[key]
         return [k for k, theirs in self.words_of.items() if k != key and len(stray & theirs) >= 2] if len(stray) > 1 else []
 
-    def foreign(self, key, wording):
+    def town(self, key):
+        return set(self.telling(norm(str(self.agencies[key].get("place") or ""))))
+
+    def own_words(self, key):
+        """The telling words of its names, and those of its place."""
+        return self.words_of[key] | self.town(key)
+
+    def foreign(self, key, wording, least=2, own=()):
         """Whether at least two telling words are printed that are not in this agency's names: maybe someone else's seal."""
-        return len({w for w in self.telling(norm(wording)) if len(w) >= 3 and not w.isdigit()} - self.words_of[key]) >= 2
+        return len({w for w in self.telling(norm(wording)) if len(w) >= 3 and not w.isdigit() and not IDLE.fullmatch(w)} - self.words_of[key] - set(own)) >= least
 
     def outlined(self, shape, star_points, marks):
         """Agencies that a telling outline (triangle, star, map, scroll) can stand for; None for other outlines."""
@@ -346,6 +411,30 @@ class Catalog:
                 return hits
         return self.family(code)
 
+    def goes_by(self, key, code):
+        """Whether the agency itself uses these letters, in its name or on its seal."""
+        named = [self.agencies[key]["name"], *self.agencies[key]["names"]]
+        return any(code in re.split("[^A-Z]+", n.upper()) for n in named) or any(s["id"] == key for s in self.lettering.get(code, ()))
+
+    def is_called(self, key, code):
+        """Whether the letters are its name or start one, or stand alone in brackets in one: a town's or a school's letters are not."""
+        return any(re.search(r"^%s\b|\(%s\)" % (code, code), re.sub(r"[.-]", "", n), re.I) for n in [self.agencies[key]["name"], *self.agencies[key]["names"]])
+
+    def owners(self, code):
+        """Every agency that uses these letters, whichever record says so: the look-alike table, its names or its printed seal."""
+        if self._capitals is None:
+            self._capitals = {}
+            for key, a in self.agencies.items():
+                for n in {a["name"], *a["names"]}:
+                    for word in re.findall(r"(?<![A-Za-z'&-])[A-Z]{2,6}(?![A-Za-z'&-])", n) if n.upper() != n or n.isalpha() else ():
+                        self._capitals.setdefault(word, {})[key] = 1
+        return [k for k in dict.fromkeys([*self.family(code), *self.codes.get(code.lower(), []), *(s["id"] for s in self.lettering.get(code, ())), *self._capitals.get(code, ())])
+                if self.goes_by(k, code)]
+
+    def same_frame(self, key, r):
+        """Whether the agency prints these letters in this very outline, with nothing drawn beside them."""
+        return bool(r["letters"]) and r["shape"] not in ("none", "other") and any(s["id"] == key and s["shape"] == r["shape"] and set(s["marks"]) <= ({"ribbon"} if r["shape"] == "rosette" else set()) for s in self.lettering.get(r["letters"], ()))
+
     def family(self, code):
         """Every agency the letters can stand for, in any shape, the most usual first."""
         count = {}
@@ -384,6 +473,8 @@ class Catalog:
             sure = sure and all(p["sure"] for p in parts)
             ids += [b for p in parts for b in p["bodies"]]
         ids = list(dict.fromkeys(ids))
+        if ids == ["plain-k"] and (marks or shape in ("hexagon", "shield", "rosette", "globe")):
+            sure = False                        # a K with something drawn beside or around it is no bare K
         if shape == "oval" and set(ids) <= {"plain-k"}:       # a ring looks oval on a curved package
             sure, ids = False, [*table["circle-single-ring"]["bodies"], *ids]
         return sure and len(ids) == 1, ids

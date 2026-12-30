@@ -2,7 +2,7 @@
 import re
 import unicodedata
 
-from .catalog import HEBREW, MARKS, SHAPES, fold, near, norm, split_status
+from .catalog import CLASS, HEBREW, MARKS, SHAPES, fold, near, norm, split_status
 
 
 def clean(raw):
@@ -35,7 +35,17 @@ def identify(cat, r):
     """Which agencies this one reading can be, and whether it is sure of one. "fits" holds those whose real seal is printed so."""
     real = cat.printed(r)
     fits = [] if r["registered"] else [k for kind in ("named", "bare", "partly") for k in real[kind]]
-    return dict(who_it_is(cat, r, real), fits=list(dict.fromkeys(fits)), named=list(cat.named((r["name"] + " " + r["hebrew"]).strip())))
+    out = who_it_is(cat, r, real)
+    named = list(cat.named((r["name"] + " " + r["hebrew"]).strip()))
+    if r["letters"] and not out["sure"] and not r["registered"]:    # the wording around an emblem says more than its letters, which can be misread
+        around = cat.printed(dict(r, letters=""), any_letters=True)["named"]
+        out["ids"], fits = [*around, *out["ids"]], [*around, *fits]
+        if len(r["letters"]) > 1 and not around and not named:      # only letters: every picture of those who use them is shown
+            theirs = [k for k in cat.owners(r["letters"]) if cat.agencies[k]["pictures"] or not out["ids"] or out.get("guess")]
+            out.update(ids=theirs + out["ids"] if out.get("guess") else out["ids"] + theirs, guess=out.get("guess", False) and not theirs)
+    elif len(r["letters"]) > 1 and not named and not r["registered"]:           # sure of one, but others use the letters too
+        out["owners"] = cat.owners(r["letters"])
+    return dict(out, ids=list(dict.fromkeys(out["ids"])), fits=list(dict.fromkeys(fits)), named=named)
 
 
 def who_it_is(cat, r, real):
@@ -136,7 +146,7 @@ def compare_reads(cat, first, second):
     wording = lambda r: not r["registered"] and not r["letters"] and r["shape"] not in DRAWN
     if not out["fits"] and not out["sure"] and wording(first) and wording(second):      # a seal of words that holds its whole name
         out["fits"] = out["spoken"] = [k for k in a["named"] if k in b["named"] and cat.agencies[k]["pictures"]]
-    for k in ("beside", "bare"):
+    for k in ("beside", "bare", "owners"):
         out[k] = [x for x in dict.fromkeys([*a.get(k, []), *b.get(k, [])]) if x not in out["ids"]]
     return out
 
@@ -194,8 +204,8 @@ def together(says, label, readings=()):
     return {"not": no, "yes": not no and all(x["yes"] for x in said)}
 
 
-def covers(agency, product_text, readings=()):
-    """Does the recommendation cover this product?"""
+def covers(agency, product_text, readings=(), of_others=()):
+    """Does the recommendation cover this product? "of_others": the lines of that text that are about another hechsher."""
     basis = agency["basis"]
     if any(not b.startswith("kosharot") for b in basis):
         return True
@@ -204,6 +214,8 @@ def covers(agency, product_text, readings=()):
         return False
     if "kosharot-blanket" in basis:
         return True
+    for line in of_others:                      # that one is mehadrin, not this one
+        product_text = product_text.replace(line, " ")
     says = together(mehadrin_words, product_text, readings)
     return "kosharot-mehadrin" in basis and (says["yes"] or not says["not"] and bool(re.search("mehadrin", agency["name"], re.I)))
 
@@ -261,6 +273,15 @@ DAIRY = (r"\b(?:milk|milkfat|whey|casein|caseinates?|lactose|buttermilk|butterfa
          r"parmesan|romano|mozzarella|cheddar|ricotta|lactalbumin|lait|lactoserum|caseine|beurre|fromages?|creme fraiche)\b|\b[וה]?(?:חלב|לקטוז|קזאין|קזאינט|קזאינאט|חמאה|חמאת|יוגורט|שמנת|גבינה|גבינות)\b")
 
 
+_BADATZ = r"\bה?בד[\W_]{0,2}[ץצ]"
+# The many ways in which a hechsher leaves Passover out, put in the words that the rules know.
+WITHOUT_PASSOVER = (
+    (r"(?<![א-ת])(?:לא|אינו|אינה) (?:כוללת?|חלה?|תק[פף]ה?|ב?תוקף|מכסה|אחראית?)(?: את)? (?:על |ב|ל)?(?:ימי |חג )?ה?פסח", "לא כולל פסח"),
+    (r"(?<![א-ת])(?:(?:רק|אך ורק) )?[בל](?:כל )?ימות השנה(?: הרגילים)?,? בלבד|(?<![א-ת])(?:רק|אך ורק) [בל](?:כל )?ימות השנה", "לימות השנה בלבד"),
+    (r"(" + _BADATZ + r"(?: [א-ת]+){0,5})[ ,(–—-]+(?:לא ל|חוץ מ|פרט ל|למעט |ללא )(?:ימי |חג )?ה?פסח", " לא כולל פסח"),
+    (r"(" + _BADATZ + r"(?: [א-ת]+){0,3}) לימות השנה(?! בלבד| ו)", " לימות השנה בלבד"),
+    (r"(?<![א-ת])לימות השנה (?=ב?השגחת [^.;·]{0,30}בד[\W_]{0,2}[ץצ])", "לימות השנה בלבד "),
+)
 # Many labels mix Hebrew, English and Hebrew in English letters: "Not כשר לפסח", "לא kosher l'Pesach". The rules read one language each,
 # so these pairs, in this order, put the words where two languages meet into one of them. What group 1 holds stays.
 ONE_LANGUAGE = (
@@ -296,14 +317,18 @@ ONE_LANGUAGE = (
 )
 
 
+def unaccented(text):
+    return re.sub("[\u0300-\u036f\u0591-\u05bd\u05bf-\u05c7]", "", unicodedata.normalize("NFD", str(text)))
+
+
 def plain_text(text):
     """Lower case, one space between words, no accents or vowel points, a phrase in one language; "no. 5" is a number and not a "no"."""
-    text = re.sub("[\u0300-\u036f\u0591-\u05bd\u05bf-\u05c7]", "", unicodedata.normalize("NFD", text)).replace("’", "'").replace("\u05be", " ").lower()
+    text = unaccented(text).replace("’", "'").replace("\u05be", " ").lower()
     text = re.sub(r"\bno\.? ?(?=\d)", "number ", re.sub(r"\s+", " ", re.sub("[\u200b-\u200f\u2060\ufeff]", "", text)))
     text = re.sub(r"\bnot ?[:(/|\"“—–]+ ?", "not ", text)          # "NOT / KOSHER FOR PASSOVER": a line break or a bracket ends nothing
     text = re.sub(r"\b(vit|st|fl|oz|incl|approx|min|max)\. ", r"\1 ", text)
     text = re.sub(r"\b(that|which|qui) (?:also )?(?:contains?|contien(?:t|nent))\b", r"\1 has", text)
-    for rx, words in ONE_LANGUAGE:
+    for rx, words in WITHOUT_PASSOVER + ONE_LANGUAGE:
         text = re.sub(rx, lambda m: (m.re.groups and m[1] or "") + words, text)
     return text
 
@@ -352,12 +377,15 @@ def marked(read):
     return {k for k, v in (("dairy", dairy or beside in ("D", "DE", "D-P", "DP")), ("meat", meat or beside in ("MEAT", "GLATT", "M")), ("pareve", pareve)) if v}
 
 
+_NONE_IN_IT = r"\b(?:no|non|without|contains no|free of)[ -](?:cha?o?metz|hametz|kitni\w+|gebr\w+|gluten|soya?|corn|dairy|milk|nuts?|eggs?|msg|preservatives)\b"
+
+
 def says_ou_p(label):
     """Whether the label shows an OU-P, and does not only ask for one, look for one or say that there is none."""
     return any(re.search(r"\bo\.?u\.?-p\b", part) and not re.search(
         r"\b(?:no|not|non|without|only|if|when|where|unless|until|look|see|buy|with|bearing|requires?|required|needs?|must|our|other|missing|absent|in error|"
         + _LAPSED + r"|is it|never|cannot|formerly|previously)\b|n't\b|-p ?[?]", part)
-        for part in re.split(r"[.;·\n]", plain_text(label)))
+        for part in re.split(r"[.;·\n]", re.sub(_NONE_IN_IT, " ", plain_text(label))))
 
 
 def conflicts(label, seals, passover):
@@ -399,9 +427,12 @@ NO_KITNIYOT = (
     + _KITNIYOT + r"|\b" + _KITNIYOT + r"[ -]*free\b|\bו?(?:לא|ללא|בלי|אין|אינו|אינה|נטול|נטולת)(?: ו?(?:מכיל|מכילה|בו|בה|חשש|תוספת|שרויה|חמץ))* ו?" + _KITNIYOT_HE)
 
 
+_NO_CANOLA = r"|\b(?:לא|אינו|אינה) מכילה? (?:שמן )?(?:לי?פתית|קנולה)\b"
+
+
 def kitniyot(text, passover=False):
     """Whether the label says that this is for people who eat kitniyot."""
-    text = re.sub(NO_KITNIYOT, " , ", plain_text(text))
+    text = re.sub(NO_KITNIYOT + _NO_CANOLA, " , ", plain_text(text))
     # The OU prints "OU Kitniyot: Acceptable for those who consume kitniyot on Passover". It matters only then.
     if passover and re.search(r"\bO\.?U\.?[ -]*" + _KITNIYOT + r"|\b(?:consume|eat|use) " + _KITNIYOT + r"|\bpassover ?[(:,–—-]+ ?" + _KITNIYOT, text, re.I):
         return True
@@ -412,14 +443,8 @@ def kitniyot(text, passover=False):
 def kitniyot_said(text):
     """The words that show who may eat this on Passover: "for kitniyot eaters", "contains canola". Empty when none do."""
     m = re.search(r"\b(?:כשר לפסח )?(?:לאוכלי|מכילה?) (?:" + _KITNIYOT_HE + r"|לי?פתית|קנולה)|\b(?:for|contains) " + _KITNIYOT + r"(?: eaters\b)?",
-                  re.sub(NO_KITNIYOT, " , ", plain_text(text)))
+                  re.sub(NO_KITNIYOT + _NO_CANOLA, " , ", plain_text(text)))
     return m[0] if m else ""
-
-
-def without_kitniyot(text):
-    """Whether the label says that there is no kitniyot in it, and nothing says otherwise."""
-    text = plain_text(text)
-    return bool(re.search(NO_KITNIYOT, text)) and not re.search(_KITNIYOT + "|" + _KITNIYOT_HE + "|לי?פתית|קנולה", re.sub(NO_KITNIYOT, " , ", text))
 
 
 _PESACH = r"(?:passover|pesach|paques?)\b"
@@ -498,6 +523,11 @@ _ONE_HECHSHER = (r"\b(?:לא|אינו|אינה) כולל(?:ת)? (?:את )?(?:י�
 _SUPERVISION = r"(?:ה?השגחת|ה?השגחה|ה?הכשר|ה?בד[\W_]{0,2}[ץצ]|\bsupervision|\bcertification|\bhechsher|\bhashgacha)[^.·,]{0,40}?"
 
 
+def beside_a_seal(words):
+    """The words in and around one seal: what they leave out, that hechsher leaves out."""
+    return re.sub(_ONE_HECHSHER + r"|(?:חוץ מ|למעט |פרט ל|ללא )פסח", " השגחה לא כולל פסח ", plain_text(words))
+
+
 def leaves_out(text):
     """When a hechsher says that it does not cover Passover: "split" if the package also says that it is kosher for Passover, "one" if it
     says no more about Passover. Empty when the wording is about the product itself."""
@@ -529,6 +559,20 @@ def passover_letter(key, seal):
         return bool(re.fullmatch(own + "D?P", r["letters"]) or re.fullmatch(own + "[ -]*(?:D[ -]*)?P", r["name"].strip(), re.I) or any(
             re.fullmatch(own + "?[ -]*(?:D[ -]*)?P", " ".join(x.split()), re.I) for x in re.split("[·,;/|()]", beside)))
     return key in PASSOVER_P and all(isinstance(seal.get(k), dict) and shows(seal[k]) for k in ("first", "second"))
+
+
+_WITH_IT = r"\b(?:kosher|dairy|meat|pareve|parve|parev|mehadrin|20\d\d|57\d\d)\b|(?<![א-ת])(?:כשר|פרווה|חלבי|בשרי|ל?מהדרין|ה?תש[א-ת\"״׳']{1,4})(?![א-ת])"
+
+
+def bare_passover(seal, letter=False):
+    """Which of the two readings have just "Passover" or לפסח beside the seal (with "letter", also a P that is not for pareve)."""
+    out = []
+    for r in (clean(seal.get(k)) for k in ("first", "second")):
+        printed = r["beside"] + "·" + r["status"]
+        pareve = re.search(r"\b(?:pareve|parve|parev)\b|פרווה|פאר(?:ע)?ווע", printed, re.I)
+        said = {" ".join(re.sub(_WITH_IT, " ", x, flags=re.I).split()) for x in re.split(r"[·,;/|().]|\s[-–—]\s", printed)}
+        out.append(any(re.fullmatch(r"(?:for )?(?:passover|pesach)|(?:ל|של )?פסח|כל[\"״]פ" + ("|(?:D[ -]*)?P" if letter and not pareve else ""), x, re.I) for x in said))
+    return out
 
 
 _NOTE_SKIP = set("""the and with without kosher certified organic natural flavor flavors flavoured flavored product food frozen
@@ -581,15 +625,41 @@ def holding(cat, ids, *readings):
     return [k for k in ids if k in out]
 
 
-def options(cat, ids, same=()):
-    """Pictures for the person to choose from, at most eight, the ones that looked the same first."""
+def held_against(cat, seal):
+    """The pictures that did not match this seal: those that Claude called different, and all that the person was asked about."""
+    asked = options(cat, compare_reads(cat, clean(seal.get("first")), clean(seal.get("second")))["ids"], known_codes(cat, seal.get("same"))) if seal.get("picked") else []
+    return {*known_codes(cat, seal.get("different")), *asked}
+
+
+def by_letters(cat, seal, sole=False):
+    """The agencies this name or these letters can stand for, when no picture shows whose symbol it is: those whose picture nobody has seen, or the only one.
+    Sole: also the only one on record with two letters."""
+    first, second = readings = [clean(seal.get(k)) for k in ("first", "second")]
+    both = set.intersection(*(set(cat.named_in(norm(r["name"] + " " + r["hebrew"]))) for r in readings))
+    if len(both) == 1 and not any(cat.agencies[k]["pictures"] or k in cat.rabbinates.ids for k in both) and not first["registered"]:
+        return list(both)
+    code, shape = first["letters"], CLASS.get(first["shape"], first["shape"])
+    if len(code) == 1 and code == second["letters"] and shape == CLASS.get(second["shape"], second["shape"]) == "box" and not first["marks"] + second["marks"]:
+        return [k for k in cat.named_in(norm("square " + code)) if not cat.agencies[k]["pictures"]]             # the "Square K"
+    if len(code) < 2 or code != second["letters"] or first["registered"] or second["registered"]:
+        return []
+    words = {t for r in readings for t in cat.telling(norm(r["name"] + " " + r["hebrew"])) if not t.isdigit()} - {fold(code.lower())}
+    every = [k for k in cat.owners(code) if words <= cat.words_of[k] and k not in ("plain-k", "united-states-k")]
+    refused = held_against(cat, seal)
+    return [k for k in every if not set(cat.agencies[k]["pictures"]) & refused] or (every if len(every) == 1 and (sole or len(code) > 2 or cat.family(code) in ([], every)) else [])
+
+
+def options(cat, ids, same=(), different=()):
+    """Pictures for the person to choose from, at most ten, the ones that looked the same first. None that was already ruled out."""
+    gone = set(different) - set(same)
     out = list(cat.looks(ids[0])) if len(ids) == 1 else []
     for key in ids if len(ids) > 1 else ():
         codes = cat.agencies[key]["pictures"]
         if codes:
             out.append(next((c for c in codes if c in same), codes[0]))
+    out = [c for c in out if c not in gone]
     out.sort(key=lambda c: c not in same)
-    return out[:8]
+    return out[:10]
 
 
 def look_beside(cat, key, first, real=()):
@@ -612,9 +682,13 @@ def by_the_pictures(cat, found, same, different):
     if not found["fits"]:
         return None, []
     ids = [k for k in found["fits"] if k in found["ids"]] + [k for k in found["ids"] if k not in found["fits"]]
-    shown = [c for k in ids[:8] for c in (cat.looks(k) if k in found["fits"] else cat.agencies[k]["pictures"][:1])][:12]
-    if not all(c in same + different for c in shown):
+    every = [c for k in ids for c in (cat.looks(k) if k in found["fits"] else cat.agencies[k]["pictures"][:1])]
+    shown, more = every[:14], every[14:34]
+    seen = lambda codes: all(c in same + different for c in codes)
+    if not seen(shown) and not (more and (seen(more) or set(same) & set(more))):        # the second sheet only comes after the first one
         return None, shown
+    if not same and not seen(more):         # none of the likeliest ones: the others, before anybody is asked
+        return None, [c for c in more if c not in different]
     hits = list(dict.fromkeys(cat.by_picture[c] for c in same))
     one = hits and hits[0] in found["fits"] and all(k in cat.twins(hits[0]) for k in hits[1:]) and not set(same) & set(different)
     return (hits[0] if one else None), []
@@ -623,8 +697,7 @@ def by_the_pictures(cat, found, same, different):
 def more_than(cat, key, read):
     """Whether the seal says more than this agency's name and place: then the name alone does not show whose it is."""
     said = read["name"] + " " + read["hebrew"]
-    own = cat.words_of[key] | set(cat.telling(norm(str(cat.agencies[key].get("place") or ""))))
-    return bool(set(cat.telling(norm(said))) - own) or any(c.isalpha() and not re.match("[\u0000-\u024f\u0400-\u04ff\u0590-\u05ff]", c) for c in said)
+    return bool(set(cat.telling(norm(said))) - cat.own_words(key)) or any(c.isalpha() and not re.match("[\u0000-\u024f\u0400-\u04ff\u0590-\u05ff]", c) for c in said)
 
 
 def wording(seal):
@@ -635,8 +708,70 @@ def wording(seal):
 _JUST_KOSHER = {"kosher", "koser", "kasher", "cacher", "casher", "kascher", "koscher", "certified", "100", "כשר", "כשרה", "כשרות"}
 
 
-def judge(cat, seal, photo, product_text):
-    """One seal: what it is and what may be said about it."""
+def judge(cat, seal, photo, product_text, of_others=lambda key: (), lines=()):
+    """One seal: what it is and what may be said about it. "of_others": the lines of the text that name another hechsher than this one."""
+    out, first, second = judged(cat, seal, photo, product_text, of_others), clean(seal.get("first")), clean(seal.get("second"))
+    ids = {"found": [out.get("id")], "choose": out.get("ids")}.get(out["state"], [])
+    others = {k: whose for k in ids if (whose := not_his(cat, k, seal, lines)) is not None}
+    if whose := next(filter(None, others.values()), ""):
+        return {"state": "found", "id": whose, "status": cat.agencies[whose]["status"]}
+    if others and (len(others) == len(ids) or cut_off(first) or cut_off(second) or not (first["name"] + first["hebrew"]).strip()):
+        return {"state": "unknown", "read": first["hebrew"] or first["name"] or first["letters"] or "?", "closer": True}
+    if others:
+        out["ids"] = [k for k in ids if k not in others]
+    said = lambda r: r["name"] + " " + r["hebrew"]
+    same, different = (known_codes(cat, seal.get(k)) for k in ("same", "different"))
+    if out["state"] == "choose" and options(cat, out["ids"], same) and not options(cat, out["ids"], same, different):
+        out = {"state": "unknown", "read": said(first).strip() or first["letters"], "ruled_out": True}
+    if out["state"] in ("read-again", "look", "narrow") or out.get("only_kosher") or not all(
+            r["letters"] in ("", "BDZ") and cat.only_titles(said(r) if said(r).strip() else r["letters"]) for r in (first, second)):
+        return out
+    pictures = cat.looks(out["id"]) if "id" in out else []
+    if out["state"] == "found" and set(same) & set(pictures):
+        return out
+    if not all(c in same + different for c in pictures):    # "Badatz Mehadrin" is on many seals: only the picture tells whose this one is
+        return {"state": "narrow", "pictures": pictures}
+    return {"state": "unknown", "read": said(first).strip() or first["letters"], "titles": True}
+
+
+APPROVED = ("recommended", "import-only")       # only for a seal that matches the picture
+
+
+def cut_off(read):
+    said = " ".join((read["name"], read["hebrew"], read["beside"], read["status"]))
+    return "…" in said or ".." in said
+
+
+def not_his(cat, key, seal, lines=()):
+    """For a seal that someone else also printed, told apart by the name in it or by an outline that only this one has: None when it can
+    be this one's, otherwise whose it is, or "" when the name cannot be read. A seal without wording is told by its picture, unless one
+    of the lines that the package says in words names the other one."""
+    rule = cat.agencies[key].get("must_say")
+    if not rule:
+        return None
+    plain = lambda text: " %s " % " ".join(map(fold, norm(text).split()))
+    has = lambda text, wanted: any(plain(w) in text for w in wanted)
+    reads = [clean(seal.get(k)) for k in ("first", "second")]
+    inside = [plain(r["name"] + " " + r["hebrew"]) for r in reads]
+    around = [w + plain(r["beside"] + " " + r["status"]) for w, r in zip(inside, reads)]
+    lines = [(x, plain(x)) for x in lines]
+    if any(r["shape"] == rule["shape"] or "wax-edge" in r["marks"] and rule["shape"] == "rosette" for r in reads):
+        theirs = all(has(x, rule["otherwise"]) and not has(x, rule["words"]) for x in around) and not any(map(cut_off, reads))
+        return "" if theirs else None           # his outline with the whole name of the other one: it takes a closer look
+    worded = any("hebrew-ring" in r["marks"] for r in reads) or any(len(w) > 2 and (HEBREW.search(w) or cat.telling(w)) for x in inside for w in x.split())
+    if not worded and not any(has(x, (*rule["words"], *rule["otherwise"])) for x in around):
+        if any(has(x, rule["words"]) for _, x in lines):
+            return None
+        return next((k if k in cat.named(x) else "" for x, said in lines for w, k in rule["otherwise"].items()
+                     if has(said, [w]) and (k in cat.named(x) or "…" in x)), None)
+    found = [has(x, rule["words"]) for x in around]
+    if all(found):
+        return None
+    unclear = any(found) or any(map(cut_off, reads))
+    return next((k for w, k in rule["otherwise"].items() if not unclear and all(has(x, [w]) for x in around)), "")
+
+
+def judged(cat, seal, photo, product_text, of_others):
     first = clean(seal.get("first"))
     if not seal.get("second"):
         return {"state": "read-again"}
@@ -652,7 +787,7 @@ def judge(cat, seal, photo, product_text):
     def is_it(k):
         status = cat.agencies[k]["status"]
         if status in ("recommended", "limited"):
-            status = "recommended" if covers(cat.agencies[k], product_text, wording(seal)) else "limited"
+            status = "recommended" if covers(cat.agencies[k], product_text, wording(seal), of_others(k)) else "limited"
         return {"state": "found", "id": k, "status": status}
 
     if not found["sure"]:
@@ -665,13 +800,13 @@ def judge(cat, seal, photo, product_text):
     out, agency = is_it(key), cat.agencies[key]
     status = out["status"]
     also = list(dict.fromkeys(cat.by_picture[c] for c in same if cat.by_picture[c] != key))
-    rivals = found["bare"] + [b for b in found["beside"] if len(first["letters"]) > 1 and b in found["fits"]
-                              and cat.agencies[b]["status"] == "recommended"]
+    rivals = found["bare"] + [b for b in found["beside"] if (len(first["letters"]) > 1 or cat.same_frame(b, first)) and b in found["fits"]
+                              and cat.agencies[b]["status"] in APPROVED]
     # The photo is held against others too. When theirs alone is the same, and the letters fit it, it is theirs.
     theirs = also[0] if also and also[0] in found["fits"] and all(k in cat.twins(also[0]) for k in also[1:]) \
-        and agency["pictures"] and all(c in different for c in cat.looks(key)) and not set(same) & set(different) else None
+        and (agency["pictures"] or key == "plain-k") and all(c in different for c in cat.looks(key)) and not set(same) & set(different) else None
     rivals = [cat.agencies[b]["pictures"][0] for b in rivals if cat.agencies[b]["pictures"]][:5]
-    if status != "recommended" and rivals:
+    if status not in APPROVED and rivals:
         # Real seals look like this one too: "not recommended" only after holding their pictures against it.
         shown = rivals
         if not all(c in same + different for c in shown):
@@ -680,10 +815,10 @@ def judge(cat, seal, photo, product_text):
             return is_it(theirs)
         if any(c not in different for c in shown):
             return {"state": "choose", "ids": list(dict.fromkeys(also + [key])), "same": same}
-    if status != "recommended" and key != "plain-k" and any(c in different for c in agency["pictures"]) \
+    if status not in APPROVED and key != "plain-k" and any(c in different for c in agency["pictures"]) \
             and not any(c in same for c in agency["pictures"]):
         return {"state": "choose", "ids": found["ids"], "same": same}
-    if status != "recommended":
+    if status not in APPROVED:
         return out
     # A name in print is not the seal: where there is a picture, only a seal that matches it can be recommended.
     own, others = look_beside(cat, key, first, found["bare"] + found["beside"][:3])
@@ -696,5 +831,5 @@ def judge(cat, seal, photo, product_text):
         return out
     if theirs:
         return is_it(theirs)
-    ids = [*also, key, *found["beside"], *(cat.by_picture[c] for c in others)]
+    ids = [*also, key, *found["beside"], *found["owners"], *(cat.by_picture[c] for c in others)]
     return {"state": "choose", "ids": list(dict.fromkeys(ids)), "same": same}
