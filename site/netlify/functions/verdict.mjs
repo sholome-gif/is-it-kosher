@@ -414,6 +414,24 @@ export function deriveScanOut(out, opts) {
       sym.needsPicker = true; sym.candidates = cands; };
     const flank = (marksText + ' ' + printed).toUpperCase()
       .match(/\b(NKC|KRCC|RCC|KLBD|EKB|ORC)\b/);
+    /* v257 mirror: digits are part of a mark (1K != plain K);
+       KC+Cremisi/Kurson identifies KC (Kurson) Check; bare K
+       naming is generic, never Schlesinger without his wording. */
+    {
+      const rawLetters = String(sym.letters || (sym.characters || []).join(''))
+        .toUpperCase().replace(/[^A-Z0-9]/g, '');
+      const wording257 = [sym.name, printed, marksText].filter(Boolean).join(' ');
+      if ((rawLetters === '1K' || /^1k$/i.test(String(sym.name || '').trim())
+          || /\bone ?kosher\b/i.test(wording257))
+          && !/european kashruth|\bek\b/i.test(wording257)) {
+        sym.name = '1K'; sym.candidates = ['1K']; sym.needsPicker = false; sym._exact257 = '1K';
+      } else if ((letters === 'KC' || /^kc\b/i.test(String(sym.name || '').trim()))
+          && (/cremisi|kurson/i.test(wording257)
+            || (/beth yosef/i.test(wording257) && letters === 'KC'))) {
+        sym.name = 'KC (Kurson)'; sym.candidates = ['KC (Kurson)'];
+        sym.needsPicker = false; sym._exact257 = 'KC (Kurson)';
+      }
+    }
     let v157 = true;
     /* v162 printed agency name/alias BEFORE letter collisions
        (mirror of client classifySymbolRaw; Dec 21 live KS retest:
@@ -446,6 +464,11 @@ export function deriveScanOut(out, opts) {
         [/kosher mendoza|\bmendoza\b|lapidus/i, 'Kosher Mendoza'],
         [/kosher miami|vaad ha?kashrus of miami|miami-dade vaad/i, 'Kosher Miami Dade Vaad'],
         [/manchester (beth|beis) din/i, 'Manchester Beis Din'],
+        /* v253 mirror: MK + lowercase "osher" extending from K
+           (K of Kosher, כשר above) is Monterrey, never Montreal. */
+        [/\bosher\b/, letters === 'MK' ? 'MK' : ''],
+        [/מונטריאל|מאנטריאל|est\.?\s*1922|the mark of kosher certification/i,
+          letters === 'MK' ? 'Vaad Hair of Montreal' : ''],
         [/vaad ha?ir of montreal|\bmontreal\b/i, letters === 'MK' ? 'Vaad Hair of Montreal' : ''],
         /* v247 mirror: MK + "Certificado Kosher" is Monterrey MK
            (unknown/Check), never Montreal recommended. */
@@ -615,6 +638,24 @@ export function deriveScanOut(out, opts) {
            Exact distinctive wording only; Bulgaria alone and
            Kosher Lemehadrin alone name nobody. Naming only. */
         [/vaad ha?kashru[st]h? bulgaria|ועד הכשרות בולגריה|yosef salamon|יוסף סלמון/i, 'KB (Bulgaria)'],
+        /* v251: eye/almond oval כשר seal printed UNDER SUPERVISION
+           OF RABBI YITZCHAK SHAKED / RABBI OF THE JEWISH ORTHODOX
+           COMMUNITY OF CHILE (user photo Dec 28) is Rabbi Shaked
+           (unknown/Check), distinct from Chile Kosher (Aish Chile,
+           Rabbi Eliahu Tamim). Exact distinctive name/community
+           wording only; Chile or Kosher alone names nobody, and
+           naming is never greening. */
+        [/(yitzchak|yitzchok|itzhak|isack) shaked|jewish orthodox community of chile|הרב יצחק שקד/i,
+          'Rabbi Shaked'],
+        /* v255: CMS Kashrus under Rabbi Netanel Reed of
+           Congregation Mount Sinai of Jersey City Heights
+           (Babka Bailout certificate, reported Dec 2026) is
+           CMS Kashrus (unknown/Check). Exact distinctive
+           wording only; bare CMS or Mount Sinai alone names
+           nobody (Brooklyn Mount Sinai is a different body),
+           and naming is never greening. */
+        [/\bcms kashru[st]h?\b|netanel reed|congregation mount sinai of jersey city/i,
+          'CMS Kashrus'],
       ];
       for (const [re, name] of rules) if (name && re.test(w)) return name;
       return '';
@@ -1710,7 +1751,7 @@ export function deriveScanOut(out, opts) {
          competing candidates whatever shape was reported; the
          client classifySymbol set carries the actual tiles. */
       sym.name = letters + ' symbol (unconfirmed)'; sym.needsPicker = true;
-      sym.candidates = ['KCC', 'CKC', 'OK', 'UMK'];
+      sym.candidates = letters === 'KC' ? ['KC (Kurson)', 'KC', 'UMK', 'OK'] : ['KCC', 'CKC', 'OK', 'UMK'];
     }
     else if (/new square/i.test([printed, sym.marks, sym.description].filter(Boolean).join(' '))) {
       // Wording wins over a letter misread (Dec 19 tap close-up: clear
@@ -1810,6 +1851,9 @@ export function deriveScanOut(out, opts) {
     else if (letters) { sym.name = letters + ' symbol (unconfirmed)'; sym.needsPicker = true; }
     else { sym.name = 'Seal (unreadable, unconfirmed)'; sym.needsPicker = true; }
     } /* end v157 guard else */
+    if (sym._exact257) { sym.name = sym._exact257;
+      sym.candidates = [sym._exact257]; sym.needsPicker = false;
+      delete sym._exact257; }
     // Parev/PARVE is pareve wording, never a Passover P (Emco BIR seal
     // "Kosher - Parev" and rotated OU PARVE both came back modifier P).
     if (/\b(parev|parve|pareve)\b|פרווה/i.test([printed, sym.hebrewRaw, out.labelText].filter(Boolean).join(' '))

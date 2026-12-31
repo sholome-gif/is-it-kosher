@@ -518,7 +518,7 @@
       candidates: ["Beth Din Hameyuchud L'inyonei Kashrus", 'cRc Chicago Rabbinical Council'] },
     /* MK read as bare M or OK (evidence 3) */
     { id: 'mk-as-m-or-ok', match: function (t) { return (t.letters === 'M' || t.letters === 'OK') && (t.shape.indexOf('circle') === 0 || t.shape === 'box'); },
-      candidates: ['Vaad Hair of Montreal', 'Manchester Beis Din', 'United Mehadrin Kosher'] },
+      candidates: ['Vaad Hair of Montreal', 'MK', 'Manchester Beis Din', 'United Mehadrin Kosher'] },
     /* KSA read as KS (evidence 1) */
     { id: 'ksa-as-ks', match: function (t) { return t.letters === 'KS' && ['box', 'scroll', 'other'].indexOf(t.shape) >= 0; },
       candidates: ['Kosher Supervision of America', 'KS — Soloveichik Rabbinic Supervision'] },

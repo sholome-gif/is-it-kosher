@@ -1472,3 +1472,128 @@ details.modeb-next summary{font-weight:750;cursor:pointer;padding:4px 0}
 .one-of-verdict{font-weight:750;font-size:1.05rem}
 .one-of .agency-info .result-head>:first-child:not(:last-child){display:none}
 .one-of .agency-info{border:0;box-shadow:none;padding:0;margin:10px 0 0}
+
+/* v256 graphics polish (Dec 30, 2026, held candidate): visual layer
+   only — no verdict, wording, data, or layout-structure changes.
+   Audit of v255 (mobile + desktop, light + dark): contrast already
+   passed AA everywhere (muted 5.2:1, badges 4.9–6.5:1, gold-on-green
+   5.0:1), so colors are kept; what was missing was depth and
+   hierarchy — flat cards on a flat background, no hover/active/
+   disabled feedback on most controls, an unstyled agency-profile
+   panel, plain picker tiles, and a hero with no separation from the
+   page. This block adds elevation, a consistent radius/spacing
+   rhythm, interaction states, and profile/result/picker refinement.
+   Meat-red / dairy-blue themes, seal wells, crop/camera geometry and
+   every tap target are untouched. */
+:root{--radius:18px;--radius-sm:12px;
+  --shadow-sm:0 1px 2px rgba(11,61,46,.06),0 1px 6px rgba(11,61,46,.06);
+  --shadow-md:0 2px 6px rgba(11,61,46,.08),0 10px 28px rgba(11,61,46,.10)}
+body{background:linear-gradient(180deg,#f2efe3 0,var(--bg) 220px)}
+/* Hero: deeper gradient, gold rule, mark reads as a seal */
+.hero{background:linear-gradient(155deg,#082e22 0,var(--green) 55%,var(--green2) 130%);
+  border-bottom:3px solid var(--gold);padding:12px 16px 16px;
+  box-shadow:0 6px 24px rgba(8,46,34,.28)}
+.hero h1{font-size:1.55rem;font-weight:800;letter-spacing:-.01em;margin:4px 0 2px}
+.hero .sub{color:#e8e2c8}
+.mark{width:40px;height:40px;font-size:21px;background:rgba(201,162,39,.14);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 2px 8px rgba(0,0,0,.25)}
+.menu-btn{transition:background .15s ease}
+.menu-btn:hover{background:rgba(255,255,255,.24)}
+.menu-btn:active{transform:scale(.96)}
+/* Install/Open: same gold pill, now with depth + states; the hidden
+   space-reservation and standalone rules above are unchanged. */
+.install{box-shadow:0 3px 12px rgba(0,0,0,.30);transition:transform .12s ease,box-shadow .12s ease,background .15s ease}
+.install:hover{background:#dcb63a;box-shadow:0 5px 16px rgba(0,0,0,.34)}
+.install:active{transform:scale(.97)}
+.install-hint{border:1px solid rgba(255,255,255,.28)}
+/* Cards + primary actions: elevation and a shared radius */
+.card{border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:16px}
+.hero-method{box-shadow:var(--shadow-md)}
+.big-btn{border-radius:15px;transition:transform .12s ease,box-shadow .15s ease,background .15s ease,border-color .15s ease}
+.big-btn.primary{box-shadow:0 4px 14px rgba(11,61,46,.30)}
+.big-btn:hover{border-color:var(--green2)}
+.big-btn.primary:hover{background:var(--green2)}
+.big-btn:active{transform:scale(.985)}
+.big-btn[disabled],.big-btn[aria-disabled="true"]{opacity:.55;box-shadow:none;cursor:not-allowed}
+.step-btn{transition:transform .12s ease,background .15s ease}
+.step-btn:active{transform:scale(.97)}
+.mode-title{letter-spacing:-.005em}
+.food-title,.alcohol-head .mode-title{font-size:1.35rem}
+.more-choices-btn{border-radius:var(--radius-sm);transition:background .15s ease,transform .12s ease}
+.more-choices-btn:hover{background:var(--bg)}
+.more-choices-btn:active{transform:scale(.94)}
+/* Menu: rows lift slightly, chevron-free list reads as tappable */
+.menu-item{border-radius:15px;box-shadow:var(--shadow-sm);transition:border-color .15s ease,transform .12s ease}
+.menu-item:hover{border-color:var(--gold)}
+.menu-item:active{transform:scale(.99)}
+/* Search + chips */
+.search{border-radius:15px;box-shadow:inset 0 1px 3px rgba(11,61,46,.07);transition:border-color .15s ease,box-shadow .15s ease}
+.search:focus{outline:none;border-color:var(--green2);box-shadow:0 0 0 3px rgba(201,162,39,.45)}
+.chip{transition:background .15s ease,border-color .15s ease,transform .12s ease}
+.chip:hover{border-color:var(--gold)}
+.chip:active{transform:scale(.96)}
+/* Neat result: verdict hierarchy, badge depth, calmer notes panel */
+.scan-response .verdict h3{letter-spacing:-.015em}
+.plain-verdict{font-size:1.12rem}
+.badge{padding:4px 11px;box-shadow:0 1px 4px rgba(11,61,46,.18);letter-spacing:.01em}
+.badge.import-badge,.badge.name-only-badge,.badge.not-on-crc-badge{box-shadow:none}
+.result-notes{border-radius:14px;box-shadow:var(--shadow-sm)}
+.caveat,.result-warning{border-radius:14px}
+.ask-btn{box-shadow:0 3px 12px rgba(138,109,0,.28);transition:transform .12s ease,background .15s ease}
+.ask-btn:hover{background:#dcb63a}
+.ask-btn:active{transform:scale(.97)}
+.match-imgwrap{border-radius:16px;box-shadow:var(--shadow-sm)}
+.uploaded-symbol-img,.whole-photo img{border-radius:16px}
+/* Picker: tiles lift on hover, selected state unmistakable */
+.picker-tile{border-radius:16px;box-shadow:var(--shadow-sm);transition:border-color .15s ease,box-shadow .15s ease,transform .12s ease}
+.picker-tile:hover{border-color:var(--gold);box-shadow:var(--shadow-md)}
+.picker-tile:active{transform:scale(.97)}
+.picker-tile.picker-selected{box-shadow:0 0 0 3px rgba(19,117,71,.30),var(--shadow-md)}
+.picker-loupe{border-radius:16px;box-shadow:var(--shadow-md)}
+.picker-submit{border-radius:15px}
+.symbol-tile{border-radius:16px;box-shadow:var(--shadow-sm);transition:border-color .15s ease,box-shadow .15s ease,transform .12s ease}
+.symbol-tile:active{transform:scale(.97)}
+/* Agency rows + profile panel (v254 profile was unstyled details) */
+.agency-row{border-radius:15px;box-shadow:var(--shadow-sm);transition:border-color .15s ease,transform .12s ease}
+.agency-row:hover{border-color:var(--gold)}
+.agency-row:active{transform:scale(.99)}
+.agency-profile{margin-top:12px;border:1px solid var(--line);border-radius:14px;
+  background:linear-gradient(180deg,rgba(201,162,39,.07),transparent 64px);padding:4px 14px 10px}
+.agency-profile>summary{font-weight:750;color:var(--green2);padding:10px 0}
+.agency-profile .meta{margin:6px 0;line-height:1.5}
+.agency-profile ul.meta{margin:4px 0 8px;padding-left:20px}
+.agency-profile li{margin:4px 0}
+.agency-profile a{font-weight:650}
+.variant-strip img{border-radius:12px;box-shadow:var(--shadow-sm)}
+/* Desktop: a little more air, hero content stays on the 760 column */
+@media(min-width:900px){
+  main{padding-top:22px}
+  .card{padding:20px}
+  .hero{padding:16px 16px 20px}
+  .hero h1{font-size:1.8rem}
+}
+@media(max-width:430px){
+  .card{padding:14px}
+  .hero h1{font-size:1.4rem}
+}
+/* Dark: same depth, shadows read as separation not glow */
+@media screen and (prefers-color-scheme:dark){
+  :root{--shadow-sm:0 1px 2px rgba(0,0,0,.35),0 2px 8px rgba(0,0,0,.30);
+    --shadow-md:0 2px 6px rgba(0,0,0,.40),0 12px 30px rgba(0,0,0,.45)}
+  body{background:linear-gradient(180deg,#0c100e 0,var(--bg) 220px)}
+  .hero{box-shadow:0 6px 24px rgba(0,0,0,.55)}
+  .card,.menu-item,.agency-row{box-shadow:var(--shadow-sm)}
+  .hero-method{box-shadow:var(--shadow-md)}
+  .big-btn.primary{box-shadow:0 4px 14px rgba(0,0,0,.50)}
+  .search{box-shadow:inset 0 1px 3px rgba(0,0,0,.40)}
+  .search:focus{box-shadow:0 0 0 3px rgba(201,162,39,.50)}
+  .more-choices-btn:hover{background:rgba(255,255,255,.07)}
+  .agency-profile{background:linear-gradient(180deg,rgba(201,162,39,.10),transparent 64px)}
+  .agency-profile>summary{color:#7fd1a8}
+  .picker-tile.picker-selected{box-shadow:0 0 0 3px rgba(76,195,138,.40),var(--shadow-md)}
+}
+@media print{
+  .hero{box-shadow:none;border-bottom:0}
+  .card,.menu-item,.agency-row,.picker-tile,.symbol-tile{box-shadow:none}
+  .agency-profile{background:none}
+}

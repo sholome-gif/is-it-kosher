@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = 249;
+const APP_VERSION = 257;
 const $ = s => document.querySelector(s);
 /* Bidi controls in vision/shared/stored text can visually reorder a
    verdict (RTL audit Dec 19): strip at every display sink. */
@@ -2717,6 +2717,36 @@ function variantStripHtml(e) {
     + '<div class="variant-strip">' + imgs.map(u =>
       `<img src="${esc(u)}" alt="Seal variant" loading="lazy" decoding="async">`).join('') + '</div>';
 }
+
+/* v254 agency profile (Mexico research Dec 29, 2026): rabbis, verified
+   photo links, standards and sources are identification/context only.
+   A profile never changes the verdict: cRc entries stay Recommended
+   because they are on the cRc list; every other profiled body stays
+   Check needed unless an existing ruling says otherwise. Photo links
+   are shown only where identity was verified; "no verified photo"
+   is stated rather than guessing from an uncaptioned image. */
+function agencyProfileHtml(e) {
+  const p = e && e.agencyProfile;
+  if (!p || typeof p !== 'object') return '';
+  const rows = [];
+  if (p.website && safeUrl(p.website)) rows.push(`<p class="meta"><strong>Website:</strong> <a href="${esc(safeUrl(p.website))}" target="_blank" rel="noopener noreferrer">${esc(p.website.replace(/^https?:\/\//,''))}</a></p>`);
+  const rabbis = Array.isArray(p.rabbis) ? p.rabbis.filter(r => r && r.name) : [];
+  if (rabbis.length) rows.push('<p class="meta"><strong>Certifying rabbi(s):</strong></p><ul class="meta">' + rabbis.map(r => {
+    const photo = r.photoUrl && safeUrl(r.photoUrl)
+      ? ` — <a href="${esc(safeUrl(r.photoUrl))}" target="_blank" rel="noopener noreferrer">verified photo</a>`
+      : r.photoPageUrl && safeUrl(r.photoPageUrl)
+        ? ` — <a href="${esc(safeUrl(r.photoPageUrl))}" target="_blank" rel="noopener noreferrer">verified photo (on source page)</a>`
+        : ' — no verified photo found';
+    return `<li>${bdi(r.name)}${r.role ? ' (' + esc(r.role) + ')' : ''}${photo}</li>`;
+  }).join('') + '</ul>');
+  if (p.standards) rows.push(`<p class="meta"><strong>Standards / scope:</strong> ${esc(p.standards)}</p>`);
+  if (p.note) rows.push(`<p class="meta">${esc(p.note)}</p>`);
+  const sources = Array.isArray(p.sources) ? p.sources.filter(s => s && s.label && safeUrl(s.url)) : [];
+  if (sources.length) rows.push('<p class="meta"><strong>Sources (checked Dec 29, 2026):</strong> ' + sources.map(s =>
+    `<a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a>`).join(' · ') + '</p>');
+  return rows.length ? `<details class="related-notes agency-profile"><summary>Agency profile — rabbis, standards, sources</summary>${rows.join('')}</details>` : '';
+}
+
 function agencyCardHtml(a, opts) {
   const rel = agencyAnswers(a);
   const caveats = (AGENCY_META.caveats || []).filter(c => !/hot-linked|symbol images/i.test(c));
@@ -2733,6 +2763,7 @@ function agencyCardHtml(a, opts) {
     ${opts && opts.passoverLine ? passoverGenericLineHtml() : ''}
     ${a.kosharotRecommended === true ? `<p>${kosharotLimited(a) ? 'Kosharot listing (כושרות ' + esc(kosharotScopeLabel(a)) + ') — a limited scope only, not a blanket recommendation' : '✓ <strong>Also recommended by Kosharot</strong> (כושרות ' + esc(kosharotScopeLabel(a)) + ')'}.  <a href="${esc(safeUrl(a.kosharotSourceUrl) || 'https://www.kosharot.co.il/index2.php?id=281&lang=HEB')}" target="_blank" rel="noopener noreferrer">Kosharot source</a></p>${kosharotPublicNote(a) ? `<p class="meta">${esc(kosharotPublicNote(a))}</p>` : ''}${a.sealDescriptor ? `<p class="meta"><strong>Seal:</strong> ${esc(a.sealDescriptor)}</p>` : ''}${a.referenceImageSource ? `<p class="meta">Reference seal image: ${esc(a.referenceImageSource)}</p>` : ''}` : ''}${sourceBadgesHtml(a, true, { noVerdictBadges: true })}
     ${a.notes ? `<p class="meta">${esc(a.notes)}</p>` : ''}
+    ${agencyProfileHtml(a)}
     <div class="caveat"><strong>Good to know:</strong> ${caveats.map(esc).join(' ')}</div>
     ${rel.length ? `<details class="related-notes"><summary>Related product notes (${rel.length}) — product-specific; may mention the same letters for a different product or agency</summary><p class="meta">These notes do not change the verdict above. A note about one product (or a different agency using similar letters) is not a ruling on this symbol in general.</p>${rel.map(a => answerCard(a)).join('')}</details>` :
       `${(window._productInfo && (window._productInfo.product || window._productInfo.productType)) ? '' : `<p class="meta">${answersLoaded ? 'No product notes mention this agency yet.' : 'Product notes could not be loaded — related notes are unavailable right now.'}</p>`}`}
@@ -3001,6 +3032,7 @@ function notOnCrcCard(n, opts) {
     ${connectionHtml(n)}
     ${opts && opts.passoverLine && (kosharot || n.groupVerdict === 'recommended') ? passoverGenericLineHtml() : ''}
     ${kosharot ? `<p class="meta"><a href="${esc(safeUrl(n.kosharotSourceUrl) || 'https://www.kosharot.co.il/index2.php?id=281&lang=HEB')}" target="_blank" rel="noopener noreferrer">Kosharot recommended list (source)</a></p>${kosharotNote ? `<p class="meta">${esc(kosharotNote)}</p>` : ''}${n.sealDescriptor ? `<p class="meta"><strong>Seal:</strong> ${esc(n.sealDescriptor)}</p>` : ''}${n.referenceImageSource ? `<p class="meta">Reference seal image: ${esc(n.referenceImageSource)}</p>` : ''}` : ''}${sourceBadgesHtml(n, false, { noVerdictBadges: (kosharot || srcGeneral) && n.groupVerdict === 'unknown' })}
+    ${agencyProfileHtml(n)}
     ${safeUrl(n.sourceUrl) ? `<p class="meta"><a href="${esc(safeUrl(n.sourceUrl))}" target="_blank" rel="noopener noreferrer">Source / more info</a></p>` : ''}
     ${opts && opts.ask === false ? '' : `<button class="ask-btn" type="button" data-ask="${esc('Is this kosher? The package has a ' + n.symbol + ' symbol.')}" onclick="askGroup(this.dataset.ask)">Ask a rabbi about a product</button>`}
     ${opts && opts.share ? typedShareButtons({ verdict: shareVerdict, symbol: n.symbol,
@@ -4734,6 +4766,21 @@ function majorityVote131(keysPerRead) {
 function enumerateTopFrac126(isWine, hebrewCount, countDisagree) {
   return (countDisagree && !isWine && !(hebrewCount >= 2)) ? 0 : 0.45;
 }
+
+/* v257 reader-miss second read (pure, unit-tested): one extra
+   rotation read is worth it when nothing was found, or every
+   symbol found is unidentified (no canonical key) while the label
+   carries certification wording or the reader counted more seals
+   than it located. Never when a seal is already identified, and
+   only inside the existing scan budget. */
+function readerMissSecondRead257(symbols, labelText, sealCount, remainingMs) {
+  if (!(remainingMs > 3500)) return false;
+  const syms = (symbols || []).filter(Boolean);
+  if (!syms.length) return true;
+  if (syms.some(x => canonicalSymbolKey(x))) return false;
+  if (Number(sealCount) > syms.length) return true;
+  return /kosher|כשר|certif|supervis|hashgach/i.test(String(labelText || ''));
+}
 function hebrewDominantSym(sym) {
   if (!sym) return false;
   /* Exact Latin-letter seal (OU/OK/Star-K/Kof-K): identity rests on
@@ -5865,8 +5912,9 @@ async function visionScanBmp(file, bmp, seq, opts) {
     }
     /* v157 reader-miss: zero symbols on packaged food — one 180°
        rotation variant read (upside-down seal) before tiles. */
-    if (!dedupeSymbols(data.symbols || []).length && !window._readerIncomplete
-        && remaining() > 3500) {
+    if (!window._readerIncomplete
+        && readerMissSecondRead257(dedupeSymbols(data.symbols || []),
+          data.labelText, data.sealCount, remaining())) {
       try {
         const rc = document.createElement('canvas');
         const rscale = Math.min(1, 1280 / Math.max(bmp.width, bmp.height));
@@ -5881,7 +5929,9 @@ async function visionScanBmp(file, bmp, seq, opts) {
         const rd = normalizeScanResponse(
           await scanCall126('read', [rotImg], Math.min(5000, remaining())));
         if (staleScan(seq)) throw new Error('stale-scan');
-        if (dedupeSymbols(rd.symbols || []).length) {
+        if (dedupeSymbols(rd.symbols || []).length
+            && (dedupeSymbols(rd.symbols).some(x => canonicalSymbolKey(x))
+              || !dedupeSymbols(data.symbols || []).length)) {
           data = { ...rd, labelText: rd.labelText || data.labelText,
             product: rd.product || data.product,
             productType: rd.productType || data.productType };
@@ -8732,12 +8782,12 @@ async function recordModeBInner() {
     historyId: modeB.historyId || undefined });
   if (entry && (modeB.sessionId || 0) === session) modeB.historyId = entry.id;
 }
-async function fileToJpeg(file, maxPx, filter, sharpen) {
+async function fileToJpeg(file, maxPx, filter, sharpen, quality) {
   const bmp = await decodeBitmap(file, maxPx);
   try {
     const scale = Math.min(1, maxPx / Math.max(bmp.width, bmp.height));
     return { image: encodeRegionJpeg(bmp, 0, 0, bmp.width, bmp.height,
-      bmp.width * scale, bmp.height * scale, 0.88, filter, sharpen), mime: 'image/jpeg' };
+      bmp.width * scale, bmp.height * scale, quality || 0.88, filter, sharpen), mime: 'image/jpeg' };
   } finally { closeBmp(bmp); }
 }
 /* Center-crop an uploaded close-up to the frame-guide square (middle 72%),
@@ -9408,15 +9458,50 @@ async function handleSealInner(file, opts) {
        green requires agreement, Hebrew/picker seals also get a
        reference comparison in the same round. Infra failure is
        couldn't-check — no OCR verdict. */
-    const readSealPair = async f => {
-      const [imgA, imgB] = await Promise.all([
-        fileToJpeg(f, 1600, 'contrast(1.25)', 0.65),
-        fileToJpeg(f, 1024, 'grayscale(1) contrast(1.35)', 0.5)]);
+    /* v250 slow-connection (Dec 27 screenshot, Cabo 5G): the close-up
+       pair uploaded 1600px+1024px in PARALLEL with a 5s total deadline
+       each and NO retry, so a weak uplink aborted both and the seal
+       was never read — while the package path already had a smaller
+       retry. Now: smaller first pair (1280/960, lower quality), 12s
+       deadline (upload+model), and on network failure ONE sequential
+       small pair (800/640, q0.7, 15s each — sequential so the two
+       uploads do not compete for the same weak uplink). Agreement
+       rules unchanged: a retry read is still just a read. Known slow
+       connection (save-data / 2g / 3g) starts small directly. */
+    const slowConn = (() => { try { const c = navigator.connection;
+      return !!(c && (c.saveData || /^(slow-)?[23]g$/.test(c.effectiveType || ''))); }
+      catch (e) { return false; } })();
+    const readSealPairOnce = async (f, small) => {
+      const [imgA, imgB] = await Promise.all(small ? [
+        fileToJpeg(f, 800, 'contrast(1.25)', 0.65, 0.7),
+        fileToJpeg(f, 640, 'grayscale(1) contrast(1.35)', 0.5, 0.7)] : [
+        fileToJpeg(f, 1280, 'contrast(1.25)', 0.65, 0.82),
+        fileToJpeg(f, 960, 'grayscale(1) contrast(1.35)', 0.5, 0.8)]);
       const settle = p => p.then(v => ({ ok: true, v }), e => ({ ok: false, e }));
-      const [ra, rb] = await Promise.all([
-        settle(scanCall126('read-seal', [imgA], 5000)),
-        settle(scanCall126('read-seal', [imgB], 5000)),
-      ]);
+      const ms = small ? 15000 : 12000;
+      let ra, rb;
+      if (small) { ra = await settle(scanCall126('read-seal', [imgA], ms));
+        rb = await settle(scanCall126('read-seal', [imgB], ms)); }
+      else [ra, rb] = await Promise.all([
+        settle(scanCall126('read-seal', [imgA], ms)),
+        settle(scanCall126('read-seal', [imgB], ms))]);
+      return [ra, rb];
+    };
+    const readSealPair = async f => {
+      let [ra, rb] = await readSealPairOnce(f, slowConn);
+      const netFail = r => !r.ok && isReaderNetworkError(r.e);
+      if (!slowConn && (netFail(ra) || netFail(rb))
+          && !(ra.ok && rb.ok)) {
+        if (modeB.sealSeq !== seq) throw new Error('stale-scan');
+        st.textContent = 'Upload timed out — retrying with a smaller copy of the photo…';
+        await new Promise(r => setTimeout(r, 1000));
+        const [sa, sb] = await readSealPairOnce(f, true);
+        /* Keep any first-pair success; small retry fills the gap so
+           agreement can still be earned, never assumed. */
+        if (!ra.ok && sa.ok) ra = sa;
+        if (!rb.ok && sb.ok) rb = sb;
+        if (!ra.ok && !rb.ok) throw (sa.e || ra.e);
+      }
       if (!ra.ok && !rb.ok) throw ra.e;
       if (!ra.ok || !rb.ok) {
         const err = (!ra.ok ? ra.e : rb.e);
@@ -9457,8 +9542,8 @@ async function handleSealInner(file, opts) {
     for (const sym of _modeBSyms) {
       const refs = referenceCandidates126(sym);
       if (!refs.length) continue;
-      refJobs.push(fileToJpeg(framed, 1200).then(img =>
-        scanCall126('compare-reference', [img], 4000,
+      refJobs.push(fileToJpeg(framed, 900, undefined, undefined, 0.8).then(img =>
+        scanCall126('compare-reference', [img], 8000,
           { referenceUrls: refs.map(r => r.url) })).then(res => {
         const idx = 'ABCDEFGH'.indexOf(String(res && res.match || ''));
         if (idx >= 0 && refs[idx]) {
@@ -9527,6 +9612,7 @@ let cameraStream = null, cameraKind = 'seal', cameraTrack = null;
 let cameraDeviceId = '', cameraZoomState = { supported: false, min: 1, max: 1, step: 0.1, value: 1 };
 let cameraTorchOn = false, cameraOpenToken = 0, cameraFocusTimer = null;
 let cameraCapturing = false, cameraReturnFocus = null;
+let cameraImageCapture = null, cameraPhotoSettings = null;
 let cameraReady = false, cameraSuspended = false;
 /* ws5 v177: Capture was live before the stream arrived — an early
    tap (or Enter, it holds focus) showed the native-camera fallback,
@@ -9607,6 +9693,49 @@ function cameraFrameCropRect(stage, frame, videoW, videoH, marginX, marginY) {
            w: Math.max(1, Math.round(w)), h: Math.max(1, Math.round(h)) };
 }
 try { window.__cameraFrameCropRect = cameraFrameCropRect; } catch (e) {}
+/* v253 camera quality: Capture used to grab a canvas copy of the
+   1600x1200 preview video frame — a video snapshot, not a photo.
+   Native camera apps shoot a full-resolution still with HDR/noise
+   processing, so in-app captures were visibly softer, worst for the
+   seal/barcode guide-box crop (a small slice of an already small
+   frame). ImageCapture.takePhoto() is the web API for a real still
+   exposure at the camera's photographic resolution (Chrome Android;
+   Safari 18.4+). Use it when present, capped at 4096 on the long
+   side (the scan pipeline downscales to 1600 anyway; the cap only
+   bounds decode memory), and fall back to the video frame when it
+   is absent or fails. Pure helpers, exported for tests. */
+function choosePhotoSettings(caps, capPx) {
+  const cap = Number(capPx) > 0 ? Number(capPx) : 4096;
+  const w = caps && caps.imageWidth, h = caps && caps.imageHeight;
+  const maxW = w && Number(w.max), maxH = h && Number(h.max);
+  if (!(maxW > 0) || !(maxH > 0)) return null;
+  const scale = Math.min(1, cap / Math.max(maxW, maxH));
+  const roundStep = (v, range) => {
+    const step = range && Number(range.step) > 0 ? Number(range.step) : 1;
+    const min = range && Number(range.min) > 0 ? Number(range.min) : step;
+    return Math.max(min, Math.round(v / step) * step);
+  };
+  return { imageWidth: roundStep(maxW * scale, w),
+           imageHeight: roundStep(maxH * scale, h) };
+}
+function mapCaptureCropRect(rect, videoW, videoH, stillW, stillH) {
+  if (!rect || !(videoW > 0) || !(videoH > 0) || !(stillW > 0) || !(stillH > 0))
+    return null;
+  let cx = (rect.x + rect.w / 2) / videoW, cy = (rect.y + rect.h / 2) / videoH;
+  let wf = rect.w / videoW, hf = rect.h / videoH;
+  /* Oriented still rotated vs preview (EXIF portrait vs landscape
+     stream): swap axes so the guide box lands on the same subject. */
+  if ((videoW > videoH) !== (stillW > stillH)) {
+    [cx, cy] = [cy, cx]; [wf, hf] = [hf, wf];
+  }
+  const w = Math.min(stillW, Math.max(1, Math.round(wf * stillW)));
+  const h = Math.min(stillH, Math.max(1, Math.round(hf * stillH)));
+  const x = Math.min(Math.max(0, Math.round(cx * stillW - w / 2)), stillW - w);
+  const y = Math.min(Math.max(0, Math.round(cy * stillH - h / 2)), stillH - h);
+  return { x, y, w, h };
+}
+try { window.__choosePhotoSettings = choosePhotoSettings;
+      window.__mapCaptureCropRect = mapCaptureCropRect; } catch (e) {}
 function setCameraControlsStatus(message) {
   const el = $('#cameraControlsStatus'); if (el) el.textContent = message || '';
 }
@@ -9736,9 +9865,12 @@ function describeCameraControls() {
 }
 async function startCameraStream(deviceId, token) {
   const video = $('#cameraVideo');
+  /* v253: 2560x1920 ideal (was 1600x1200) so the video-frame
+     fallback and the guide-box crop carry more pixels; ideal, so
+     weaker cameras negotiate down instead of failing. */
   const videoConstraint = deviceId
-    ? { deviceId: { exact: deviceId }, width: { ideal: 1600 }, height: { ideal: 1200 } }
-    : { facingMode: { ideal: 'environment' }, width: { ideal: 1600 }, height: { ideal: 1200 } };
+    ? { deviceId: { exact: deviceId }, width: { ideal: 2560 }, height: { ideal: 1920 } }
+    : { facingMode: { ideal: 'environment' }, width: { ideal: 2560 }, height: { ideal: 1920 } };
   const stream = await navigator.mediaDevices.getUserMedia({ video: videoConstraint, audio: false });
   /* Cancel / lens-switch / reopen while permission was pending: the
      late stream must be stopped, never assigned — otherwise the camera
@@ -9750,6 +9882,16 @@ async function startCameraStream(deviceId, token) {
   }
   cameraStream = stream;
   cameraTrack = stream.getVideoTracks()[0] || null;
+  cameraImageCapture = null; cameraPhotoSettings = null;
+  try {
+    if (cameraTrack && typeof ImageCapture === 'function') {
+      cameraImageCapture = new ImageCapture(cameraTrack);
+      if (cameraImageCapture.getPhotoCapabilities)
+        cameraImageCapture.getPhotoCapabilities()
+          .then(caps => { cameraPhotoSettings = choosePhotoSettings(caps); })
+          .catch(() => {});
+    }
+  } catch (e) { cameraImageCapture = null; }
   if (cameraTrack) cameraTrack.onended = () => {
     // OS revoked / device vanished: preview would freeze and Capture
     // would silently scan the stale last frame.
@@ -9813,6 +9955,7 @@ function stopCameraStream() {
   if (cameraFocusTimer) { clearTimeout(cameraFocusTimer); cameraFocusTimer = null; }
   if (cameraStream) cameraStream.getTracks().forEach(t => t.stop());
   cameraStream = null; cameraTrack = null; cameraTorchOn = false;
+  cameraImageCapture = null; cameraPhotoSettings = null;
   cameraPointers.clear(); cameraPinch = null; cameraLastTap = null;
   const video = $('#cameraVideo'); if (video) video.srcObject = null;
   refreshCameraTorchControl();
@@ -10095,13 +10238,47 @@ async function captureFramedPhoto() {
     }
   }
   cw = Math.min(cw, W); ch = Math.min(ch, H);
-  const capScale = Math.min(1, 2560 / Math.max(cw, ch));
-  const c = document.createElement('canvas');
-  c.width = Math.round(cw * capScale); c.height = Math.round(ch * capScale);
-  const vctx = c.getContext('2d'); matteCanvas(vctx, c.width, c.height);
-  vctx.drawImage(video, sx, sy, cw, ch, 0, 0, c.width, c.height);
-  blob = await new Promise(res => c.toBlob(res, 'image/jpeg', 0.92));
-  releaseCanvas(c);
+  /* v253: real still exposure first. Package/alcohol use the whole
+     still; seal/barcode crop the guide box out of the still, so the
+     crop keeps full-resolution pixels instead of a slice of the
+     preview frame. Any failure falls through to the frame grab. */
+  if (cameraImageCapture && cameraImageCapture.takePhoto) {
+    try {
+      const still = await Promise.race([
+        cameraPhotoSettings
+          ? cameraImageCapture.takePhoto(cameraPhotoSettings)
+          : cameraImageCapture.takePhoto(),
+        new Promise((_, rej) => setTimeout(() => rej(new Error('takePhoto timeout')), 5000))
+      ]);
+      if (still && still.size) {
+        if (kind === 'seal' || kind === 'barcode') {
+          const bmp = await decodeBitmap(still, 4096);
+          try {
+            const r = mapCaptureCropRect({ x: sx, y: sy, w: cw, h: ch },
+              W, H, bmp.width, bmp.height);
+            if (r) {
+              const cc = document.createElement('canvas');
+              cc.width = r.w; cc.height = r.h;
+              const cctx = cc.getContext('2d');
+              matteCanvas(cctx, cc.width, cc.height);
+              cctx.drawImage(bmp, r.x, r.y, r.w, r.h, 0, 0, r.w, r.h);
+              blob = await new Promise(res => cc.toBlob(res, 'image/jpeg', 0.95));
+              releaseCanvas(cc);
+            }
+          } finally { closeBmp(bmp); }
+        } else blob = still;
+      }
+    } catch (e) { blob = null; /* frame-grab fallback below */ }
+  }
+  if (!blob || !blob.size) {
+    const capScale = Math.min(1, 2560 / Math.max(cw, ch));
+    const c = document.createElement('canvas');
+    c.width = Math.round(cw * capScale); c.height = Math.round(ch * capScale);
+    const vctx = c.getContext('2d'); matteCanvas(vctx, c.width, c.height);
+    vctx.drawImage(video, sx, sy, cw, ch, 0, 0, c.width, c.height);
+    blob = await new Promise(res => c.toBlob(res, 'image/jpeg', 0.95));
+    releaseCanvas(c);
+  }
   if (!blob || !blob.size) {
     showCameraFallback('No photo captured. Tap Capture again, or use phone camera below.');
     return;
@@ -11677,14 +11854,31 @@ function agencyByAlias(alias) {
   const A = String(alias || '').toUpperCase();
   return AGENCIES.filter(a => [...(a.aliases || []), ...(a.sealKeys || [])].some(al => String(al).toUpperCase() === A));
 }
+/* v257 speed: index lookups once per data load (keyed by lengths,
+   same invalidation as sealOwners) instead of linear scans. */
+let _lookupCache = null, _lookupKey = '';
+function lookupCache() {
+  const key = AGENCIES.length + '/' + NOT_ON_LIST.length;
+  if (_lookupCache && _lookupKey === key) return _lookupCache;
+  const byName = new Map(), bySymbol = new Map();
+  for (const a of AGENCIES) if (!byName.has(a.name)) byName.set(a.name, a);
+  for (const n of NOT_ON_LIST) {
+    for (const k of new Set([n.symbol.toUpperCase(),
+        n.symbol.toUpperCase().replace(/\s*\(.*\)$/, '')])) {
+      if (!bySymbol.has(k)) bySymbol.set(k, []);
+      bySymbol.get(k).push(n);
+    }
+  }
+  _lookupCache = { byName, bySymbol }; _lookupKey = key;
+  return _lookupCache;
+}
 function agencyByName(name) {
   const joined = JOINED.get(String(name || '').toUpperCase());
-  return AGENCIES.find(a => a.name === name) || (joined && joined.name ? joined : null);
+  return lookupCache().byName.get(name) || (joined && joined.name ? joined : null);
 }
 function notBySymbol(sym) {
   const S = String(sym || '').toUpperCase();
-  const found = NOT_ON_LIST.filter(n => n.symbol.toUpperCase() === S
-    || n.symbol.toUpperCase().replace(/\s*\(.*\)$/, '') === S);
+  const found = lookupCache().bySymbol.get(S) || [];
   return found.length || !JOINED.has(S) ? found : [JOINED.get(S)];
 }
 function notByAlias(alias) {
@@ -12270,6 +12464,21 @@ function sealOwners() {
 }
 function settleSealOwner(d, r) {
   if (d._screenshotDocument || (Array.isArray(d._disagreement) && d._disagreement.length)) return r;
+  /* v256 merge: exact distinctive wording rules in classifySymbolRaw
+     (CMS Kashrus / Netanel Reed / Congregation Mount Sinai of Jersey
+     City; MK osher extension = Monterrey Check; MK EST 1922 / slogan /
+     Hebrew banner = Montreal) already identify the body outright.
+     The owner look below must not undo them: CMS's congregation name
+     is not in its alias words, and the Montreal slogan also stands on
+     the MK South Africa office entry (same seal, sameSealAs Montreal). */
+  {
+    const exactText = [d.name, d.letters, d.printedAgencyText, d.sealPrintedText, d.marks, d.description, d.sealHebrewText, d.hebrewRaw].filter(Boolean).join(' ');
+    const sureOne = r && (r.type === 'agency' || r.type === 'not') && (r.cands || []).length === 1;
+    if (sureOne && (/\bcms kashru[st]h?\b|netanel reed|congregation mount sinai of jersey city|\b1k\b|one kosher|cremisi|kc \(kurson\)/i.test(exactText)
+      || (String(d.letters || '').toUpperCase() === 'MK'
+        && (/(^|\s)osher\b|osher extends|lowercase osher/.test(exactText)
+          || /מונטריאל|מאנטריאל|est\.?\s*1922|the mark of kosher certification/i.test(exactText))))) return r;
+  }
   const owners = sealOwners(), marksText = [d.marks, d.extraMarks].filter(Boolean).join(' ').toLowerCase();
   /* More than six letters are a word (LAKEWOOD), and so is KOSHER: wording, not a monogram. */
   let letters = String(d.letters || '').toUpperCase().replace(/[^A-Z]/g, '');
@@ -12561,6 +12770,35 @@ function classifySymbolRaw(d) {
     .replace(/(^| )(ה?)בד צ(?= |$)/g, '$1$2בדץ').replace(/(^| )ע ה(?= |$)/g, '$1עה').replace(/(^| )דומ ץ(?= |$)/g, '$1דומץ');
   const heText = normHe([name, sealText].join(' '));
   const heNot = sym => { const n = notBySymbol(sym)[0]; return n ? { type: 'not', det: d, cands: [candNot(n)] } : null; };
+  /* v257 cheap accuracy (general): digits are part of a mark.
+     Letters were stripped to A-Z, so 1K collapsed to plain K and
+     identification depended on the name field. Exact 1K / One
+     Kosher naming identifies One Kosher outright at Check (EK
+     European wording is a different body and keeps its path).
+     KC with Cremisi/Kurson/Beth Yosef wording, or named
+     KC (Kurson), identifies that Check body outright. A bare
+     name/letters K with no enclosure and no distinctive wording
+     is generic plain K: unknown, never Rabbi Schlesinger, whose
+     body needs his name/Strasbourg wording (existing paths). */
+  {
+    const rawLetters = String(d.letters || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    const wording257 = [name, printed, sealText].filter(Boolean).join(' ');
+    if ((rawLetters === '1K' || /^1k$/i.test(name.trim())
+        || /\bone ?kosher\b/i.test(wording257))
+        && !/european kashruth|\bek\b/i.test(wording257)) {
+      const r = heNot('1K'); if (r) return r;
+    }
+    if ((letters === 'KC' || /^kc\b/i.test(name.trim()))
+        && (/cremisi|kurson/i.test(wording257)
+          || (/beth yosef/i.test(wording257) && letters === 'KC'))) {
+      const r = heNot('KC (Kurson)'); if (r) return r;
+    }
+    if (letters === 'K' && /^k$/i.test(name.trim())
+        && !/circle|triangle|star|heart|scroll|shield|rosette|oval|square|diamond|hexagon/.test(shape)
+        && !/schlesinger|strasbourg|strasburg|kehilla|kof|triangle|peru|croatia|denmark|heart/i.test(wording257)
+        && !/שלזינגר/.test(heText))
+      return { type: 'unknown', det: d, cands: [] };
+  }
   /* ws1 Dec 21/22: named local/regional rabbinate in seal Hebrew
      identifies outright unknown/Check (never green), mehadrin tier
      split — same class as Petach Tikva/Mateh Asher. Mateh Yehuda
@@ -12611,6 +12849,23 @@ function classifySymbolRaw(d) {
        order. Cached: 6 circle-K pickers led KOF-K (idx 355/359/
        706/780/808/941; 359 labeled OK, 780/808 recommended),
        double-wall circle already led OK. Order only. */
+    /* v253 early MK separation (before generic wording resolution
+       can swallow the combined EST/slogan transcription). */
+    if (letters === 'MK' && /(^|\s)osher\b|osher extends|lowercase osher/.test(sealText)) {
+      const r = heNot('MK'); if (r) return r;
+    }
+    if (letters === 'MK' && /מונטריאל|מאנטריאל|est\.?\s*1922|the mark of kosher certification/i.test(sealText)) {
+      const r = ag('Vaad Hair of Montreal'); if (r) return r;
+    }
+    /* v255: CMS Kashrus (Congregation Mount Sinai of Jersey City
+       Heights, Rabbi Netanel Reed; Babka Bailout certificate)
+       identifies outright unknown/Check on exact distinctive
+       wording only. Bare CMS or Mount Sinai alone names nobody
+       (Brooklyn Mount Sinai is a different body). */
+    if (/\bcms kashru[st]h?\b|netanel reed|congregation mount sinai of jersey city/i
+        .test([name, printed, sealText].join(' '))) {
+      const r = heNot('CMS Kashrus'); if (r) return r;
+    }
     const kFamilyCircle = () => [cAg('OK Kosher Certification'),
       cAg('KOF-K Kosher Supervision'),
       cAg('Rabbinical Council of California'),
@@ -14644,12 +14899,17 @@ function classifySymbolRaw(d) {
       const a = agencyByName('United Mehadrin Kosher');
       if (a) return { type: 'agency', det: d, cands: [candAgency(a)] };
     }
-    return { type: 'picker', det: d, cands: dedupeCands([
+    /* v257 picker ranking: exact KC letters rank the KC bodies
+       first (they were buried 4th); CKC/KCC transcriptions keep
+       rotated-UMK first, since that is their known collision. */
+    const kcTiles = notBySymbol('KC').map(candNot);
+    const collisionTiles = [
       candAgency(agencyByName('United Mehadrin Kosher')),
       candAgency(agencyByName('Vaad Hakashrus of Charleston')),
-      candAgency(agencyByName('OK Kosher Certification')),
-      ...notBySymbol('KC').map(candNot),
-    ]) };
+      candAgency(agencyByName('OK Kosher Certification'))];
+    return { type: 'picker', det: d, cands: dedupeCands(
+      letters === 'KC' ? [...kcTiles, ...collisionTiles]
+        : [...collisionTiles, ...kcTiles]) };
   }
   // Circled K = OK Kosher Certification, certain, Recommended, NO picker
   // (Sholom Dec 17, ROTEL: picker offered two circled-K options and a
@@ -14847,6 +15107,23 @@ function classifySymbolRaw(d) {
        (Monterrey first, below); bare MK unchanged. */
     const mkContext = sealText + ' ' + (d.printedAgencyText || '') + ' ' + (d.adjacentText || '')
       + ' ' + (window._labelText || '');
+    /* v253 visual separation: Monterrey's K is the K of "Kosher" —
+       lowercase "osher" extends right from the K inside the ring,
+       usually with כשר printed above "osher" (sans-serif MK).
+       Montreal is serif MK alone in a thick ring, or MK inside a
+       Hebrew ring/banner (מונטריאל / מהדרין), sometimes EST 1922 /
+       THE MARK OF KOSHER CERTIFICATION. The osher extension is
+       decisive for Monterrey Check even with no Spanish context;
+       Montreal Hebrew/est wording is decisive the other way.
+       Bare MK with neither stays a picker. */
+    if (/(^|\s)osher\b|osher extends|lowercase osher/.test(mkContext)) {
+      const r = notBySymbol('MK')[0];
+      if (r) return { type: 'not', det: d, cands: [candNot(r)] };
+    }
+    if (/מונטריאל|מאנטריאל|est\.?\s*1922|the mark of kosher certification/i.test(mkContext)) {
+      const a = agencyByName('Vaad Hair of Montreal');
+      if (a) return { type: 'agency', det: d, cands: [candAgency(a)] };
+    }
     if (/monterrey|mexico|certificado kosher|certificaci[oó]n kosher/i.test(mkContext)) {
       const r = notBySymbol('MK')[0];
       if (r) return { type: 'not', det: d, cands: [candNot(r)] };
@@ -14888,9 +15165,12 @@ function classifySymbolRaw(d) {
       ...(mkSpanish ? [candNot(notBySymbol('MK')[0])] : []),
       ...(mkOval ? [candAgency(agencyByName('United Mehadrin Kosher'))] : []),
       candAgency(agencyByName('Vaad Hair of Montreal')),
+      /* v253: circle MK is the Monterrey/Montreal lookalike pair —
+         Monterrey tile second (not buried), Manchester after. */
+      ...(!mkOval && !mkSpanish ? [candNot(notBySymbol('MK')[0])] : []),
       candAgency(agencyByName('Manchester Beis Din')),
       ...(mkOval ? [] : [candAgency(agencyByName('United Mehadrin Kosher'))]),
-      ...(mkSpanish ? [] : [candNot(notBySymbol('MK')[0])]),
+      ...(mkSpanish || !mkOval ? [] : [candNot(notBySymbol('MK')[0])]),
       candNot(notBySymbol('MK (Czech)')[0]),
       candNot(notBySymbol('MK (South Africa)')[0]),
     ]) };
@@ -17169,12 +17449,12 @@ function showPickerExactConfirm(btn, nSelected) {
   const panel = ensurePickerExactConfirm(card);
   const text = panel.querySelector
     && panel.querySelector('.picker-exact-confirm-text');
-  const _esWording = /certificado kosher/i.test((window._labelText || '')
+  const _esWording = /certificado kosher|\bosher\b/i.test((window._labelText || '')
     + ' ' + (window._detectedSymbols || []).map(x =>
       [x && x.sealPrintedText, x && x.printedAgencyText, x && x.marks,
        x && x.description, x && x.adjacentText].filter(Boolean).join(' ')).join(' '));
   if (text) text.textContent = (_esWording
-    ? 'Your photo shows the words “Certificado Kosher” with this symbol. Check the wording inside and under your symbol, not just the letters: if the symbol you selected does not also match that wording exactly, it is a different symbol — go back and choose the one that matches, or “None of these match”. '
+    ? 'Check the small wording inside and under your symbol, not just the letters — for example lowercase “osher” extending from a K, or “Certificado Kosher” under it: if the symbol you selected does not also match that wording exactly, it is a different symbol — go back and choose the one that matches, or “None of these match”. '
     : '') + (nSelected > 1
     ? 'Before we answer — does each symbol you selected match a seal on your package exactly, in every detail? Lookalikes differ in small details. If any differs at all, or you are not sure, go back and choose “None of these match” or “Can’t tell — unclear” below.'
     : 'Before we answer — does the symbol you selected match yours exactly, in every detail? Lookalikes differ in small details. If it differs at all, or you are not sure, go back and choose “None of these match” or “Can’t tell — unclear” below.');

@@ -5742,7 +5742,7 @@
     "Waad Hair Of Montreal",
     "Waad Ha'Ir Of Montreal"
    ],
-   "sealDescriptor": "seal letters/wording: MK; Hebrew seal wording: ועד הכשרות דמונטריאל; Vaad Hair of Montreal, Montreal",
+   "sealDescriptor": "Serif MK alone inside a thick plain ring, or MK inside a Hebrew ring/banner reading מונטריאל / מהדרין (sometimes EST 1922 / THE MARK OF KOSHER CERTIFICATION). No lowercase osher extending from the K — that is Monterrey MK, a different body.",
    "symbolImageSource": "https://askcrc.org/Item_Images/0271~MK.jpg",
    "symbolImages": [
     "symbols/variants/vaad-hair-of-montreal-variant-1.jpg",
@@ -7580,7 +7580,30 @@
      "printed": "JAY-KOSHER CERTIFICATION",
      "hebrew": "אש"
     }
-   ]
+   ],
+   "agencyProfile": {
+    "website": "https://jaykosher.com/es/",
+    "rabbis": [
+     {
+      "name": "Rabbi Abraham Srugo",
+      "role": "Director / rav hamachshir",
+      "photoPageUrl": "https://jaykosher.com/en/#nosotros-2"
+     }
+    ],
+    "standards": "cRc Recommended for Mexico (checked Dec 29, 2026). Industrial/packaged products; pareve, dairy, meat and Passover categories are listed per product. No agency-wide Pas Yisroel or Chalav Yisroel policy was found — check the exact product label/certificate.",
+    "note": "One of only two Mexico agencies on the cRc Recommended list. Absence of other Mexican agencies from that list does not by itself mean they are substandard (cRc wording).",
+    "sources": [
+     {
+      "label": "cRc Mexico list",
+      "url": "https://consumer.crckosher.org/acceptable-kashrus-agencies/?country=Mexico"
+     },
+     {
+      "label": "Jay Kosher site",
+      "url": "https://jaykosher.com/es/"
+     }
+    ],
+    "researched": "2026-12-29"
+   }
   },
   {
    "name": "Hashgacha Charedis of Mexico \"Koshermex\"",
@@ -7624,7 +7647,25 @@
       "kaf"
      ]
     }
-   ]
+   ],
+   "agencyProfile": {
+    "website": "https://www.koshermex.org",
+    "rabbis": [
+     {
+      "name": "Rabbi Avrohom Resnicoff",
+      "role": "Rav hamachshir"
+     }
+    ],
+    "standards": "cRc Recommended for Mexico (checked Dec 29, 2026). Mainly industrial/pareve products in sources found. No agency-wide Pas Yisroel or Chalav Yisroel policy was found — check the exact product label/certificate.",
+    "note": "One of only two Mexico agencies on the cRc Recommended list. Do not confuse Rabbi Avrohom Resnicoff with Arnold Resnicoff, a different person whose photos dominate image search; no verified photo of Rabbi Avrohom Resnicoff was found.",
+    "sources": [
+     {
+      "label": "cRc Mexico list",
+      "url": "https://consumer.crckosher.org/acceptable-kashrus-agencies/?country=Mexico"
+     }
+    ],
+    "researched": "2026-12-29"
+   }
   },
   {
    "name": "Shevet Ahim Comunidad Hebrea de Panama",
@@ -8263,10 +8304,9 @@
    "symbol": "KA Kosher (Mexico)",
    "symbolDescription": "Circular KA seal, Supervisores en Calidad Kosher (ka-kosher.com); pareve wording beside seal is a modifier",
    "agency": "KA Kosher (Supervisores en Calidad Kosher Alef), Mexico — Ashkenazi Kehila of Mexico; Rabbi Zalman Krems",
-   "groupVerdict": "recommended",
-   "groupNote": "Group: guava jam with circular KA answered yes (Jan 2026). Product-specific. Not the diamond KA of Australia, which IS on the cRc list.",
-   "sourceUrl": "https://pesachprograms.org/supervision",
-   "goodLabel": "✓ Good according to our WhatsApp group (specific product)",
+   "groupVerdict": "unknown",
+   "groupNote": "Not on the cRc list. A specific product was approved on record, but that is not a general endorsement — Check needed for other products; ask a rabbi before relying on it. Not the diamond KA of Australia, which IS on the cRc list.",
+   "sourceUrl": "https://kakosher.com/nosotros/",
    "symbolImage": "symbols/ka-kosher-mexico.jpg",
    "aliases": [
     "KA Kosher",
@@ -8295,7 +8335,54 @@
      "printed": "KOSHER",
      "hebrew": "אא כשר"
     }
-   ]
+   ],
+   "agencyProfile": {
+    "website": "https://kakosher.com/nosotros/",
+    "rabbis": [
+     {
+      "name": "Rabbi Zalman Krems",
+      "role": "Director Rabínico / Kashrut Administrator",
+      "photoUrl": "https://kakosher.com/wp-content/uploads/2024/08/SER02259-Mejorado-NR.jpg"
+     },
+     {
+      "name": "Rabbi Eduardo Wollenstein",
+      "role": "Rabbinic Coordinator",
+      "photoUrl": "https://kakosher.com/wp-content/uploads/2024/07/SER00124-Mejorado-NR.jpg"
+     },
+     {
+      "name": "Rabbi Aarón Wlodawer",
+      "role": "Rabbinic Coordinator",
+      "photoUrl": "https://kakosher.com/wp-content/uploads/2024/07/SER00099-Mejorado-NR.jpg"
+     },
+     {
+      "name": "Rabbi Meir Berger",
+      "role": "Food Service Coordinator",
+      "photoUrl": "https://kakosher.com/wp-content/uploads/2024/07/SER00112-Mejorado-NR.jpg"
+     },
+     {
+      "name": "Rabbi Eliezer Stern",
+      "role": "Senior Rabbinic Auditor",
+      "photoUrl": "https://kakosher.com/wp-content/uploads/2024/07/SER00102-Mejorado-NR.jpg"
+     },
+     {
+      "name": "Rabbi Ilan Dashti",
+      "role": "Plant / Rabbinic Auditor"
+     }
+    ],
+    "standards": "Check needed — not cRc Recommended. Founded 1972 by the Ashkenazi Kehila of Mexico; mostly industrial/export products. Dairy is labelled per product as Lácteo Normal or Lácteo Jalav Israel (Chalav Yisroel); meat as Halak Beis Yosef or Glatt. No agency-wide Pas Yisroel policy was found. Israel's Chief Rabbinate import list recognises the Ashkenazi Community Kashrut for own-country products only — import recognition, not a general recommendation here.",
+    "note": "Mexican KA (Alef Alef) is distinct from KA Australia. A specific-product approval on record does not make KA generally Recommended.",
+    "sources": [
+     {
+      "label": "KA Kosher — rabbis",
+      "url": "https://kakosher.com/nosotros/"
+     },
+     {
+      "label": "Chief Rabbinate import list via Kosharot (not a Kosharot recommendation)",
+      "url": "https://matchilim.kosharot.co.il/kosher-symbols.html"
+     }
+    ],
+    "researched": "2026-12-29"
+   }
   },
   {
    "symbol": "KB (Bulgaria)",
@@ -10521,7 +10608,30 @@
      "shape": "other",
      "printed": "International Kosher MEHADRIN SUPERVISED BY RABBI BEREL SIMPSER"
     }
-   ]
+   ],
+   "agencyProfile": {
+    "website": "https://www.ikmehadrin.com/",
+    "rabbis": [
+     {
+      "name": "Rabbi Berel Simpser",
+      "role": "Founder",
+      "photoPageUrl": "https://theshabbat.org/about/"
+     }
+    ],
+    "standards": "Check needed — not cRc Recommended. Florida-based, operates resort/hotel kosher kitchens in Mexico (NIZUC Cancún, Solaz Los Cabos). Chalav Yisroel dairy stated at NIZUC/Pesach programs; Pas Yisroel not stated in sources found. Per program/establishment only.",
+    "note": "Foreign-headquartered; counted separately from Mexico-based agencies.",
+    "sources": [
+     {
+      "label": "IKM site",
+      "url": "https://www.ikmehadrin.com/"
+     },
+     {
+      "label": "Rabbi Simpser photo page",
+      "url": "https://theshabbat.org/about/"
+     }
+    ],
+    "researched": "2026-12-29"
+   }
   },
   {
    "symbol": "FKK",
@@ -11865,7 +11975,7 @@
    "agency": "KMD — Kosher Maguén David, kashrut committee of Comunidad Maguén David, Mexico City, Mexico",
    "groupVerdict": "unknown",
    "groupNote": "Not on the cRc list, and no ruling in our WhatsApp group yet — ask the group / your rabbi before relying on it.",
-   "sourceUrl": "https://shop.sinaidelibakery.com/supervisiones-kosher",
+   "sourceUrl": "https://kosher.com.mx/",
    "aliases": [
     "מגן דוד מקסיקו KMD",
     "Magen David Mexico (KMD)",
@@ -11896,7 +12006,42 @@
      "shape": "star",
      "starPoints": 6
     }
-   ]
+   ],
+   "agencyProfile": {
+    "website": "https://kosher.com.mx/",
+    "rabbis": [
+     {
+      "name": "Rabbi David Abourmad",
+      "role": "Certificate signatory"
+     },
+     {
+      "name": "Rabbi Nathan Elnecabe",
+      "role": "KMD rabbi"
+     },
+     {
+      "name": "Rabbi Mayer Saccal",
+      "role": "Responsible for establishments"
+     },
+     {
+      "name": "Rabbi Isaac Sitt",
+      "role": "Former Rabbinic Coordinator; current role not verified",
+      "photoUrl": "https://oh.edu.mx/img/f/rab-isaac-sitt.jpg"
+     }
+    ],
+    "standards": "Check needed — not cRc Recommended. Kashrut committee of Comunidad Maguén David, Mexico City; establishments and packaged/industrial products, certified per product/line/plant. Pas Yisroel, Chalav Yisroel, Chalav Stam, Mehadrin and Jalak Beth Yosef are labelled per establishment/product — silence on a label means not stated, check if you keep it. Israel's Chief Rabbinate import list recognises Maguen David for own-country products only — import recognition, not a general recommendation here.",
+    "note": "KMD México is distinct from Kosher Miami Dade (also KMD letters, cRc Recommended). No single current rav hamachshir title was verified.",
+    "sources": [
+     {
+      "label": "KMD site",
+      "url": "https://kosher.com.mx/"
+     },
+     {
+      "label": "Chief Rabbinate import list via Kosharot (not a Kosharot recommendation)",
+      "url": "https://matchilim.kosharot.co.il/kosher-symbols.html"
+     }
+    ],
+    "researched": "2026-12-29"
+   }
   },
   {
    "symbol": "1K",
@@ -11904,7 +12049,7 @@
    "agency": "One Kosher International (One Kosher Internacional), Polanco, Mexico City, Mexico — Rabbi Nissim Hilu, Kashrut Administrator",
    "groupVerdict": "unknown",
    "groupNote": "Not on the cRc list, and no ruling in our WhatsApp group yet — ask the group / your rabbi before relying on it.",
-   "sourceUrl": "https://certificado1kosher.com/c/3985",
+   "sourceUrl": "https://www.onekosher.org/",
    "symbolImage": "https://www.kashrut.com/agencies/1kosher.png",
    "aliases": [
     "One Kosher International",
@@ -11935,11 +12080,34 @@
       "figure-1"
      ]
     }
-   ]
+   ],
+   "agencyProfile": {
+    "website": "https://www.onekosher.org/",
+    "rabbis": [
+     {
+      "name": "Rabbi Nissim Hilu",
+      "role": "Director",
+      "photoUrl": "https://kosherica.com/wp-content/uploads/2022/12/Rabbi-Nissim-Hilu.jpg"
+     }
+    ],
+    "standards": "Check needed — not cRc Recommended. Packaged products, bakeries, meat establishments and supervised events. Chalav Yisroel / Jalak Beth Yosef appear on some certificates; other dairy certificates carry no such designation, so check the exact product. No agency-wide Pas Yisroel policy was found.",
+    "note": "One Kosher (1K) is separate from KA / Alef Alef — there is no single 'One Alef' agency.",
+    "sources": [
+     {
+      "label": "One Kosher site",
+      "url": "https://www.onekosher.org/"
+     },
+     {
+      "label": "Rabbi Hilu photo profile",
+      "url": "https://kosherica.com/rabbis_and_scholars/rabbi-nissim-hilu/"
+     }
+    ],
+    "researched": "2026-12-29"
+   }
   },
   {
    "symbol": "MK",
-   "symbolDescription": "Letters MK (Monterrey Kosher symbol, registered trademark) — not Montreal MK",
+   "symbolDescription": "Sans-serif MK in a ring where the K is the K of Kosher: lowercase osher extends right from the K inside the ring, usually כשר above osher, often PAREVE / Certificado Kosher under it. Not Montreal MK (serif MK alone / Hebrew מונטריאל banner).",
    "agency": "Monterrey Kosher (MK), Monterrey, Nuevo León, Mexico — Supreme Rabbinate of the Orthodox Community of Monterrey; Rabbi Zalmen/Z. L. Libersohn",
    "groupVerdict": "unknown",
    "groupNote": "Not on the cRc list, and no ruling in our WhatsApp group yet — ask the group / your rabbi before relying on it.",
@@ -11949,7 +12117,8 @@
     "הרבנות הראשית של הקהילה האורתודוקסית מונטרי - מקסיקו",
     "Monterrey Kosher",
     "MK Pareve",
-    "Certificado Kosher MK"
+    "Certificado Kosher MK",
+    "MK osher"
    ],
    "torahIndexId": "5488",
    "torahIndexNote": "TorahIndex (Olam Hatorah) kashrut index listing #5488: Supreme Rabbinate of the Orthodox Community of Monterrey, Mexico / הרבנות הראשית של הקהילה האורתודוקסית מונטרי - מקסיקו; head: R' Moshe Kaiman; Monterrey 64620 Mexico. Identification only — TorahIndex states it is not responsible for kashrut level; not an approval or recommendation.",
@@ -11982,7 +12151,30 @@
      "printed": "Certificado Kosher PAREVE",
      "hebrew": "כשר"
     }
-   ]
+   ],
+   "agencyProfile": {
+    "website": "https://www.koshermonterrey.com/",
+    "rabbis": [
+     {
+      "name": "Rabbi Leonardo / Zalman Leib Libersohn",
+      "role": "MK representative / Responsable del Kashrut",
+      "photoUrl": "https://www.puebla.gob.mx/media/k2/attachments/AA_1011_3_(1).jpeg"
+     }
+    ],
+    "standards": "Check needed — not cRc Recommended, never Montreal MK. Industrial/packaged products; pareve and dairy variants documented. No current agency-wide Pas Yisroel or Chalav Yisroel policy was found — check the exact product. Former community rabbi of Centro Israelita / Comunidad Israelita de Monterrey (replaced about 2016); still MK signatory/representative in 2025 sources. Current residence is not public.",
+    "note": "Certificates sign 'Lic. R' Z. L. Libersohn'; the Nov 2025 Puebla government photo nameplate reads 'Rabino Leonardo Libersohn Lapidus', MK Kosher representative. No single source explicitly equates the two names; the identification rests on surname + agency + role + phone + trademark.",
+    "sources": [
+     {
+      "label": "Monterrey Kosher site",
+      "url": "https://www.koshermonterrey.com/"
+     },
+     {
+      "label": "Puebla government MK event (photo)",
+      "url": "https://www.puebla.gob.mx/index.php/noticias/item/21346-cafe-puebla-cinco-de-mayo-recibe-sello-hecho-en-mexico-conquista-nuevos-mercados"
+     }
+    ],
+    "researched": "2026-12-29"
+   }
   },
   {
    "symbol": "KOL",
@@ -16519,7 +16711,7 @@
   {
    "symbol": "American Kosher (Mexico)",
    "symbolDescription": "Logo/seal shown in KosherQuest kosher-symbol gallery under this name; exact graphic not text-described in source",
-   "agency": "American Kosher — KosherQuest gallery, Mexico section (distinct from North American Kosher already in database)",
+   "agency": "American Kosher — Riviera Maya / Cozumel Chabad-linked supervision, Mexico (Rabbi Dudi Caplin, Cozumel; Rabbi Chaim Brod, Playa del Carmen)",
    "groupVerdict": "unknown",
    "groupNote": "Not on the cRc list, and no ruling in our WhatsApp group yet — ask the group / your rabbi before relying on it.",
    "sourceUrl": "https://kosherquest.org/kosher-symbols/",
@@ -16539,7 +16731,30 @@
       "shin"
      ]
     }
-   ]
+   ],
+   "agencyProfile": {
+    "website": "",
+    "rabbis": [
+     {
+      "name": "Rabbi Dudi Caplin",
+      "role": "Chabad Cozumel",
+      "photoUrl": "https://media.chabadinfo.com/wp-content/uploads/2026/12/06-12-2026-18-30-31-Downloads252-2048x1280-1.jpg"
+     },
+     {
+      "name": "Rabbi Chaim Brod",
+      "role": "Chabad Playa del Carmen"
+     }
+    ],
+    "standards": "Check needed — not cRc Recommended. Local restaurant supervision (e.g. Fuego, Cozumel: Pas Yisrael bread, Chalav Yisrael when applicable, glatt meat, permanent supervision as listed). Standards are per establishment — check the exact place and date.",
+    "note": "No single official American Kosher agency site or head was found; supervision is by the local Chabad rabbi.",
+    "sources": [
+     {
+      "label": "Chabad Cozumel photo source",
+      "url": "https://chabadinfo.com/news/after-55-years-couple-marries-under-chuppah-in-cozumel/"
+     }
+    ],
+    "researched": "2026-12-29"
+   }
   },
   {
    "symbol": "Kosher-KCS (Mexico)",
@@ -24989,7 +25204,29 @@
    "sourceUrl": "https://www.facebook.com/KursonKosher/posts/pfbid0MMZYH54hG7oPb83QWZZmMFG7NyJF5dAQozRHGqpfsQA76UAo2b6XRVtNxSuUfwq3l",
    "aliases": [
     "KC supervision"
-   ]
+   ],
+   "agencyProfile": {
+    "website": "",
+    "rabbis": [
+     {
+      "name": "Rabbi Efraim Chaim Cremisi",
+      "role": "Named on KC seal"
+     },
+     {
+      "name": "Rabbi Shmuel Maya",
+      "role": "Named on KC seal; supervises Kurson meat/establishments"
+     }
+    ],
+    "standards": "Check needed — not cRc Recommended. KC seal appears on Kurson/Beth Yosef meat and on Jalav Israel (Chalav Yisroel) León milk; products often also carry OU, which is what makes those products Recommended. No official KC Mexico website, Pas Yisroel policy or agency-wide standard was found. Beth Yosef by Kurson is a brand/retailer, and Jalak Beth Yosef is a meat standard — neither is itself the certifying agency.",
+    "note": "KC alone is Check; OU Glatt alongside it made the Dec 2026 Kurson meats Recommended.",
+    "sources": [
+     {
+      "label": "Kurson KC post",
+      "url": "https://www.instagram.com/p/DFrPVUhTc4z/"
+     }
+    ],
+    "researched": "2026-12-29"
+   }
   },
   {
    "symbol": "KosherColombia",
@@ -25111,7 +25348,26 @@
    "aliases": [
     "Rabbi Rafael Nigri",
     "Neve Shalom Cancún"
-   ]
+   ],
+   "agencyProfile": {
+    "website": "https://rabinosimantob.com/sobre-mi/",
+    "rabbis": [
+     {
+      "name": "Rabbi Simantob Rafael Nigri",
+      "role": "Neve Shalom Cancún / hotel-Pesach programs",
+      "photoUrl": "https://rabinosimantob.com/wp-content/uploads/elementor/thumbs/rabino-simantob-mas-joven-qbk1mb665mcike0vluwgcrj1u310ghyld6hjnvgy74.jpg"
+     }
+    ],
+    "standards": "Check needed — not cRc Recommended. Local/hotel/Pesach-program supervision only; check the exact program and dates. Current role is in conflict in sources (a Uruguay listing names him Chief Rabbi there).",
+    "note": "",
+    "sources": [
+     {
+      "label": "Rabbi Nigri about page",
+      "url": "https://rabinosimantob.com/sobre-mi/"
+     }
+    ],
+    "researched": "2026-12-29"
+   }
   },
   {
    "symbol": "Bornstein hotel supervision",
@@ -26161,7 +26417,26 @@
    "agency": "Chabad of Playa del Carmen, Quintana Roo, Mexico — Rabbi Mendel Goldberg; Kosher Riviera Maya sealed weekday/Shabbat meal delivery, glatt Chalak Beit Yosef meat, catering and small kosher market; LOCAL",
    "groupVerdict": "unknown",
    "groupNote": "Not on the cRc list, and no ruling in our WhatsApp group yet — ask the group / your rabbi before relying on it.",
-   "sourceUrl": "https://communityconcierge.mx/es/recomendaciones/restaurantes/"
+   "sourceUrl": "https://communityconcierge.mx/es/recomendaciones/restaurantes/",
+   "agencyProfile": {
+    "website": "",
+    "rabbis": [
+     {
+      "name": "Rabbi Mendel Goldberg",
+      "role": "Kosher Riviera Maya",
+      "photoUrl": "https://w2.chabad.org/media/images/820/rGfS8209726.jpg"
+     }
+    ],
+    "standards": "Check needed — not cRc Recommended. Local sealed-meal delivery; glatt Chalak Beit Yosef meat as listed. Per establishment/program only.",
+    "note": "Photo is a captioned group photo (Rabbi Goldberg 9th from left).",
+    "sources": [
+     {
+      "label": "Chabad.org group photo",
+      "url": "https://www.chabad.org/news/article_cdo/aid/2598706/jewish/Caribbean-Islands-Offer-Sand-Seaand-Full-Access-to-Jewish-Services.htm"
+     }
+    ],
+    "researched": "2026-12-29"
+   }
   },
   {
    "symbol": "Chabad of Tulum",
@@ -26169,7 +26444,28 @@
    "agency": "Chabad of Tulum, Tulum, Quintana Roo, Mexico — Kosher Tulum restaurant in La Veleta; LOCAL/RESTAURANT-ONLY",
    "groupVerdict": "unknown",
    "groupNote": "Not on the cRc list, and no ruling in our WhatsApp group yet — ask the group / your rabbi before relying on it.",
-   "sourceUrl": "https://communityconcierge.mx/es/recomendaciones/restaurantes/"
+   "sourceUrl": "https://communityconcierge.mx/es/recomendaciones/restaurantes/",
+   "agencyProfile": {
+    "website": "",
+    "rabbis": [
+     {
+      "name": "Rabbi Netanel Binyamini",
+      "role": "Chabad Tulum"
+     }
+    ],
+    "standards": "Check needed — local/restaurant supervision only; check the exact place and date.",
+    "note": "An official centre listing is not a kashrut endorsement.",
+    "sources": [
+     {
+      "label": "Lubavitch centre listing",
+      "url": "https://www.lubavitch.com/centers/6540954"
+     }
+    ],
+    "researched": "2026-12-29"
+   },
+   "aliases": [
+    "Rabbi Netanel Binyamini"
+   ]
   },
   {
    "symbol": "Chabad of Saint Lucia",
@@ -28090,17 +28386,29 @@
   },
   {
    "symbol": "Rabbi Shaked",
-   "symbolDescription": "\"Rabbi Shaked\" appears as a kosher-supervision value in a wine retailer's supervision list (1 non-mevushal wine item). Certifies/supervises wine per that listing. Exact graphic not described in source.",
-   "agency": "THIN — Rabbi Shaked; identity not verified beyond wine-supervision listing",
+   "symbolDescription": "Eye/almond-shaped horizontal oval seal: כשר in the center; upper rim \"UNDER SUPERVISION OF RABBI YITZCHAK SHAKED\"; lower rim \"RABBI OF THE JEWISH ORTHODOX COMMUNITY OF CHILE\"; \"KOSHER\" printed below the oval.",
+   "agency": "Rabbi Yitzchak Shaked — Jewish Orthodox Community of Chile / Kosher Service SpA, Santiago, Chile",
    "groupVerdict": "unknown",
    "groupNote": "Not on the cRc list, and no ruling in our WhatsApp group yet — ask the group / your rabbi before relying on it.",
-   "sourceUrl": "https://www.kosherwine.com/non-mevushal-wine.html?combined_kosher_supervision=26048",
+   "sourceUrl": "https://www.latinamericakosher.org/en/about-5",
    "aliases": [
+    "Rabbi Yitzchak Shaked",
+    "Yitzchak Shaked",
+    "Rabbi Yitzchok Shaked",
+    "Yitzchok Shaked",
     "Rabbi Itzhak Shaked",
+    "Itzhak Shaked",
+    "Isack Shaked",
+    "Jewish Orthodox Community of Chile",
+    "Kosher Service SpA",
     "הרב יצחק שקד, קהילת חפץ חיים",
     "הרב יצחק שקד",
     "קהילת חפץ חיים"
    ],
+   "symbolImage": "symbols/rabbi-yitzchak-shaked-chile-eye.jpg",
+   "symbolImageSource": "Own-photo crop from Sholom product photo Dec 28, 2026 (20261228_183925_0_ixjo.jpg; crop box x140 y820 x1240 y1550 of 1536x2048, resized 768x510, EXIF stripped) — identification/picker tile only, provenance: user photo.",
+   "symbolImageNote": "v251: eye/almond oval with כשר center and Rabbi Yitzchak Shaked / Jewish Orthodox Community of Chile rim wording, visually verified against the full photo. Distinct from Chile Kosher (Vaad HaKashrut de Aish Chile, Rabbi Eliahu Tamim) and Jabad Lubavitch de Chile (Rabbi Menashe Perman). Status unchanged unknown/Check; no approval inferred from cataloguing or from the seal wording.",
+   "catalogNote": "v251 Dec 28, 2026: identity verified from the seal itself plus official Latin America Kosher history (Kosher Service del Chile, founded 1982, guided by Rabbi Isack Shaked; https://www.latinamericakosher.org/en/about-5) and Shaked kosher certificates naming him Rabbi of the Jewish Orthodox Community of Chile / Kosher Service SpA (identification only). Latin America Kosher is the organization newer seal name; its graphic is not this eye seal and is not catalogued here. Not on cRc list; Check needed, never green on this evidence.",
    "torahIndexId": "5160",
    "torahIndexNote": "TorahIndex (Olam Hatorah) kashrut index listing #5160: Rabbi Itzhak Shaked / הרב יצחק שקד, קהילת חפץ חיים; head: Rabbi Itzhak Shaked; Lo Barnechea, Santiago Chile. Identification only — TorahIndex states it is not responsible for kashrut level; not an approval or recommendation."
   },
@@ -31563,7 +31871,26 @@
    "groupVerdict": "unknown",
    "groupNote": "Not on the cRc list, and no ruling in our WhatsApp group yet — ask the group / your rabbi before relying on it.",
    "sourceUrl": "https://www.tripadvisor.cl/Restaurant_Review-g150807-d6025551-Reviews-or15-Kosher_Cancun-Cancun_Yucatan_Peninsula.html",
-   "catalogNote": "v237 wsE-07: catalogued unknown/Check from sourced listing (confidence medium); existence/listing is not approval, no green inference. Source: https://www.tripadvisor.cl/Restaurant_Review-g150807-d6025551-Reviews-or15-Kosher_Cancun-Cancun_Yucatan_Peninsula.html"
+   "catalogNote": "v237 wsE-07: catalogued unknown/Check from sourced listing (confidence medium); existence/listing is not approval, no green inference. Source: https://www.tripadvisor.cl/Restaurant_Review-g150807-d6025551-Reviews-or15-Kosher_Cancun-Cancun_Yucatan_Peninsula.html",
+   "agencyProfile": {
+    "website": "",
+    "rabbis": [
+     {
+      "name": "Rabbi Mendel Druk",
+      "role": "Chabad Cancún",
+      "photoUrl": "https://w2.chabad.org/media/images/820/rGfS8209726.jpg"
+     }
+    ],
+    "standards": "Check needed — not cRc Recommended. Local Chabad restaurant/Shabbat meals only; check the exact place and date.",
+    "note": "Photo is a captioned group photo (Rabbi Druk 6th from left). Chabad listing a centre is not a kashrut endorsement list.",
+    "sources": [
+     {
+      "label": "Chabad.org group photo",
+      "url": "https://www.chabad.org/news/article_cdo/aid/2598706/jewish/Caribbean-Islands-Offer-Sand-Seaand-Full-Access-to-Jewish-Services.htm"
+     }
+    ],
+    "researched": "2026-12-29"
+   }
   },
   {
    "symbol": "Beit Jabad Tucuman (Rabbi Daniel Levy)",
@@ -32043,6 +32370,172 @@
    "torahIndexImageWatermark": "Faint oval swoosh overlay across image; seal shape/letters generally readable but not a clean reference — descriptor/identification use only.",
    "torahIndexCleanedImage": "symbols/cleaned/uruguay-kosher.jpg",
    "torahIndexCleanedNote": "Cleaned from watermarked TorahIndex image — identification only"
+  },
+  {
+   "symbol": "Irvine Vaad Hakashrus / KCA Kosher",
+   "symbolDescription": "Names only in KosherQuest California agency list; symbol shape, rabbi and current status not verified in other sources found — flag for follow-up before relying",
+   "agency": "Irvine Vaad Hakashrus and KCA Kosher, California (Irvine implied by name for the former; no city/rabbi verified)",
+   "groupVerdict": "unknown",
+   "groupNote": "Not on the cRc list, and no ruling in our WhatsApp group yet — ask the group / your rabbi before relying on it.",
+   "sourceUrl": "https://kosherquest.org/kosher-symbols/",
+   "aliases": [
+    "Irvine Vaad Hakashrus and KCA Kosher"
+   ],
+   "symbolImage": "symbols/seal-hunt-irvine-vaad-hakashrus-kca-kosher-jpg.jpg",
+   "symbolImageSource": "Seal hunt Dec 23 2026 (rank 181): KosherQuest kosher-symbols gallery lists two adjacent separate tiles: \"Irvine Vaad Hakashrus\" and \"KCA Kosher\"; both tile images downloaded and visually read; crop is the two tiles side by side on white. Source: https://kosherquest.org/kosher-symbols/",
+   "symbolImageNote": "Left tile: black palm-frond silhouette with white capital K in center (Irvine Vaad Hakashrus tile). Right tile: \"KCA\" in black capitals inside a thin horizontal oval, image https://kosherquest.org/uploads/2015/08/Screen-Shot-2015-08-11-at-2.08.30-PM1.png (KCA Kosher tile). Identity rests on the gallery tile labels; neither glyph carries the full agency name in-image. Queue row combines two bodies that KosherQuest lists separately; combined crop preserves both glyphs — merger may prefer splitting the row. Status/verdict unchanged; no approval inferred from seal research."
+  },
+  {
+   "symbol": "PractiKosher",
+   "symbolDescription": "PractiKosher supervision seal/wording, Mexico City",
+   "agency": "PractiKosher, Mexico City, Mexico — Rabbi Abraham Cohen Credi, Rabino Principal",
+   "groupVerdict": "unknown",
+   "groupNote": "Not on the cRc list, and no ruling on record yet — ask a rabbi before relying on it.",
+   "sourceUrl": "https://practikosher.mx/",
+   "aliases": [
+    "PractiKosher",
+    "Practi Kosher"
+   ],
+   "agencyProfile": {
+    "website": "https://practikosher.mx/",
+    "rabbis": [
+     {
+      "name": "Rabbi Abraham Cohen Credi",
+      "role": "Rabino Principal"
+     }
+    ],
+    "standards": "Check needed — not cRc Recommended. Product/establishment supervision. No Pas Yisroel or Chalav Yisroel policy was found.",
+    "note": "Identity of Rabbi Abraham Cohen Credi with 'Rab Abraham Cohen' photos elsewhere is unproven, so no photo is shown.",
+    "sources": [
+     {
+      "label": "PractiKosher site",
+      "url": "https://practikosher.mx/"
+     }
+    ],
+    "researched": "2026-12-29"
+   }
+  },
+  {
+   "symbol": "Chabad of Cabo (Hershcovich)",
+   "symbolDescription": "Local Chabad of Cabo supervision of its own establishments/meals",
+   "agency": "Chabad of Cabo, Los Cabos, Mexico — Rabbi Benny Hershcovich",
+   "groupVerdict": "unknown",
+   "groupNote": "Not on the cRc list, and no ruling on record yet — ask a rabbi before relying on it.",
+   "sourceUrl": "https://www.jewishcabo.org/kosher",
+   "aliases": [
+    "Jewish Cabo",
+    "Chabad Cabo"
+   ],
+   "agencyProfile": {
+    "website": "https://www.jewishcabo.org/kosher",
+    "rabbis": [
+     {
+      "name": "Rabbi Benny Hershcovich",
+      "role": "Chabad Cabo",
+      "photoUrl": "https://www.sdjewishworld.com/wp-content/uploads/2023/03/rabbi-Hershcovich-l-and-raymond-schinazi-400-225x300.jpg"
+     }
+    ],
+    "standards": "Check needed as a general seal — local supervision only. Jewish Cabo states supermarket kosher logos are NOT condoned by CJC/Chabad of Cabo and are informational only; supervised places are listed on its kosher page. Check the exact establishment.",
+    "note": "",
+    "sources": [
+     {
+      "label": "Jewish Cabo kosher page",
+      "url": "https://www.jewishcabo.org/kosher"
+     }
+    ],
+    "researched": "2026-12-29"
+   }
+  },
+  {
+   "symbol": "Chabad of Isla Mujeres (Ben Shimon)",
+   "symbolDescription": "Local Chabad of Isla Mujeres supervision / kosher food list",
+   "agency": "Chabad of Isla Mujeres, Mexico — Rabbi Yosef Yitzchak Ben Shimon",
+   "groupVerdict": "unknown",
+   "groupNote": "Not on the cRc list, and no ruling on record yet — ask a rabbi before relying on it.",
+   "sourceUrl": "https://chabadisla.com/en/food/22/",
+   "aliases": [
+    "Chabad Isla Mujeres"
+   ],
+   "agencyProfile": {
+    "website": "https://chabadisla.com/en/food/22/",
+    "rabbis": [
+     {
+      "name": "Rabbi Yosef Yitzchak Ben Shimon",
+      "role": "Chabad Isla Mujeres"
+     }
+    ],
+    "standards": "Check needed — local list/supervision only. Its food list is product-by-product ('kosher only if it has [named] stamp'); listing a product there does not generally recommend MK, KMD or One Kosher.",
+    "note": "",
+    "sources": [
+     {
+      "label": "Chabad Isla Mujeres food list",
+      "url": "https://chabadisla.com/en/food/22/"
+     }
+    ],
+    "researched": "2026-12-29"
+   }
+  },
+  {
+   "symbol": "Chabad of Cozumel (Caplin)",
+   "symbolDescription": "Local Chabad of Cozumel supervision",
+   "agency": "Chabad of Cozumel, Mexico — Rabbi Dudi Caplin",
+   "groupVerdict": "unknown",
+   "groupNote": "Not on the cRc list, and no ruling on record yet — ask a rabbi before relying on it.",
+   "sourceUrl": "https://chabadinfo.com/news/after-55-years-couple-marries-under-chuppah-in-cozumel/",
+   "aliases": [
+    "Chabad Cozumel"
+   ],
+   "agencyProfile": {
+    "website": "",
+    "rabbis": [
+     {
+      "name": "Rabbi Dudi Caplin",
+      "role": "Chabad Cozumel",
+      "photoUrl": "https://media.chabadinfo.com/wp-content/uploads/2026/12/06-12-2026-18-30-31-Downloads252-2048x1280-1.jpg"
+     }
+    ],
+    "standards": "Check needed — local supervision only (see also American Kosher, Cozumel). Check the exact establishment.",
+    "note": "",
+    "sources": [
+     {
+      "label": "Photo source",
+      "url": "https://chabadinfo.com/news/after-55-years-couple-marries-under-chuppah-in-cozumel/"
+     }
+    ],
+    "researched": "2026-12-29"
+   }
+  },
+  {
+   "symbol": "CMS Kashrus",
+   "symbolDescription": "CMS Kashrus certification wording/seal — Congregation Mount Sinai of Jersey City Heights, New Jersey. No verified seal image catalogued yet; identification is by the printed CMS Kashrus / Congregation Mount Sinai / Rabbi Netanel Reed wording.",
+   "agency": "CMS Kashrus — Congregation Mount Sinai of Jersey City Heights, Jersey City, NJ — Rabbi Netanel Reed",
+   "groupVerdict": "unknown",
+   "groupNote": "Not on the cRc list, and no ruling on record yet — Check needed; ask a rabbi before relying on it.",
+   "sourceUrl": "https://yeahthatskosher.com/2026/11/kosher-guide-nyc-2026-holiday-market-bryant-park/",
+   "aliases": [
+    "CMS Kashrus",
+    "CMS Kashrut",
+    "Rabbi Netanel Reed",
+    "Netanel Reed"
+   ],
+   "catalogNote": "v255 Dec 29, 2026: catalogued at Check from the Babka Bailout certificate as reported Dec 2026 — CMS Kashrus under Rabbi Netanel Reed of Congregation Mount Sinai of Jersey City Heights; certificate covers all foods produced/prepared at its Jersey City bakery, dairy (cholov stam) or parve with challah taken, all year excluding Passover, expires September 1, 2027. That certificate scope is Babka Bailout-specific and does not make CMS generally Recommended. Distinct from Congregation Mount Sinai, Brooklyn. Not on cRc list; no approval inferred from cataloguing or from the certificate.",
+   "agencyProfile": {
+    "rabbis": [
+     {
+      "name": "Rabbi Netanel Reed",
+      "role": "Certifying rabbi (Babka Bailout certificate); rabbi of Congregation Mount Sinai of Jersey City Heights"
+     }
+    ],
+    "standards": "Check needed — not cRc Recommended. Known certificate: Babka Bailout (Jersey City bakery) — all foods produced/prepared there, dairy (cholov stam) or parve, challah taken, year-round excluding Passover, expires September 1, 2027. Pas Yisroel not stated in that report — check the exact certificate/label. Dairy is cholov stam on that certificate, not chalav yisrael.",
+    "note": "Certificate scope above is for Babka Bailout only; it is not a general ruling on CMS Kashrus or on other products/establishments. Distinct from Congregation Mount Sinai, Brooklyn.",
+    "sources": [
+     {
+      "label": "YeahThatsKosher Bryant Park guide (Babka Bailout certificate details)",
+      "url": "https://yeahthatskosher.com/2026/11/kosher-guide-nyc-2026-holiday-market-bryant-park/"
+     }
+    ],
+    "researched": "2026-12-29"
+   }
   }
  ]
 }

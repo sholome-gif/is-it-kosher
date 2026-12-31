@@ -220,6 +220,7 @@ const TRANSCRIBE_RULES = 'You transcribe kosher certification seals from package
   + 'A bare letter with no enclosing outline is shape other, never circle-single-ring: report a circle only when a plain '
   + 'ring visibly encloses the letter. Letters inside a triangle outline are part of the seal: transcribe them exactly, '
   + 'empty only if truly unreadable. '
+  + 'If lowercase letters extend from a capital letter inside a ring to complete a word (for example a capital K followed by lowercase osher), report the capital letters in letters, the lowercase completion in printedText, and in marks say exactly that it extends from that letter and note any small Hebrew word printed above the lowercase part — never drop the lowercase completion. A Hebrew ring or ribbon/banner around letters goes in hebrewText and marks. '
   + 'Letters arranged inside an oval or ring seal — including stylized letter shapes flanking a central letter — '
   + 'are ALL part of the seal: transcribe every letter left to right, do not drop a flanking letter, and do not '
   + 'merge flanking shapes into the central letter or report only the center. '
