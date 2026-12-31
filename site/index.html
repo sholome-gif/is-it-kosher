@@ -13,8 +13,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="styles.css?v=257">
-<link rel="preload" as="script" href="app.js?v=257">
+<link rel="stylesheet" href="styles.css?v=258">
+<link rel="preload" as="script" href="app.js?v=258">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -46,6 +46,7 @@
   <button type="button" class="menu-item" data-menu-section="eNumbersSection">E-numbers &amp; additives</button>
   <button type="button" class="menu-item" data-menu-section="produceSection">Produce — insect checking</button>
   <button type="button" class="menu-item" data-menu-section="localSection">Local kosher</button>
+  <button type="button" class="menu-item" data-menu-section="worldSection">Country &amp; City kosher</button>
   <button type="button" class="menu-item" data-menu-section="establishmentsSection">Establishments — kosher places</button>
   <button type="button" class="menu-item" data-menu-section="resourcesSection">Resources</button>
   <div class="menu-passover" id="menuPassoverSlot"><div class="passover-toggle"><button class="chip" id="passoverModeBtn" type="button" aria-pressed="false" onclick="togglePassoverMode()"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M8 8h.01M12 8h.01M16 8h.01M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg> Passover mode: OFF</button><span class="hint" id="passoverModeNote">Year-round verdicts only.</span></div></div>
@@ -255,6 +256,21 @@
       <div id="localResults"></div>
       </div>
     </details>
+    <details class="card method mode-row secondary-section" id="worldSection" hidden>
+      <summary class="mode-summary"><span class="mode-summary-text"><span class="mode-title">Country &amp; City kosher</span><span class="mode-sub">Where you are, or a trip you are planning</span></span><span class="row-chevron" aria-hidden="true"></span></summary>
+      <div class="mode-body">
+      <button class="big-btn primary" type="button" id="worldGeoBtn">Use my location</button>
+      <p class="status" id="worldStatus" role="status" aria-live="polite"></p>
+      <input id="worldQuery" class="search" type="search" aria-label="Destination: city or country" placeholder="Trip destination e.g. Cabo, Jerusalem, London" autocomplete="off" dir="auto" enterkeyhint="search">
+      <button class="big-btn" type="button" id="worldGoBtn">Search destination</button>
+      <div class="est-filters">
+        <label>Country <select id="worldCountry"></select></label>
+        <label>City / area <select id="worldCity"><option value="">All cities / areas</option></select></label>
+      </div>
+      <p class="hint">151 countries researched from Chabad visitor guides and other sources (Dec 30, 2026). “Lists”, “supervises”, “recommends” and “does not endorse” mean exactly what the source page says — a listing is not a recommendation. Location is asked only when you tap “Use my location” and stays on this device.</p>
+      <div id="worldResults"></div>
+      </div>
+    </details>
     <!-- Establishments (v143, Sholom Dec 20): seed dataset from
          official agency pages only, partial coverage stated.
          Every fact shows its source link. -->
@@ -419,7 +435,7 @@
 <footer>
   <details class="footer-note"><summary>Status can change — ask your rabbi.</summary>
   <p>Check the symbol on the package. Agency information includes the Chicago Rabbinical Council (cRc) acceptable-agencies list and, where a card names them, other sources (e.g. Kosharot, STAR-K liquor list, rulings on record); an agency not on the cRc list is not thereby substandard. A Check needed or symbol-picker result means the app could not confirm — it is not a ruling that the product is not kosher. Data as of: cRc agencies checked Dec 13, 2026 · Kosharot checked Dec 16, 2026 · Chief Rabbinate recognized-for-import list Aug 2026 (approved/recognized for import; restrictions apply) · COR symbol card and Seattle Vaad approved symbols checked Dec 20, 2026 · KA Australia approved agencies (page undated, checked Dec 20, 2026) · Kansas City Vaad recommended symbols 2018 · cRc alcohol list accurate until Dec 31, 2026 (after that date, check the cRc page for the current list) · Slurpee flavors link to the cRc list (accurate until Dec 31, 2026 — after that date, check the cRc page for the current list) · STAR-K liquor list extracted Dec 18, 2026, rechecked Dec 20, 2026.</p></details>
-<p class="meta">Is It Kosher? app v257</p></footer>
+<p class="meta">Is It Kosher? app v258</p></footer>
 
 <!-- v166: alcohol.js / no-hechsher.js / bulk.js are lazy-loaded by
      app.js on first use (section open, photo return, paste/drop/share
@@ -437,6 +453,6 @@
      existing direct Open Food Facts flow runs unchanged. Flip only
      with server env BARCODE_PROXY_ENABLED=true + Sholom go. -->
 <script>window.BARCODE_IDENTITY_ENABLED = false;</script>
-<script defer src="app.js?v=257"></script>
+<script defer src="app.js?v=258"></script>
 </body>
 </html>

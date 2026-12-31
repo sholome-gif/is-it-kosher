@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = 257;
+const APP_VERSION = 258;
 const $ = s => document.querySelector(s);
 /* Bidi controls in vision/shared/stored text can visually reorder a
    verdict (RTL audit Dec 19): strip at every display sink. */
@@ -2511,8 +2511,9 @@ function sourceBadgesHtml(e, isCrc, opts) {
   const ti = e.torahIndexNote ? `<p class="meta">${esc(e.torahIndexNote)}${tiUrl ? ` <a href="${esc(tiUrl)}" target="_blank" rel="noopener noreferrer">TorahIndex seal image (watermarked — identification only)</a>` : ''}</p>` : '';
   const zkUrl = safeUrl(e.zeKasherSourceUrl || 'https://kosher.global/zekasher');
   const zk = e.zeKasherNote ? `<p class="meta">${esc(e.zeKasherNote)}${zkUrl ? ` <a href="${esc(zkUrl)}" target="_blank" rel="noopener noreferrer">ZeKasher source</a>` : ''}</p>` : '';
-  if (!b.length && !ti && !zk) return '';
-  return `${b.length ? `<p>${b.join(' ')}</p>` : ''}${note}${ti}${zk}`;
+  const akoNote = e.akoMember === true ? '<p class="meta">Member of AKO (Association of Kashrus Organizations). AKO membership is not an endorsement of any particular hashgacha, and non-membership does not mean an agency is not recommended. <a href="https://www.akokosher.org/members" target="_blank" rel="noopener noreferrer">AKO members list</a> (checked Dec 30, 2026)</p>' : '';
+  if (!b.length && !ti && !zk && !akoNote) return '';
+  return `${b.length ? `<p>${b.join(' ')}</p>` : ''}${note}${akoNote}${ti}${zk}`;
 }
 
 /* Verdict-first result (Sholom Dec 17, OU fruit-bar screenshot): the
@@ -2747,6 +2748,42 @@ function agencyProfileHtml(e) {
   return rows.length ? `<details class="related-notes agency-profile"><summary>Agency profile — rabbis, standards, sources</summary>${rows.join('')}</details>` : '';
 }
 
+/* v258 (Sholom Dec 30): every recognized-symbol result carries who
+   the certifier is and everything on record — identity, place,
+   cRc/AKO/Kosharot status, seal description, rabbis/standards/
+   sources where researched. Context only; never changes verdict.
+   Internal group notes are never rendered raw. */
+function resultAgencyDetailsHtml(entries) {
+  const seen = new Set(); const blocks = [];
+  for (const e of (entries || [])) {
+    if (!e) continue;
+    const key = (e.name || e.symbol || '') + '|' + (e.agency || '');
+    if (seen.has(key)) continue; seen.add(key);
+    const isCrc = AGENCIES.includes(e);
+    const title = e.name || e.symbol || 'Certification';
+    const who = e.agency || e.name || '';
+    const where = [e.city, e.region, e.country].filter(Boolean).join(', ') || e.address || '';
+    const status = isCrc ? 'On the cRc acceptable list — Recommended.'
+      : e.groupVerdict === 'not-recommended' ? 'Not on the cRc list — not recommended on record.'
+      : e.groupVerdict === 'conflicting' ? 'Not on the cRc list — conflicting rulings on record; Check needed.'
+      : e.groupVerdict === 'recommended' ? 'Not on the cRc list — approval on record at the scope stated; check the exact product.'
+      : 'Not on the cRc list, and no ruling on record — Check needed, so we cannot say it is recommended.';
+    const seal = e.sealDescriptor || e.symbolDescription || '';
+    const src = safeUrl(e.sourceUrl);
+    blocks.push(`<details class="related-notes agency-profile result-agency-details" open><summary>About this certification — ${bdi(title)}</summary>`
+      + (who && who !== title ? `<p class="meta"><strong>Who:</strong> ${bdi(who)}</p>` : '')
+      + (where ? `<p class="meta"><strong>Where:</strong> ${esc(where)}</p>` : '')
+      + (e.phone ? `<p class="meta"><strong>Phone:</strong> <a href="tel:${esc(String(e.phone).replace(/[^+0-9]/g,''))}">${esc(e.phone)}</a></p>` : '')
+      + `<p class="meta"><strong>Status:</strong> ${esc(status)}</p>`
+      + sourceBadgesHtml(e, isCrc, { noVerdictBadges: true })
+      + (seal ? `<p class="meta"><strong>Seal:</strong> ${esc(seal)}</p>` : '')
+      + (e.aliases && e.aliases.length ? `<p class="meta"><strong>Also known as:</strong> ${e.aliases.slice(0,8).map(bdi).join(', ')}</p>` : '')
+      + agencyProfileHtml(e)
+      + (src ? `<p class="meta"><a href="${esc(src)}" target="_blank" rel="noopener noreferrer">Source / more info</a></p>` : '')
+      + `</details>`);
+  }
+  return blocks.join('');
+}
 function agencyCardHtml(a, opts) {
   const rel = agencyAnswers(a);
   const caveats = (AGENCY_META.caveats || []).filter(c => !/hot-linked|symbol images/i.test(c));
@@ -10399,7 +10436,7 @@ function loadResourcesFragment() {
 }
 function sectionLoadNote(id, msg) {
   const metaId = { produceSection: 'produceMeta', establishmentsSection: 'estMeta',
-    localSection: 'localStatus', noHechsherSection: 'noHechsherMeta', eNumbersSection: 'eNumbersMeta' }[id];
+    localSection: 'localStatus', worldSection: 'worldStatus', noHechsherSection: 'noHechsherMeta', eNumbersSection: 'eNumbersMeta' }[id];
   const el = metaId && document.getElementById(metaId);
   if (el && msg) el.textContent = msg;
 }
@@ -10427,6 +10464,9 @@ function ensureSectionData(id) {
       /* Re-render after a capture trim cleared localResults. */
       if (window.KosherLocal && window.KosherLocal._ui) window.KosherLocal._ui.render();
     });
+  } else if (id === 'worldSection') {
+    job = ensureLazyModule('KosherWorldwide', 'worldwide.js')
+      .then(() => window.KosherWorldwide && window.KosherWorldwide.init());
   } else if (id === 'resourcesSection') {
     job = loadResourcesFragment();
   } else if (id === 'noHechsherSection') {
@@ -10533,6 +10573,7 @@ function trimHiddenDomForCapture() {
   trim('noHechsherSection', ['noHechsherList']);
   trim('eNumbersSection', ['eNumbersList']);
   trim('localSection', ['localResults']);
+  trim('worldSection', ['worldResults']);
   const resSec = document.getElementById('resourcesSection');
   const resBox = document.getElementById('resourcesLazy');
   if (resSec && resSec.hidden && resBox && resBox.dataset.loaded === '1') {
@@ -17408,7 +17449,7 @@ window.submitPicker = function (btn) {
     ? '<ul class="outcome-list">' + outcomes.map(o =>
         `<li>${esc(o.head)}</li>`).join('') + '</ul>' : '';
   target.innerHTML = oneScanResponse(
-    `<article class="card verdict"><h3>${esc(head)}</h3><p class="plain-verdict"${shareAttrsHtml(shareWhy, shareSource)}>${esc(plain)}</p>${outcomes.map(o => connectionHtml(o.entry)).join('')}${outcomeList}${factsHtml}${resultSourceLineHtml(shareSource)}${passoverLineHtml()}</article>`
+    `<article class="card verdict"><h3>${esc(head)}</h3><p class="plain-verdict"${shareAttrsHtml(shareWhy, shareSource)}>${esc(plain)}</p>${outcomes.map(o => connectionHtml(o.entry)).join('')}${resultAgencyDetailsHtml(outcomes.map(o=>o.entry))}${outcomeList}${factsHtml}${resultSourceLineHtml(shareSource)}${passoverLineHtml()}</article>`
     + uploadedSymbolHtml({ matched: outcomes.map(o => o.matched) })
     + safetyNotesHtml({ alertEntries: outcomes.map(o => o.entry).filter(Boolean) })
     + pickerCorrectionBtn
@@ -17822,7 +17863,7 @@ function verdictCard(matches, symbolHits, decision) {
      data-share-* so Share/Copy still carry the scope caveat. */
   const sourceText = sourceStampText(dec).replace(/^Source:\s*/i, '');
   const factsOnly = facts.length ? `<p><strong>On the label: ${esc(facts.join(' · '))}</strong></p>` : '';
-  return `<article class="card verdict ${productTheme().cls}">${themePill()}<h3>${esc(v)}</h3><p class="plain-verdict"${shareAttrsHtml(why, sourceText)}>${esc(plain || why)}</p>${notEntries.map(connectionHtml).join('')}${factsOnly}${resultSourceLineHtml(sourceText)}${passoverLineHtml()}${btn}<p class="ask-rav-line">When in doubt, ask your rabbi.</p></article>`;
+  return `<article class="card verdict ${productTheme().cls}">${themePill()}<h3>${esc(v)}</h3><p class="plain-verdict"${shareAttrsHtml(why, sourceText)}>${esc(plain || why)}</p>${notEntries.map(connectionHtml).join('')}${resultAgencyDetailsHtml([...agencyNames.map(n=>agencyByName(n)).filter(Boolean),...notEntries])}${factsOnly}${resultSourceLineHtml(sourceText)}${passoverLineHtml()}${btn}<p class="ask-rav-line">When in doubt, ask your rabbi.</p></article>`;
 }
 
 /* Correction log (audit Dec 19): local-only, never read back into a
