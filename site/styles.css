@@ -1217,7 +1217,7 @@ label.step-btn:has(>input:focus-visible){outline:3px solid #7a5c00;outline-offse
    disabled submit, 44px selects/links, chevron points down when open,
    collapsed step-2 summary target. */
 .mode-title{margin:0}
-.picker-submit{position:sticky;bottom:12px;z-index:5;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.picker-submit{position:static;box-shadow:none}
 .picker-submit:disabled{background:#5b6a62;color:#fff;box-shadow:none}
 .est-filters select{min-height:44px}
 .menu-beta a{display:inline-block;padding:12px 6px;margin:-12px -6px}
@@ -1427,8 +1427,11 @@ select{min-height:44px}
 /* Disabled Select is not an action — keep it in flow at the end of
    the grid instead of sticky-floating over loupe and tiles. Once a
    symbol is selected, Submit sticks above the safe-area inset. */
-.picker-submit{position:static;box-shadow:none;white-space:normal;overflow-wrap:normal}
-.picker-submit:not(:disabled){position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:6;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+/* v260: Submit sits in-flow after the grid — sticky Submit floated
+   over the loupe/tiles while scrolling (Jan 1 video). Escapes above
+   the grid and the in-flow Submit keep every control reachable
+   without covering content. */
+.picker-submit,.picker-submit:not(:disabled){position:static;box-shadow:none;white-space:normal;overflow-wrap:normal;margin-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
 .picker-tile,.picker-escapes,.picker-exact-confirm{scroll-margin-bottom:96px}
 .picker-card{box-sizing:border-box;max-width:100%;overflow-x:clip}
 @media(max-width:430px){
@@ -1606,3 +1609,9 @@ body{background:linear-gradient(180deg,#f2efe3 0,var(--bg) 220px)}
 /* v259: recorded Hebrew exact-glyph tile (e.g. רבנות מעלה אדומים)
    renders RTL, readable size, when no seal image can show. */
 .picker-glyph{unicode-bidi:plaintext}
+
+/* v260 per-seal picker groups + capped grid */
+.picker-seal-group[hidden],.picker-more-cell[hidden]{display:none}
+.picker-seal-switcher{margin:10px 0}
+.picker-more-symbols{display:block;width:100%;margin-top:10px}
+.picker-card{scroll-padding-bottom:24px}

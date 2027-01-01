@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = 259;
+const APP_VERSION = 260;
 const $ = s => document.querySelector(s);
 /* Bidi controls in vision/shared/stored text can visually reorder a
    verdict (RTL audit Dec 19): strip at every display sink. */
@@ -720,7 +720,7 @@ function resultHandlerAllowed(name, value) {
     return v === 'symbolImgFallback(this)'
       || v === 'if(this.dataset.fallback&&this.src!==this.dataset.fallback)this.src=this.dataset.fallback';
   if (name !== 'onclick') return false;
-  return /^(shareRabbiCard|shareResult|copyResultText|pickerNone|pickerUnclear|showPickerAgain|deepIdentify|deepestIdentify|retryLastPhoto|submitPicker|openTapSymbolRetry|openStep2|shareResearchPrompt|shareResearchUnclear|shareTypedResearch|checkOtherSides|openMagnifyCrop|togglePickerVariants|pickerExactConfirm|pickerExactCancel)\(this\)$/.test(v)
+  return /^(shareRabbiCard|shareResult|copyResultText|pickerNone|pickerUnclear|showPickerAgain|deepIdentify|deepestIdentify|retryLastPhoto|submitPicker|openTapSymbolRetry|openStep2|shareResearchPrompt|shareResearchUnclear|shareTypedResearch|checkOtherSides|openMagnifyCrop|togglePickerVariants|togglePickerMore260|pickerExactConfirm|pickerExactCancel)\(this\)$/.test(v)
     || /^pickerLoupe\(this,'(in|out|reset|toggle)'\)$/.test(v)
     || /^pickerSealChip\(this,\d{1,2}\)$/.test(v)
     || /^pickSymbol\(\d{1,2},this\)$/.test(v)
@@ -2258,6 +2258,19 @@ function symbolImgFallback(img) {
        tap could assert the wrong agency. Disable it (deselecting if
        needed); "None of these" / "Can't tell" remain. */
     const pickerTile = img.closest && img.closest('.picker-tile');
+    /* v260: a tile whose recorded exact glyph IS the mark (e.g.
+       Ma'ale Adumim רבנות מעלה אדומים, whose crop JPG 404s until the
+       GitHub web upload) must not die with its image. The glyph is
+       the recorded seal wording, not an invented placeholder, so
+       swap it in and keep the tile tappable; verdict unchanged. */
+    if (pickerTile && img.dataset && img.dataset.fallbackGlyph) {
+      const g = document.createElement('span');
+      g.className = 'picker-glyph ' + (img.dataset.fallbackGlyphClass || '');
+      g.setAttribute('aria-hidden', 'true');
+      g.textContent = img.dataset.fallbackGlyph;
+      img.replaceWith(g);
+      return;
+    }
     if (pickerTile) {
       const wasSelected = pickerTile.getAttribute('aria-pressed') === 'true';
       pickerTile.disabled = true;
@@ -4843,6 +4856,15 @@ function enumerateWanted259(isWine, hebrewCount, effectiveCount, countDisagree, 
     || effectiveCount > 3 || countDisagree)
     && effectiveCount < 8 && symbolCount > 0;
 }
+/* v260 (Lewis Pasco rescan, Jan 1 2027): first pass still showed
+   only 2 of 3 seals — majority re-reads could spend the budget down
+   to ~1.5s, starving the round-2 enumeration sweep that counts the
+   cluster. Reserve round-2 time up front when a cluster is likely:
+   majority reads may only spend down to the reserve. Pure. */
+function round2Reserve260(isWine, hebrewCount, effectiveCount, countDisagree) {
+  return enumerateWanted259(isWine, hebrewCount, effectiveCount,
+    countDisagree, Math.max(1, effectiveCount)) ? 9000 : 1500;
+}
 
 /* v257 reader-miss second read (pure, unit-tested): one extra
    rotation read is worth it when nothing was found, or every
@@ -5941,9 +5963,15 @@ async function visionScanBmp(file, bmp, seq, opts) {
       try { const t = classifySymbol(x).type;
         return (t === 'agency' || t === 'not') && greenGate126(x).allowed; }
       catch (e) { return false; } });
+    const _cluster260 = /wine|grape|mevushal|מבושל/i.test(
+        [data.product, data.productType, data.labelText].filter(Boolean).join(' '))
+      || dedupeSymbols(data.symbols || []).length >= 2
+      || dedupeSymbols(data.symbols || []).filter(x => hebrewDominantSym(x)).length >= 2
+      || Number(data.sealCount) > dedupeSymbols(data.symbols || []).length;
+    const _reserve260 = _cluster260 ? 9000 : 1500;
     if (!trustedPrimary && !window._readerIncomplete
         && dedupeSymbols(data.symbols || []).length
-        && remaining() > 4500 && !clearYes131()) {
+        && remaining() > _reserve260 + 3000 && !clearYes131()) {
       scanStage('Reading the photo — not certain yet, re-reading to confirm (up to 30s)…');
       const variants = [[1280, 'contrast(1.4) saturate(1.15)'],
                         [1600, 'grayscale(1) contrast(1.3)']];
@@ -5954,7 +5982,7 @@ async function visionScanBmp(file, bmp, seq, opts) {
       });
       const extras = await Promise.all(extraImgs.map(img =>
         settle(scanCall126('read', [img],
-          Math.min(7000, Math.max(2500, remaining() - 1500))))));
+          Math.min(7000, Math.max(2500, remaining() - _reserve260))))));
       if (staleScan(seq)) throw new Error('stale-scan');
       const okExtras = extras.filter(r => r.ok)
         .map(r => normalizeScanResponse(r.v));
@@ -6256,35 +6284,51 @@ async function visionScanBmp(file, bmp, seq, opts) {
          enumerateTopFrac126. New seals enter as 'single' — disclosed,
          gated, never an upgrade of an existing seal. */
       const topFrac = enumerateTopFrac126(isWine, hebrewCount, countDisagree);
-      const sy0 = Math.floor(bmp.height * topFrac), sh0 = bmp.height - sy0;
-      const es = Math.min(3, 2048 / bmp.width, 2048 / sh0);
-      const enumImage = { image: encodeRegionJpeg(bmp, 0, sy0, bmp.width, sh0,
-        bmp.width * es, sh0 * es, 0.92, 'contrast(1.3)'), mime: 'image/jpeg' };
-      jobs.push(scanCall126('enumerate-seals', [enumImage], remaining())
-        .then(raw => {
-          const de = normalizeScanResponse(raw);
-          for (const ns of de.symbols || []) {
-            if (Array.isArray(ns.bbox) && ns.bbox.length === 4)
-              ns.bbox = [topFrac * 1000 + ns.bbox[0] * (1 - topFrac), ns.bbox[1],
-                         topFrac * 1000 + ns.bbox[2] * (1 - topFrac), ns.bbox[3]];
-            const k = canonicalSymbolKey(ns);
-            const existing = k && data.symbols.find(
-              x => canonicalSymbolKey(x) === k);
-            if (existing) {
-              if (readsAgree126(existing, ns)) existing._agreement = 'agree';
-            } else if (!isGenericBadatzFragment(ns)) {
-              ns._agreement = 'single';
-              data.symbols.push(ns);
-            }
+      const enumSweep260 = async (frac) => {
+        const sy0 = Math.floor(bmp.height * frac), sh0 = bmp.height - sy0;
+        const es = Math.min(3, 2560 / bmp.width, 2560 / sh0);
+        const enumImage = { image: encodeRegionJpeg(bmp, 0, sy0, bmp.width, sh0,
+          bmp.width * es, sh0 * es, 0.92, 'contrast(1.3)'), mime: 'image/jpeg' };
+        const raw = await scanCall126('enumerate-seals', [enumImage], remaining());
+        const de = normalizeScanResponse(raw);
+        let added = 0;
+        for (const ns of de.symbols || []) {
+          if (Array.isArray(ns.bbox) && ns.bbox.length === 4)
+            ns.bbox = [frac * 1000 + ns.bbox[0] * (1 - frac), ns.bbox[1],
+                       frac * 1000 + ns.bbox[2] * (1 - frac), ns.bbox[3]];
+          const k = canonicalSymbolKey(ns);
+          const existing = k && data.symbols.find(
+            x => canonicalSymbolKey(x) === k);
+          if (existing) {
+            if (readsAgree126(existing, ns)) existing._agreement = 'agree';
+          } else if (!isGenericBadatzFragment(ns)) {
+            ns._agreement = 'single';
+            data.symbols.push(ns); added++;
           }
-          reportedSealCount = Math.max(reportedSealCount,
-            Number(de.sealCount) || 0);
-        }).catch(e => {
-          if (e && e.message === 'stale-scan') throw e;
-          if (!window._readerIncomplete)
-            window._readerIncomplete = { stage: 'enumerate',
-              status: (e && e.status) || 0, code: (e && e.code) || '' };
-        }));
+        }
+        reportedSealCount = Math.max(reportedSealCount,
+          Number(de.sealCount) || 0);
+        return added;
+      };
+      jobs.push((async () => {
+        const before260 = data.symbols.length;
+        await enumSweep260(topFrac);
+        /* v260: strip sweep found nothing new but the cluster is
+           still unresolved (reader counted more, or a seal is
+           unidentified) and time remains — one full-frame sweep
+           inside the same budget instead of waiting for a manual
+           deepest search. New seals stay 'single'/disclosed. */
+        const unresolved260 = reportedSealCount > data.symbols.length
+          || data.symbols.some(x => !canonicalSymbolKey(x));
+        if (data.symbols.length === before260 && unresolved260
+            && topFrac > 0 && remaining() > 4000)
+          await enumSweep260(0);
+      })().catch(e => {
+        if (e && e.message === 'stale-scan') throw e;
+        if (!window._readerIncomplete)
+          window._readerIncomplete = { stage: 'enumerate',
+            status: (e && e.status) || 0, code: (e && e.code) || '' };
+      }));
     }
     if (!kofkPasLoaded) jobs.push(
       fetchWithTimeout('data/kofk-pas-yisroel.json', {}, 15000).then(r => { if (!r.ok) throw new Error('kofk-pas ' + r.status); return r.json(); })
@@ -11891,6 +11935,7 @@ function pickerGlyphForEntry(symbol, aliases, entry) {
   if (entry && entry.exactGlyphTile)
     return { glyph: entry.exactGlyphTile,
              glyphClass: entry.exactGlyphTile === 'st.K' ? 'glyph-tablet'
+               : /[\u0590-\u05FF]/.test(entry.exactGlyphTile) ? 'glyph-hebrew'
                : entry.exactGlyphTile.length > 3 ? 'glyph-small' : undefined };
   const g = pickerGlyph(symbol);
   const initials = g.glyphClass === 'glyph-small' && /^[A-Z]{2,3}$/.test(g.glyph || '');
@@ -16500,7 +16545,7 @@ function buildScanResult(matches, symbolHits) {
   if (unsure) {
     const consistency = consistencyCard(), redFlags = redFlagCard();
     return { unsure, cands: decision.cands, badSymbolNote: false,
-             html: oneScanResponse(pickerHtml(decision.cands, { oneOf: decision.classified && decision.classified.length === 1 && decision.classified[0].type === 'picker' ? decision.classified[0].oneOf || decision.classified[0].cands : [] }) + uploadedSymbolHtml({ wholeOnly: true })
+             html: oneScanResponse(pickerHtml(decision.cands, { perSeal: perSealPickerSets260(decision.classified, decision.cands), oneOf: decision.classified && decision.classified.length === 1 && decision.classified[0].type === 'picker' ? decision.classified[0].oneOf || decision.classified[0].cands : [] }) + uploadedSymbolHtml({ wholeOnly: true })
                    + deepButtonHtml(decision) + step2PanelHtml(decision, false)
                    /* pickerHtml already carries tap/crop CTA — it was
                       duplicated here (two identical button sets). */
@@ -16770,19 +16815,44 @@ window.pickerLoupe = function (btn, dir) {
   if (stage) window.pickerLoupeCenter(stage);
 };
 window.pickerSealChip = function (btn, i) {
-  const fig = btn && btn.closest && btn.closest('.picker-loupe');
-  if (!fig) return;
-  fig.querySelectorAll('.picker-loupe-img').forEach(img =>
+  /* v260: chips switch BOTH the loupe crop and that seal's tile
+     group. Selections live on the tiles and survive switching;
+     Submit still counts every selected symbol in the card. */
+  const card = btn && btn.closest && btn.closest('.picker-card');
+  const scope = card || document;
+  scope.querySelectorAll('.picker-loupe-img').forEach(img =>
     img.classList.toggle('loupe-hidden',
       Number(img.dataset.sealChip) !== i));
-  fig.querySelectorAll('.picker-seal-chip').forEach((chip, k) => {
-    chip.classList.toggle('chip-on', k === i);
-    chip.setAttribute('aria-pressed', k === i ? 'true' : 'false');
+  scope.querySelectorAll('.picker-seal-group').forEach(g => {
+    g.hidden = Number(g.dataset.sealChip) !== i;
   });
-  const cap = fig.querySelector('figcaption');
+  scope.querySelectorAll('.picker-seal-chip').forEach(chip => {
+    const m = String(chip.getAttribute('onclick') || '')
+      .match(/pickerSealChip\(this,(\d+)\)/);
+    const on = m && Number(m[1]) === i;
+    chip.classList.toggle('chip-on', !!on);
+    chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  const fig = scope.querySelector && scope.querySelector('.picker-loupe');
+  const cap = fig && fig.querySelector('figcaption');
   if (cap) cap.textContent = 'Your symbol — seal ' + (i + 1)
     + ' · compare shape and letters exactly'
     + ' · check each crop with the Seal buttons';
+};
+/* v260: reveal bodies past the initial picker cap (one tap). */
+window.togglePickerMore260 = function (btn) {
+  if (!btn) return;
+  const card = btn.closest && btn.closest('.picker-card');
+  const scope = card || document;
+  const group = btn.dataset ? btn.dataset.sealChip : '';
+  const next = btn.getAttribute('aria-expanded') !== 'true';
+  scope.querySelectorAll('.picker-more-of-' + group).forEach(el => {
+    el.hidden = !next;
+  });
+  btn.setAttribute('aria-expanded', next ? 'true' : 'false');
+  const n = scope.querySelectorAll('.picker-more-of-' + group).length;
+  btn.textContent = next ? 'Show fewer symbols'
+    : 'Show ' + n + ' more symbol' + (n === 1 ? '' : 's');
 };
 /* Lookalike grouping (v180 ws3): when image-evidence ranking exists
    it governs (closest first, existing rule). Otherwise tiles are
@@ -16835,6 +16905,14 @@ function groupPickerCands(cands, splitAt) {
    than the designations (a bare-K glyph would impersonate Plain K)
    stay hidden. Picker-only: showing the tile asserts nothing; the
    tap still identifies and the body's own verdict applies. */
+/* v260: recorded exact glyph for a candidate, image or not. Used to
+   keep the tile alive (glyph swap) when its seal image 404s. */
+function recordedGlyphTile260(c) {
+  if (!c || c.kind !== 'not') return '';
+  const recorded = c.exactGlyphTile || (c.entry && c.entry.exactGlyphTile);
+  return recorded && String(c.glyph || '').trim() === recorded
+    ? recorded : '';
+}
 function exactGlyphTile232(c) {
   if (!c || c.kind !== 'not' || safeUrl(c.img)) return false;
   const bare = String(c.wording || c.symbol || '').trim()
@@ -17006,13 +17084,57 @@ function oneOfHtml({ r, c }, tile) {
       <div><p class="one-of-verdict">${esc(o.head)}</p><p>If it matches yours exactly: ${esc(o.why)}</p>${o.stamp ? `<p class="meta">Source: ${esc(o.stamp)}</p>` : ''}</div></div>
     ${c.kind === 'not' ? notOnCrcCard(r, { ask: false }) : agencyCardHtml(r, { ask: false })}</div>`;
 }
+/* v260 per-seal picker sets (Lewis Pasco video, Jan 1 2027): the
+   Seal 1/2/3 chips only swapped the loupe crop while every seal
+   showed the SAME combined tile grid (Manchester/Westheim/MK/K).
+   Each detected seal now carries its own candidate set; the chips
+   switch the tile group as well as the crop. Selections live on
+   the tiles, so they survive switching. Symbol-only rule holds:
+   sets are built from classify/template/garble candidates only,
+   no names or verdicts render before the tap. */
+function perSealPickerSets260(classified, decisionCands) {
+  const cls = (Array.isArray(classified) ? classified : [])
+    .filter(c => c && c.det);
+  if (cls.length < 2) return null;
+  const sets = cls.map((c, i) => {
+    let list = [...(c.cands || [])];
+    if (c.type === 'picker' || c.type === 'unknown') {
+      list = dedupeCands([...list, ...templateTilesForDet179(c.det, 5)]);
+      list = withGarbleTiles183(list, c.det);
+    }
+    return { seal: i, type: c.type,
+      cands: list.map(x => ({ ...x, _seal: i,
+        id: String(x.id || (x.kind + ':' + (x.name || x.symbol)))
+          + '|seal' + i })) };
+  });
+  /* Decision candidates (plain-K neighbor, garble/template rescue)
+     must not vanish: attach any body not already in a set to the
+     first picker/unknown seal — the seal the decision was about. */
+  const have = new Set(sets.flatMap(s => s.cands.map(x => pickerBodyKey(x))));
+  const host = sets.find(s => s.type === 'picker' || s.type === 'unknown')
+    || sets[0];
+  for (const c of (decisionCands || [])) {
+    if (have.has(pickerBodyKey(c))) continue;
+    host.cands.push({ ...c, _seal: host.seal,
+      id: String(c.id || (c.kind + ':' + (c.name || c.symbol)))
+        + '|seal' + host.seal });
+    have.add(pickerBodyKey(c));
+  }
+  const visible = s => s.cands.some(x => safeUrl(x.img)
+    || exactGlyphTile232(x) || recordedGlyphTile260(x));
+  return sets.some(visible) ? sets : null;
+}
 function pickerHtml(cands, opts) {
   /* Correction re-show ("Not the right symbol?") passes the already
      expanded tile list back in; expanding variant tiles again
      multiplied them (5 tiles became 9 for Montreal+Manchester).
      Collapse variant-marked inputs to one per body first, then
      expand once. Non-variant duplicates are untouched. */
-  const _input = Array.isArray(cands) ? cands : [];
+  const _perSeal = (opts && Array.isArray(opts.perSeal)
+    && opts.perSeal.length > 1) ? opts.perSeal : null;
+  if (_perSeal) window._pickerPerSealSets = _perSeal;
+  const _input = _perSeal ? _perSeal.flatMap(s => s.cands || [])
+    : (Array.isArray(cands) ? cands : []);
   const _variantBodies = new Set(_input
     .filter(c => c && ((c.variant || 1) >= 2
       || /\|variant\d+$/.test(String(c.id || ''))))
@@ -17025,7 +17147,7 @@ function pickerHtml(cands, opts) {
     _seenVariantBody.add(k); return true;
   });
   const _allCands = expandPickerCands(_deduped);
-  const _few = probablyOneOf(opts && opts.oneOf);
+  const _few = _perSeal ? [] : probablyOneOf(opts && opts.oneOf);
   /* Seals-only picker (Dec 20 cRc oval screenshot): a candidate with
      no seal image rendered as a blind "No image on file" tile the
      user cannot match against their package — three of five tiles
@@ -17035,13 +17157,17 @@ function pickerHtml(cands, opts) {
      a name-only truth lands on Check, never a blind tap. Exception
      (v232 wsA): exact-glyph tiles above — the letters are the mark. */
   cands = mergeIdenticalGlyphTiles(interleavePickerVariants(
-    _allCands.filter(c => safeUrl(c.img) || exactGlyphTile232(c))));
+    _allCands.filter(c => safeUrl(c.img) || exactGlyphTile232(c)
+      || recordedGlyphTile260(c))));
   const _hiddenNoImage = _allCands.length
     - cands.reduce((n, c) => n + 1 + ((c._merged || []).length), 0);
   /* Closest-matches grouping (orderPickerCands): reorder BEFORE
      window._picker/telemetry so tile indices, taps and telemetry
      positions all describe the shown order. */
-  const _ordered = orderPickerCands(cands);
+  /* Per-seal sets keep classify order inside each seal; global
+     evidence ordering would mix one seal's tiles into another's. */
+  const _ordered = _perSeal ? { cands, splitAt: 0 }
+    : orderPickerCands(cands);
   const _splitAt = _ordered.splitAt;
   /* v234 wsC collapse regroup: bodies in first-appearance (primary)
      order, each body's variant tiles directly after its primary in
@@ -17054,10 +17180,12 @@ function pickerHtml(cands, opts) {
     /* Only variant-numbered tiles collapse together; a duplicate
        non-variant tile (same body reached twice) stays its own
        visible option rather than hiding as a "version". */
-    const k = c.variant ? pickerBodyKey(c)
-      : pickerBodyKey(c) + '|single' + oi;
+    const k = (Number.isInteger(c._seal) ? 'seal' + c._seal + '|' : '')
+      + (c.variant ? pickerBodyKey(c)
+      : pickerBodyKey(c) + '|single' + oi);
     if (!_byBody.has(k)) {
-      const b = { key: k, tiles: [], closest: _splitAt > 0 && oi < _splitAt };
+      const b = { key: k, tiles: [], seal: Number.isInteger(c._seal) ? c._seal : -1,
+        closest: _splitAt > 0 && oi < _splitAt };
       _byBody.set(k, b); _bodies.push(b);
     }
     _byBody.get(k).tiles.push(c);
@@ -17093,6 +17221,7 @@ function pickerHtml(cands, opts) {
   window._pickerTelemetry = { shownAt: new Date().toISOString(),
     candidates: cands.map((c, i) => ({ position: i, id: _candIds[i],
       hasImage: !!c.img, variant: c.variant || 1,
+      seal: Number.isInteger(c._seal) ? c._seal : null,
       collapsed: _collapsedIdx.has(i) })),
     tap: null, changedFrom: (_samePicker && _prevTel.tap) || null };
   // Uploaded-symbol picture is prepended by buildScanResult (always shown).
@@ -17108,7 +17237,9 @@ function pickerHtml(cands, opts) {
   const _variantHint = _hasVariants
     ? ' If a symbol is close but not exact, tap “more versions” under it to see other versions of that same symbol.'
     : '';
-  const _head = _few.length
+  const _head = _perSeal
+    ? '<h3>Which symbol matches each seal?</h3><p class="plain-verdict">Use the Seal buttons to check each seal on your package — the symbols below change for each seal. Tap the one that matches that seal exactly, one for each seal you can see, then tap Submit. Do not tap lookalikes you are choosing between; if you cannot tell which one it is, tap “Can’t tell — unclear” below.' + _variantHint + '</p>'
+    : _few.length
     ? '<h3>It’s probably one of these</h3><p class="plain-verdict">Here is the information for ' + ['both', 'all three', 'all four'][_few.length - 2] + '. Compare the pictures with your symbol.' + (cands.length ? ' If you can see which one matches yours exactly, tap its picture, then tap Submit.' : '') + _variantHint + '</p>'
     : _bodyCount === 1
     /* P5: a 1-body picker is a confirm prompt, not a choice among
@@ -17133,35 +17264,58 @@ function pickerHtml(cands, opts) {
      count bodies (symbol options), variants are honestly labelled
      as another version of their option, never a separate option. */
   const _tile = (c, i, option, isVariant, primaryIndex) => `
-    <button class="picker-tile${isVariant ? ' picker-variant-tile picker-variant-collapsed picker-variant-of-' + primaryIndex : ''}" type="button" aria-pressed="false" data-picker-index="${i}"${isVariant ? ' hidden' : ''} aria-label="${esc(isVariant ? pickerVariantTileLabel(c, option) : pickerTileLabel(c, option - 1))}" onclick="pickSymbol(${i},this)"><span class="picker-check" aria-hidden="true">✓</span>${safeUrl(c.img)
-      ? `<img src="${esc(safeUrl(c.img))}"${pickerFallbackAttr(c)} alt="" width="72" height="72" loading="${!isVariant && option <= 6 ? 'eager' : 'lazy'}" decoding="async" onerror="symbolImgFallback(this)">`
+    <button class="picker-tile${Number.isInteger(c._seal) ? ' picker-tile-seal-' + c._seal : ''}${isVariant ? ' picker-variant-tile picker-variant-collapsed picker-variant-of-' + primaryIndex : ''}" type="button" aria-pressed="false" data-picker-index="${i}"${isVariant ? ' hidden' : ''} aria-label="${esc(isVariant ? pickerVariantTileLabel(c, option) : pickerTileLabel(c, option - 1))}" onclick="pickSymbol(${i},this)"><span class="picker-check" aria-hidden="true">✓</span>${safeUrl(c.img)
+      ? `<img src="${esc(safeUrl(c.img))}"${pickerFallbackAttr(c)}${recordedGlyphTile260(c) ? ` data-fallback-glyph="${esc(recordedGlyphTile260(c))}" data-fallback-glyph-class="${esc(String(c.glyphClass || ''))}"` : ''} alt="" width="72" height="72" loading="${!isVariant && option <= 6 ? 'eager' : 'lazy'}" decoding="async" onerror="symbolImgFallback(this)">`
       : `<span class="picker-glyph ${esc(String(c.glyphClass || ''))}" aria-hidden="true">${esc(String(c.glyph || ''))}</span>`}</button>`;
-  const _bodyHtml = (b, option) => {
+  const _bodyHtml = (b, option, moreGroup) => {
     const extra = b.tiles.length - 1;
     const expander = extra
       ? `<button class="picker-more-versions" type="button" aria-expanded="false" data-picker-index="${b.primaryIndex}" aria-label="Show ${extra} more version${extra === 1 ? '' : 's'} of symbol option ${option}" onclick="togglePickerVariants(this)">+${extra} more version${extra === 1 ? '' : 's'}</button>`
       : '';
-    return `<div class="picker-cell">${_tile(b.tiles[0], b.primaryIndex, option, false, b.primaryIndex)}${expander}</div>`
+    /* v260 picker length: bodies past the cap start collapsed
+       behind one "show more symbols" tap — no tile removed, the
+       correct body stays reachable, escapes stay visible. */
+    const moreCls = moreGroup != null
+      ? ' picker-more-cell picker-more-of-' + moreGroup : '';
+    return `<div class="picker-cell${moreCls}"${moreGroup != null ? ' hidden' : ''}>${_tile(b.tiles[0], b.primaryIndex, option, false, b.primaryIndex)}${expander}</div>`
       + b.tiles.slice(1).map(c =>
         _tile(c, _indexOf.get(c), option, true, b.primaryIndex)).join('');
   };
   const _optionOf = new Map(_bodies.map((b, i) => [b, i + 1]));
-  const _gridFor = bodies =>
-    `<div class="picker-grid">${bodies.map(b => _bodyHtml(b, _optionOf.get(b))).join('')}</div>`;
+  const _gridFor = (bodies, cap, groupId) => {
+    const shown = cap && bodies.length > cap ? bodies.slice(0, cap) : bodies;
+    const rest = cap && bodies.length > cap ? bodies.slice(cap) : [];
+    return `<div class="picker-grid">${shown.map(b => _bodyHtml(b, _optionOf.get(b))).join('')}${rest.map(b => _bodyHtml(b, _optionOf.get(b), groupId)).join('')}</div>`
+      + (rest.length
+        ? `<button class="picker-more-versions picker-more-symbols" type="button" aria-expanded="false" data-seal-chip="${groupId}" aria-label="Show ${rest.length} more symbols" onclick="togglePickerMore260(this)">Show ${rest.length} more symbol${rest.length === 1 ? '' : 's'}</button>`
+        : '');
+  };
   const _closestBodies = _bodies.filter(b => b.closest);
   const _otherBodies = _bodies.filter(b => !b.closest);
   const _others = _few.length ? _bodies.filter(b => !_fewTiles.includes(b)) : [];
-  const _grid = _few.length ? _few.map((x, i) => {
+  const _sealSwitcher = _perSeal
+    ? `<div class="picker-seal-chips picker-seal-switcher" role="group" aria-label="Seals on your package">${_perSeal.map((s, i) =>
+        `<button class="chip picker-seal-chip${i === 0 ? ' chip-on' : ''}" type="button" aria-pressed="${i === 0 ? 'true' : 'false'}" onclick="pickerSealChip(this,${i})">Seal ${i + 1}</button>`).join('')}</div>`
+    : '';
+  const _grid = _perSeal ? _sealSwitcher + _perSeal.map((s, i) => {
+      const bodies = _bodies.filter(b => b.seal === i);
+      return `<div class="picker-seal-group picker-seal-group-${i}" data-seal-chip="${i}"${i ? ' hidden' : ''}>`
+        + `<p class="picker-group-label">Symbols for Seal ${i + 1} — tap the one that matches Seal ${i + 1} exactly</p>`
+        + (bodies.length ? _gridFor(bodies, 6, i)
+          : '<p class="hint">No symbol pictures on file match this seal closely enough to show. If none of the other seals settle it, tap “None of these match” or “Can’t tell — unclear” below.</p>')
+        + '</div>';
+    }).join('')
+    : _few.length ? _few.map((x, i) => {
     const b = _tileOf(x);
     return oneOfHtml(x, b && (_few.slice(0, i).some(y => _tileOf(y) === b)
       ? '<p class="hint">Same picture as above</p>' : _bodyHtml(b, _optionOf.get(b))));
-  }).join('') + (_others.length ? '<p class="picker-group-label">Other similar symbols — check these too if none above matches exactly</p>' + _gridFor(_others) : '')
+  }).join('') + (_others.length ? '<p class="picker-group-label">Other similar symbols — check these too if none above matches exactly</p>' + _gridFor(_others, 8, 90) : '')
     : (_splitAt > 0 && _closestBodies.length && _otherBodies.length)
     ? '<p class="picker-group-label">Closest matches to your symbol</p>'
       + _gridFor(_closestBodies)
       + '<p class="picker-group-label">Other similar symbols — check these too if none above matches exactly</p>'
-      + _gridFor(_otherBodies)
-    : _gridFor(_bodies);
+      + _gridFor(_otherBodies, 8, 91)
+    : _gridFor(_bodies, 8, 92);
   /* Exact-match confirmation panel: rendered hidden, shown only by
      the submit gate (pickerNeedsExactConfirm). Verdict-neutral
      wording; selection is preserved on "go back". */
@@ -17306,7 +17460,9 @@ window.showPickerAgain = function (btn) {
         ? host.parentElement.closest('.scan-response') : null;
     }
   }
-  const html = oneScanResponse(pickerHtml(cands) + uploadedSymbolHtml({ wholeOnly: true }));
+  const html = oneScanResponse(pickerHtml(cands,
+    { perSeal: window._pickerPerSealSets || null })
+    + uploadedSymbolHtml({ wholeOnly: true }));
   if (host) { const scope = (btn.closest
       && btn.closest('.bulk-item, [data-history-id]')) || document;
     host.outerHTML = html;
