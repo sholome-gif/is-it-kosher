@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = 261;
+const APP_VERSION = 262;
 const $ = s => document.querySelector(s);
 /* Bidi controls in vision/shared/stored text can visually reorder a
    verdict (RTL audit Dec 19): strip at every display sink. */
@@ -16830,7 +16830,7 @@ function pickerLoupeHtml(sealCount261) {
         `<button class="chip picker-seal-chip${i === 0 ? ' chip-on' : ''}" type="button" aria-pressed="${i === 0 ? 'true' : 'false'}" onclick="pickerSealChip(this,${i})">Seal ${i + 1}</button>`).join('')}</div>`
     : '';
   if (!srcs.length) return chips261
-    ? `<figure class="picker-loupe picker-loupe-noimg"><figcaption>Your symbol · check each seal with the Seal buttons</figcaption>${chips261}</figure>`
+    ? `<figure class="picker-loupe picker-loupe-noimg"><figcaption>Your symbol</figcaption>${chips261}</figure>`
     : '';
   /* v246 (Dec 24 video): an approx/whole-photo loupe at 100% showed
      the whole package tiny with the seal invisible — the user had to
@@ -16842,12 +16842,12 @@ function pickerLoupeHtml(sealCount261) {
   const imgs = srcs.map((c, i) =>
     `<img class="picker-loupe-img${i === 0 ? '' : ' loupe-hidden'}" data-seal-chip="${i}" src="${esc(safeUrl(c.src))}" alt="Your symbol${srcs.length > 1 ? ' — seal ' + (i + 1) + ' of ' + srcs.length : ''}, cropped from your photo" loading="eager" decoding="async" onload="pickerLoupeCenter(this)">`).join('');
   const chips = chips261;
-  return `<figure class="picker-loupe${approx0 ? ' loupe-z1' : ''}" data-loupe-level="${approx0 ? 1 : 0}"><figcaption>Your symbol${approx0 ? ' — zoomed in, drag to pan' : ''} · compare shape and letters exactly${srcs.length > 1 ? ' · check each crop with the Seal buttons' : ''}</figcaption>`
+  return `<figure class="picker-loupe${approx0 ? ' loupe-z1' : ''}" data-loupe-level="${approx0 ? 1 : 0}"><figcaption>Your symbol${approx0 ? ' — drag to pan' : ''}</figcaption>`
     + `<div class="picker-loupe-stage">${imgs}${magnifyBtnHtml()}</div>${chips}`
     + `<div class="picker-loupe-bar"><button class="chip picker-loupe-zoom" type="button" aria-label="Zoom your symbol out" onclick="pickerLoupe(this,'out')">−</button>`
     + `<span class="picker-loupe-level picker-loupe-zoom" role="status" aria-live="polite">${approx0 ? 160 : 100}%</span>`
     + `<button class="chip picker-loupe-zoom" type="button" aria-label="Zoom your symbol in" onclick="pickerLoupe(this,'in')">+</button>`
-    + `<button class="chip picker-loupe-zoom" type="button" onclick="pickerLoupe(this,'reset')">Reset</button>`
+    + `<button class="chip picker-loupe-zoom" type="button" aria-label="Reset zoom" title="Reset zoom" onclick="pickerLoupe(this,'reset')">↺</button>`
     + `<button class="chip picker-loupe-toggle" type="button" aria-expanded="true" aria-label="Hide your symbol" onclick="pickerLoupe(this,'toggle')">Hide</button></div></figure>`;
 }
 /* Center a zoomed loupe stage on the image middle (initial approx
@@ -16907,9 +16907,7 @@ window.pickerSealChip = function (btn, i) {
   });
   const fig = scope.querySelector && scope.querySelector('.picker-loupe');
   const cap = fig && fig.querySelector('figcaption');
-  if (cap) cap.textContent = 'Your symbol — seal ' + (i + 1)
-    + ' · compare shape and letters exactly'
-    + ' · check each crop with the Seal buttons';
+  if (cap) cap.textContent = 'Your symbol — Seal ' + (i + 1);
 };
 /* v260: reveal bodies past the initial picker cap (one tap). */
 window.togglePickerMore260 = function (btn) {
@@ -16950,8 +16948,8 @@ function groupPickerCands(cands, splitAt) {
   const list = Array.isArray(cands) ? cands : [];
   const indexed = list.map((c, i) => ({ c, i }));
   if (splitAt > 0) return [
-    { label: 'Closest matches to your symbol', items: indexed.slice(0, splitAt) },
-    { label: 'Other similar symbols — check these too if none above matches exactly',
+    { label: 'Closest matches', items: indexed.slice(0, splitAt) },
+    { label: 'Other similar symbols',
       items: indexed.slice(splitAt) }];
   /* v233 wsC audit: visual-family grouping removed. Families came
      from alias-glyph metadata, not the seal image (OK circled-K was
@@ -17307,10 +17305,10 @@ function pickerHtml(cands, opts) {
      and make None the expected tap unless the match is exact. With
      zero tiles there is no "top results" to pick from at all. */
   const _variantHint = _hasVariants
-    ? ' If a symbol is close but not exact, tap “more versions” under it to see other versions of that same symbol.'
+    ? ' Close but not exact? Tap “more versions” under it.'
     : '';
   const _head = _perSeal
-    ? '<h3>Which symbol matches each seal?</h3><p class="plain-verdict">Use the Seal buttons to check each seal on your package — the symbols beside your close-up change for each seal. Tap the one that matches that seal exactly, one for each seal you can see, then tap Submit. Do not tap lookalikes you are choosing between; if you cannot tell which one it is, tap “Can’t tell — unclear” below.' + _variantHint + '</p>'
+    ? '<h3>Which symbol matches each seal?</h3><p class="plain-verdict">Tap the exact match for each seal, then Submit. If unsure, tap “Can’t tell”.</p>'
     : _few.length
     ? '<h3>It’s probably one of these</h3><p class="plain-verdict">Here is the information for ' + ['both', 'all three', 'all four'][_few.length - 2] + '. Compare the pictures with your symbol.' + (cands.length ? ' If you can see which one matches yours exactly, tap its picture, then tap Submit.' : '') + _variantHint + '</p>'
     : _bodyCount === 1
@@ -17328,7 +17326,7 @@ function pickerHtml(cands, opts) {
   const _hiddenNote = !_hiddenNoImage || _few.length ? ''
     : _bodyCount === 1
       ? '<p class="hint"><strong>Only one possible symbol can be shown</strong> — ' + _hiddenNoImage + ' other possible symbol' + (_hiddenNoImage > 1 ? 's have' : ' has') + ' no seal image on file, so ' + (_hiddenNoImage > 1 ? 'they are' : 'it is') + ' not shown. Tap the symbol below only if it matches yours exactly, in every detail; otherwise tap “None of these match” below.</p>'
-      : '<p class="hint">' + _hiddenNoImage + ' possible symbol' + (_hiddenNoImage > 1 ? 's have' : ' has') + ' no seal image on file, so ' + (_hiddenNoImage > 1 ? 'they are' : 'it is') + ' not shown — tap a symbol only if it matches yours exactly; if none of these match, tap “None of these match” below.</p>';
+      : '<p class="hint">' + _hiddenNoImage + ' possible symbol' + (_hiddenNoImage > 1 ? 's are' : ' is') + ' not shown (no image on file). Tap only an exact match.</p>';
   /* ws4 v178: only the first screenful loads eagerly; variant-heavy
      pickers decoded every tile at once on a low-memory phone.
      Tiles are fixed-size, so lazy tiles cannot shift under a tap.
@@ -17370,7 +17368,7 @@ function pickerHtml(cands, opts) {
   const _grid = _perSeal ? _perSeal.map((s, i) => {
       const bodies = _bodies.filter(b => b.seal === i);
       return `<div class="picker-seal-group picker-seal-group-${i}" data-seal-chip="${i}"${i ? ' hidden' : ''}>`
-        + `<p class="picker-group-label">Symbols for Seal ${i + 1} — tap the one that matches Seal ${i + 1} exactly</p>`
+        + `<p class="picker-group-label">Seal ${i + 1} — tap the match</p>`
         + (bodies.length ? _gridFor(bodies, 6, i)
           : '<p class="hint">No symbol pictures on file match this seal closely enough to show. If none of the other seals settle it, tap “None of these match” or “Can’t tell — unclear” below.</p>')
         + '</div>';
@@ -17379,11 +17377,11 @@ function pickerHtml(cands, opts) {
     const b = _tileOf(x);
     return oneOfHtml(x, b && (_few.slice(0, i).some(y => _tileOf(y) === b)
       ? '<p class="hint">Same picture as above</p>' : _bodyHtml(b, _optionOf.get(b))));
-  }).join('') + (_others.length ? '<p class="picker-group-label">Other similar symbols — check these too if none above matches exactly</p>' + _gridFor(_others, 8, 90) : '')
+  }).join('') + (_others.length ? '<p class="picker-group-label">Other similar symbols</p>' + _gridFor(_others, 8, 90) : '')
     : (_splitAt > 0 && _closestBodies.length && _otherBodies.length)
-    ? '<p class="picker-group-label">Closest matches to your symbol</p>'
+    ? '<p class="picker-group-label">Closest matches</p>'
       + _gridFor(_closestBodies)
-      + '<p class="picker-group-label">Other similar symbols — check these too if none above matches exactly</p>'
+      + '<p class="picker-group-label">Other similar symbols</p>'
       + _gridFor(_otherBodies, 8, 91)
     : _gridFor(_bodies, 8, 92);
   /* Exact-match confirmation panel: rendered hidden, shown only by
@@ -17405,8 +17403,8 @@ function pickerHtml(cands, opts) {
      must not require scrolling past every tile and the sticky submit.
      Same handlers, shared button markup. Hidden-candidate warning
      (wsC) still precedes both. */
-  const _noneBtn = '<button class="picker-tile picker-none" type="button" onclick="pickerNone(this)"><span class="picker-glyph" aria-hidden="true">✕</span><span>None of these match</span></button>';
-  const _unclearBtn = "<button class=\"picker-tile picker-none\" type=\"button\" onclick=\"pickerUnclear(this)\"><span class=\"picker-glyph\" aria-hidden=\"true\">?</span><span>Can't tell — unclear</span></button>";
+  const _noneBtn = '<button class="picker-tile picker-none" type="button" aria-label="None of these match" onclick="pickerNone(this)"><span class="picker-glyph" aria-hidden="true">✕</span><span>None match</span></button>';
+  const _unclearBtn = "<button class=\"picker-tile picker-none\" type=\"button\" aria-label=\"Can't tell — unclear\" onclick=\"pickerUnclear(this)\"><span class=\"picker-glyph\" aria-hidden=\"true\">?</span><span>Can't tell</span></button>";
   /* v261 split-screen picker (Sholom design): stationary close-up
      column (~40%: crop, single Seal chips row, escapes, Submit) and
      a SEPARATE scrolling candidate window (~60%). Scrolling the
@@ -17417,7 +17415,7 @@ function pickerHtml(cands, opts) {
     <div class="picker-split">
       <div class="picker-stationary">${pickerLoupeHtml(_perSeal ? _perSeal.length : 0)}<p class="picker-msg" role="status" aria-live="polite"></p>
         <div class="picker-escapes picker-escapes-stationary">${_noneBtn}${_unclearBtn}</div>
-        ${cands.length ? '<button class="picker-submit" type="button" disabled onclick="submitPicker(this)">Select symbol(s)</button>' : ''}
+        ${cands.length ? '<button class="picker-submit" type="button" disabled onclick="submitPicker(this)">Submit</button>' : ''}
       </div>
       <div class="picker-scroll" tabindex="0" role="region" aria-label="Symbol choices — scroll this window to see more symbols">${_hiddenNote}${_grid}</div>
     </div>${_confirmPanel}
