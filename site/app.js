@@ -2451,10 +2451,21 @@ function sourceApprovalLabels(e) {
   return labels;
 }
 /* Unknown/no-ruling + explicit general source approval = Recommended
-   by that source. Not-recommended/conflicting never greens here. */
+   by that source. Not-recommended/conflicting never greens here.
+   v266 (NK Pasta Shoppe false green): Chief Rabbinate import
+   recognition ALONE never greens in auto-scan either — it is a
+   listing for import, disclosed with its badge under Check needed
+   (aligning auto-scan with the v261 pickerOutcome rule; Beit Yosef
+   and NK stay Check). A separate general source approval (COR /
+   Seattle Vaad / KA Australia / Kansas City / Dallas) still greens
+   on that source's authority, never on the import listing. */
 function sourceApprovedGeneral(n) {
   return !!n && n.groupVerdict === 'unknown'
-    && (sourceApprovalsOf(n).length > 0 || chiefApproved(n));
+    && sourceApprovalsOf(n).length > 0;
+}
+function importOnlyListed(n) {
+  return !!n && n.groupVerdict === 'unknown' && chiefApproved(n)
+    && !sourceApprovalsOf(n).length;
 }
 /* Sentence fragments for headlines/why-text. Tags keep their exact
    labels ("Approved by COR"); headlines must not prepend another
@@ -2923,8 +2934,13 @@ function meatWineGeneral(n) {
   if (!n || n.groupVerdict === 'not-recommended' || n.groupVerdict === 'conflicting') return false;
   if (n.groupVerdict === 'recommended' && typeof n.goodLabel === 'string'
       && /\(wine\)/i.test(n.goodLabel)) return true;
+  /* v266: an IMPORT-scoped Kosharot listing (beef-pesach-import,
+     e.g. Badatz Beit Yosef — imported beef only) is an import-only
+     listing, not a general meat approval: badge + Check in
+     auto-scan too, matching pickerOutcome. Plain beef-pesach
+     meat approval keeps the meat/wine general rule. */
   return n.kosharotRecommended === true
-    && (n.kosharotScope === 'beef-pesach' || n.kosharotScope === 'beef-pesach-import')
+    && n.kosharotScope === 'beef-pesach'
     && (n.groupVerdict === 'unknown' || n.groupVerdict === 'recommended' || n.groupVerdict === undefined);
 }
 function meatWineNote(n) {
@@ -2999,7 +3015,8 @@ function kosharotApplies(n) {
       /leafy|lettuce|spinach|kale|arugula|herb mix|salad greens|ירק עלים|חסה|תרד|כוסברה|פטרוזיליה|שמיר/i.test(text)) return false;
   if (limits.includes('date-spreads') &&
       /date spread|date paste|silan|ממרח תמרים|סילאן/i.test(text)) return false;
-  if (n.kosharotScope === 'beef-pesach' || n.kosharotScope === 'beef-pesach-import') {
+  if (n.kosharotScope === 'beef-pesach-import') return false; // v266 import-only: Check
+  if (n.kosharotScope === 'beef-pesach') {
     return meatWineGeneral(n); // meat-approved = general (rule above)
   }
   if (n.kosharotScope === 'blanket') return true;
@@ -3061,7 +3078,7 @@ function notOnCrcCard(n, opts) {
   const srcGeneral = sourceApprovedGeneral(n);
   const srcLabels = sourceApprovalLabels(n);
   const srcConflict = (n.groupVerdict === 'not-recommended' || n.groupVerdict === 'conflicting') && srcLabels.length > 0;
-  const importOnly261 = srcGeneral && !sourceApprovalsOf(n).length;
+  const importOnly261 = importOnlyListed(n); /* v266: badge + Check, never green */
   const badgeLabel = importOnly261 ? 'Listed for import — Check needed'
     : srcGeneral ? '✓ Recommended — ' + sourceApprovalPhrases(n).join(' · ')
     : kosharotGeneral && n.groupVerdict === 'unknown' ? '✓ Recommended by Kosharot'
@@ -4028,12 +4045,20 @@ function normalizeDesignationSuffix(x) {
      an unidentified KP mark, NOT circled-K/OK with a pareve suffix.
      Only normalize KP -> OK when the P is evidenced OUTSIDE the ring
      (adjacent/modifier P, or description saying P beside/outside). */
-  const kpOutsideP = letters !== 'KP'
+  /* v266 (Bobo's Earth Kosher): globe/earth evidence is the Earth
+     Kosher globe-K with a pareve P beside it, and Berlin wording is
+     the Berlin Rabbinate KP — neither may be rewritten as circled-K
+     OK here, whatever P evidence sits beside the ring. */
+  const kpDistinguished266 = letters === 'KP'
+    && /globe|continents?|earth\s?kosher|berlin|ehrenberg/i
+      .test([x.name, x.printedAgencyText, x.marks, x.extraMarks, x.description]
+        .filter(Boolean).join(' '));
+  const kpOutsideP = !kpDistinguished266 && (letters !== 'KP'
     || /^P$/i.test(String(x.adjacentText || '').trim())
     || /^P$/i.test(String(x.kashrusModifier || '').trim())
     || /\bp\b[^.]{0,24}\b(beside|outside|next to|suffix|adjacent)\b|\b(beside|outside|next to)\b[^.]{0,24}\bp\b/i
       .test([x.description, x.marks, x.extraMarks].filter(Boolean).join(' '))
-    || /ok kosher/i.test(String(x.printedAgencyText || ''));
+    || /ok kosher/i.test(String(x.printedAgencyText || '')));
   if (m && kpOutsideP && (shape.includes('circle') || descCircle)) {
     const suffix = m[2] === 'DP' ? 'D-P' : m[2];
     x.name = m[1] === 'U' ? 'OU' : 'OK';
@@ -13016,9 +13041,35 @@ function classifySymbol(d) {
   let r = classifySymbolRaw(d);
   if (r && r.type === 'picker' && Array.isArray(r.cands) && r.cands.length > 1) {
     const symbolsPresent = new Set(r.cands.map(c => c && (c.symbol || c.name)));
-    const deduped = r.cands.filter(c => !(c && c.entry && c.entry.sameSealAs
+    /* v266 (NK): a sameSealAs dedupe must never upgrade a verdict.
+       Collapsing a picker to a single candidate greener than a
+       removed duplicate (NK recommended over National Kashrus
+       Check), or to an all-green picker, is an upgrade — keep the
+       picker instead. Agreeing tiers, collapsing to the safer
+       tier, and deduping inside a picker that stays a picker with
+       a non-green tile dedupe as before (no duplicate MK tiles). */
+    const tier266 = c => {
+      if (!c) return 'check';
+      if (c.verdictOverride) return c.verdictOverride;
+      if (c.kind === 'agency') return 'recommended';
+      const e = c.entry || NOT_ON_LIST.find(x => x.symbol === c.symbol);
+      if (!e) return 'check';
+      if (e.groupVerdict === 'not-recommended') return 'not-recommended';
+      if (e.groupVerdict === 'conflicting') return 'conflicting';
+      return (generallyRecommended(e) || kosharotApplies(e)
+        || sourceApprovedGeneral(e)) ? 'recommended' : 'check';
+    };
+    const dedupedAll = r.cands.filter(c => !(c && c.entry && c.entry.sameSealAs
       && symbolsPresent.has(c.entry.sameSealAs)
       && (c.symbol || c.name) !== c.entry.sameSealAs));
+    const removed266 = r.cands.filter(c => !dedupedAll.includes(c));
+    const upgrade266 = removed266.length && dedupedAll.length
+      && ((dedupedAll.length === 1
+            && tier266(dedupedAll[0]) === 'recommended'
+            && removed266.some(c => tier266(c) !== 'recommended'))
+          || (dedupedAll.every(c => tier266(c) === 'recommended')
+            && removed266.some(c => tier266(c) !== 'recommended')));
+    const deduped = upgrade266 ? r.cands : dedupedAll;
     if (deduped.length && deduped.length < r.cands.length)
       r = { ...r, type: deduped.length === 1 ? 'not' : 'picker', cands: deduped };
   }
@@ -13129,17 +13180,41 @@ function classifySymbolRaw(d) {
           || (/beth yosef/i.test(wording257) && letters === 'KC'))) {
       const r = heNot('KC (Kurson)'); if (r) return r;
     }
-    /* v259 (Polar herring, Dec 31): KP — both letters inside one
-       circle — is NOT circled-K/OK and must never green, whatever
-       name the reader guessed. With Berlin/Ehrenberg wording it is
-       the Berlin Rabbinate seal (unknown/Check); alone it is the
-       catalogued unidentified KP mark (unknown/Check). */
+    /* v259 (Polar herring, Dec 31) + v266 (Bobo's Earth Kosher):
+       KP with BOTH letters inside one circle, no globe/earth
+       evidence and no outside-P evidence, is NOT circled-K/OK and
+       must never green — alone it is the catalogued unidentified KP
+       mark (unknown/Check); with Berlin/Ehrenberg wording it is the
+       Berlin Rabbinate seal (unknown/Check) even beside a P.
+       Globe/continent marks (or Earth Kosher wording) identify the
+       Earth Kosher globe-K with its pareve P: that agency, on the
+       cRc list, is Recommended — never KP, never OK. A P evidenced
+       OUTSIDE the ring with no globe/Berlin evidence is the
+       circled-K + pareve suffix read, handled by the existing
+       designation-suffix paths below, not by this guard. */
     if (letters === 'KP') {
       if (/berlin|ehrenberg/i.test(wording257) || /ברלין/.test(heText)) {
         const r = heNot('Berlin Rabbinate'); if (r) return r;
+        return { type: 'unknown', det: d, cands: [] };
       }
-      const r = heNot('KP'); if (r) return r;
-      return { type: 'unknown', det: d, cands: [] };
+      const globeEarth266 = /globe|continents?/i
+          .test([d.marks, d.extraMarks, desc].filter(Boolean).join(' '))
+        || /earth\s?kosher/i.test(wording257);
+      if (globeEarth266) {
+        const a = agencyByName('Earth Kosher Certification Agency');
+        if (a) return { type: 'agency', det: d, cands: [candAgency(a)] };
+        return { type: 'unknown', det: d, cands: [] };
+      }
+      const outsideP266 = /^P$/i.test(String(d.adjacentText || '').trim())
+        || /^P$/i.test(String(d.kashrusModifier || '').trim())
+        || /\bp\b[^.]{0,24}\b(beside|outside|next to|suffix|adjacent)\b|\b(beside|outside|next to)\b[^.]{0,24}\bp\b/i
+          .test([desc, d.marks, d.extraMarks].filter(Boolean).join(' '))
+        || /ok kosher/i.test(printed);
+      if (!outsideP266) {
+        const r = heNot('KP'); if (r) return r;
+        return { type: 'unknown', det: d, cands: [] };
+      }
+      /* outside-P only: fall through to designation-suffix paths */
     }
     /* v259: Berlin Rabbinate wording alone (אב״ד דק״ק ברלין /
        Rabbiner Y. Ehrenberg Berlin) identifies that body outright
@@ -17915,7 +17990,7 @@ function pickerOutcome(c, resolved) {
     && /\((general|wine)\)/i.test(n.goodLabel);
   const kosharot = !rec && kosharotTier(n)
     && n.kosharotScope === 'blanket' && kosharotApplies(n);
-  const listed = !rec && !kosharot && sourceApprovedGeneral(n);
+  const listed = !rec && !kosharot && (sourceApprovedGeneral(n) || importOnlyListed(n));
   const kosharotLimitedOnly = !rec && !kosharot && kosharotTier(n);
   const specific = !rec && n.groupVerdict === 'recommended';
   const notRec = n.groupVerdict === 'not-recommended';
