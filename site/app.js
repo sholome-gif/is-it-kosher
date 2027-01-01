@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = 263;
+const APP_VERSION = 264;
 const $ = s => document.querySelector(s);
 /* Bidi controls in vision/shared/stored text can visually reorder a
    verdict (RTL audit Dec 19): strip at every display sink. */
@@ -3807,6 +3807,82 @@ function canonicalSymbolKey(x) {
    retest Dec 16: it blocked the enumerate pass by counting as seal #4
    and survived as a spurious card). Keep it only when no named Hebrew
    agency was read at all — then it is a real unknown seal. */
+
+/* v264: merge seals by IDENTIFIED BODY, not read text. Variant reads
+   (name / Hebrew / letters) of one body are one seal. A picker/unknown
+   read at the same box as an identified seal, or a no-box generic
+   collision read whose candidates include an already-identified body,
+   is the same seal read again — never a new Seal N. */
+function bodyKey264(x) {
+  if (!x || typeof x !== 'object') return '';
+  const k = canonicalSymbolKey(x);
+  if (k && !k.startsWith('name:')) return k;
+  try {
+    if (typeof classifySymbol === 'function'
+        && typeof NOT_ON_LIST !== 'undefined' && NOT_ON_LIST.length) {
+      const r = classifySymbol(x);
+      if ((r.type === 'agency' || r.type === 'not') && r.cands.length) {
+        const bodies = [...new Set(r.cands.map(c =>
+          String(c.name || c.symbol || '').trim().toLowerCase()))].filter(Boolean);
+        if (bodies.length === 1) return 'body:' + bodies[0];
+      }
+    }
+  } catch (e) {}
+  /* Generic / letters-code names are not a body identity: bare MK and
+     Mehadrin reads must not become their own Seal N beside the
+     identified seal they duplicate. */
+  if (k && k.startsWith('name:')) {
+    const nm = k.slice(5);
+    if (/^(mk|mehadrin|hebrew seal.*|seal|unconfirmed|kosher|badatz|beth din|beis din)$/.test(nm))
+      return '';
+    try {
+      const r = classifySymbol(x);
+      if ((r.type === 'picker' || r.type === 'unknown')
+          && /^[a-z]{2,4}$/.test(nm)) return '';
+    } catch (e) {}
+  }
+  return k || '';
+}
+function classifiedBody264(c) {
+  if (!c) return '';
+  const bk = bodyKey264(c.det || {});
+  if (bk) return bk;
+  if ((c.type === 'agency' || c.type === 'not') && (c.cands || []).length) {
+    const bodies = [...new Set(c.cands.map(x =>
+      String(x.name || x.symbol || '').trim().toLowerCase()))].filter(Boolean);
+    if (bodies.length === 1) return 'body:' + bodies[0];
+  }
+  return '';
+}
+/* v264 exact-known: distinctive printed/Hebrew wording identifies ONE
+   known body outright (Beit Yosef בית יוסף, Manchester מנשסטר/MANCHESTER
+   BETH DIN, Ma'ale Adumim מעלה אדומים) with a located crop and no
+   identity conflict. Letters-only never qualifies. Such a seal answers
+   straight — no picker — per Sholom Jan 1; picker is only for genuine
+   identity conflict. */
+function exactKnown264(c) {
+  if (!c || !c.det || c.det._disagreement) return false;
+  if (c.type !== 'agency' && c.type !== 'not') return false;
+  const bodies = [...new Set((c.cands || []).map(x =>
+    String(x.name || x.symbol || '').trim().toLowerCase()))].filter(Boolean);
+  if (bodies.length !== 1) return false;
+  const d = c.det;
+  if (!Array.isArray(d.bbox) || d.bbox.length !== 4) return false;
+  const wording = stripNikud([d.name, d.hebrewRaw, d.printedAgencyText,
+    d.sealHebrewText, d.sealPrintedText].filter(Boolean).join(' ')).toLowerCase();
+  if (!wording) return false;
+  const generic = /^(kosher|badatz|beth din|beis din|mehadrin|pareve|parve|dairy|meat|symbol|seal|unconfirmed|hebrew|rabbanut|רבנות|בדץ|בד״ץ|כשר|למהדרין|מהדרין|פרווה|בהשגחת)+$/;
+  const bodyWords = bodies[0].split(/[^a-z\u0590-\u05ff]+/)
+    .filter(w => w.length >= 4 && !generic.test(w)
+      && !/^(kosher|badatz|beth|beis|din|mehadrin|rabbanut|certification|vaad|hair)$/.test(w));
+  if (bodyWords.some(w => wording.includes(w))) return true;
+  /* Hebrew distinctive wording in the read itself, classified to one
+     body: e.g. מעלה אדומים / בית יוסף / מנשסטר. */
+  const he = wording.replace(/[^א-ת ]/g, ' ').split(/\s+/)
+    .filter(w => w.length >= 4 && !/^(כשר|למהדרין|מהדרין|פרווה|חלבי|בשרי|בהשגחת|רבנות|בדץ)$/.test(w));
+  return he.length >= 1 && /[א-ת]{4,}/.test(wording)
+    && (he.length >= 2 || bodyKey264(d) !== '');
+}
 function isGenericBadatzFragment(x) {
   const t = stripNikud([x.name, x.hebrewRaw, x.printedAgencyText].filter(Boolean).join(' '));
   if (!/בד[״"]?ץ|בדץ/.test(t)) return false;
@@ -4376,7 +4452,7 @@ function dedupeSymbols(syms) {
     }
     if (hasPassoverP(x) && /^ou$/i.test(String(x.name || '').trim())) { x.name = 'OU-P'; x.adjacentText = x.adjacentText || 'P'; x.kashrusModifier = 'P'; }
     if (namedHebrew && isGenericBadatzFragment(x)) continue;
-    const key = canonicalSymbolKey(x);
+    const key = bodyKey264(x);
     if (!key) {
       // Unconfirmed/Hebrew-seal duplicates from tiles (rotated OU package
       // Dec 17: "Hebrew seal (unconfirmed) x3" for two real Hebrew seals,
@@ -4514,17 +4590,37 @@ function dedupeSymbols(syms) {
     const iou = trueIoU(a, b);
     return iou >= 0.65 || (iou >= 0.4 && dy <= 40 && dx <= 40);
   };
+  const _contained264 = (a, b) => Array.isArray(a) && Array.isArray(b) && a.length === 4 && b.length === 4
+    && ((a[0] >= b[0] - 20 && a[1] >= b[1] - 20 && a[2] <= b[2] + 20 && a[3] <= b[3] + 20)
+      || (b[0] >= a[0] - 20 && b[1] >= a[1] - 20 && b[2] <= a[2] + 20 && b[3] <= a[3] + 20));
   const collapsed = [];
   for (const x of out) {
-    const kx = canonicalSymbolKey(x);
-    const host = kx && collapsed.find(y => canonicalSymbolKey(y)
-      && canonicalSymbolKey(y) !== kx && sameSealBox(x.bbox, y.bbox));
+    const kx = bodyKey264(x);
+    /* v264: same physical box = one seal whatever the read called it.
+       Identified host absorbs picker/unknown variant reads (bare MK
+       beside Manchester Beth Din); two different identified bodies at
+       one box keep the disagreement path below. */
+    const sameBox = collapsed.find(y => sameSealBox(x.bbox, y.bbox)
+      || _contained264(x.bbox, y.bbox));
+    if (sameBox) {
+      const ky = bodyKey264(sameBox);
+      if (kx && ky && kx === ky) continue;
+      if (kx && !ky) { collapsed[collapsed.indexOf(sameBox)] = x; continue; }
+      if (!kx && ky) continue;
+      if (!kx && !ky) {
+        if (symbolQuality(x) > symbolQuality(sameBox))
+          collapsed[collapsed.indexOf(sameBox)] = x;
+        continue;
+      }
+    }
+    const host = kx && collapsed.find(y => bodyKey264(y)
+      && bodyKey264(y) !== kx && sameSealBox(x.bbox, y.bbox));
     if (!host) { collapsed.push(x); continue; }
     const keep = symbolQuality(x) > symbolQuality(host) ? x : host;
     const other = keep === x ? host : x;
     keep._disagreement = [...(keep._disagreement || []), ...(other._disagreement || []), other]
-      .filter((v, i, arr) => arr.findIndex(w => canonicalSymbolKey(w) === canonicalSymbolKey(v)) === i
-        && canonicalSymbolKey(v) !== canonicalSymbolKey(keep));
+      .filter((v, i, arr) => arr.findIndex(w => bodyKey264(w) === bodyKey264(v)) === i
+        && bodyKey264(v) !== bodyKey264(keep));
     if (keep !== host) collapsed[collapsed.indexOf(host)] = keep;
   }
   /* Same-seal Hebrew+identified dedupe (Dec 21 Spiegel): a keyless
@@ -4539,11 +4635,37 @@ function dedupeSymbols(syms) {
   const _contained = (a, b) => Array.isArray(a) && Array.isArray(b) && a.length === 4 && b.length === 4
     && ((a[0] >= b[0] - 20 && a[1] >= b[1] - 20 && a[2] <= b[2] + 20 && a[3] <= b[3] + 20)
       || (b[0] >= a[0] - 20 && b[1] >= a[1] - 20 && b[2] <= a[2] + 20 && b[3] <= a[3] + 20));
-  return collapsed.filter(x => {
-    if (canonicalSymbolKey(x)) return true;
+  /* v264: no-box generic collision/unknown reads are duplicate reads
+     when an identified body is already present: bare MK (picker incl.
+     Manchester) beside identified Manchester, generic Hebrew beside
+     identified Hebrew seals. Distinctive wording keeps a seal. */
+  const _identifiedBodies = new Set(collapsed.map(bodyKey264).filter(Boolean));
+  const _deduped264 = collapsed.filter(x => {
+    if (bodyKey264(x)) return true;
+    if (Array.isArray(x.bbox) && x.bbox.length === 4) return true;
+    const wording = stripNikud([x.name, x.hebrewRaw, x.printedAgencyText]
+      .filter(Boolean).join(' ')).toLowerCase();
+    const distinctive = wording.replace(/kosher|badatz|beth din|beis din|mehadrin|pareve|parve|dairy|meat|symbol|seal|unconfirmed|hebrew|mk|כשר|למהדרין|מהדרין|פרווה|בהשגחת|רבנות|בדץ/g, '')
+      .replace(/[^a-z\u0590-\u05ff]/g, '');
+    if (distinctive.length >= 5) return true;
+    if (!_identifiedBodies.size) return true;
+    try {
+      const r = classifySymbol(x);
+      const candBodies = (r.cands || []).flatMap(c => [
+        'body:' + String(c.name || c.symbol || '').trim().toLowerCase(),
+        canonicalSymbolKey({ name: c.name || c.symbol || '' })]);
+      if (candBodies.some(b => b && _identifiedBodies.has(b))) return false;
+      if (/^(mk|mehadrin|hebrew seal( \(unconfirmed\))?|seal|unconfirmed)$/i
+          .test(String(x.name || '').trim())) return false;
+    } catch (e) {}
+    return !/unreadable|unconfirmed|hebrew seal|^seal$|^mk$|^mehadrin$/i
+      .test(String(x.name || '').trim()) && distinctive.length >= 3;
+  });
+  return _deduped264.filter(x => {
+    if (bodyKey264(x)) return true;
     if (!/unreadable|unconfirmed|hebrew seal|^seal$/i.test(String(x.name || '').trim())) return true;
     const xt = _toks([x.hebrewRaw, x.printedAgencyText, x.sealHebrewText].filter(Boolean).join(' '));
-    return !collapsed.some(y => y !== x && canonicalSymbolKey(y)
+    return !_deduped264.some(y => y !== x && bodyKey264(y)
       && (sameSealBox(x.bbox, y.bbox) || _contained(x.bbox, y.bbox)
         || (xt.size && [..._toks([y.hebrewRaw, y.printedAgencyText, y.sealHebrewText, y.name].filter(Boolean).join(' '))]
             .some(t => xt.has(t) && t.length >= 5))));
@@ -15771,8 +15893,10 @@ function generallyRecommended(n) {
     && typeof n.goodLabel === 'string' && /\(general\)/i.test(n.goodLabel);
 }
 function scanDecision(matches, symbolHits) {
-  const det = (Array.isArray(window._detectedSymbols) ? window._detectedSymbols : [])
-    .filter(d => d && typeof d === 'object' && !Array.isArray(d));
+  /* v264: merge variant reads by body before deciding — 9 reads of a
+     3-seal label decide as 3 seals, straight answer when exact. */
+  const det = dedupeSymbols((Array.isArray(window._detectedSymbols) ? window._detectedSymbols : [])
+    .filter(d => d && typeof d === 'object' && !Array.isArray(d)));
   if (det.length) {
     const classified = det.map(classifySymbol);
     let agencies = dedupeCands(classified.filter(c => c.type === 'agency').flatMap(c => c.cands));
@@ -15825,7 +15949,10 @@ function scanDecision(matches, symbolHits) {
        (and, for Hebrew-dominant seals, a reference-image match).
        Self-reported model confidence no longer exists and no gate
        reads it; a single/disagreeing read can never green. */
-    const detCertain = c => !!c.det && greenGate126(c.det).allowed;
+    const _noIdentityConflict264 = !pickers.length && !unknowns.length
+      && classified.every(c => c.type === 'agency' || c.type === 'not');
+    const detCertain = c => !!c.det && (greenGate126(c.det).allowed
+      || (_noIdentityConflict264 && exactKnown264(c)));
     const certainGreen = greenDets.some(detCertain);
     const uncertainGreen = greenDets.filter(c => !detCertain(c));
     const conflictNots = nots.filter(c => !groupGood.includes(c) && !kosharotGood.includes(c) && !sourceGood.includes(c));
@@ -15867,6 +15994,7 @@ function scanDecision(matches, symbolHits) {
     const letterOnlyGreen = () => true;
     const cropProof = c => {
       const d = c.det || {};
+      if (_noIdentityConflict264 && exactKnown264(c)) return true;
       if (d._cropProof) return true;
       /* v127: exact trusted OU/Star-K/Kof-K with a valid bbox crop is
          its own proof (user compares the tight crop beside the file
@@ -15940,7 +16068,8 @@ function scanDecision(matches, symbolHits) {
       /* v127 secondary categories: only a specific contradiction
          blocks the primary green; limitation/additional seals are
          disclosed also-on-package. */
-      const primaryDet = (greenDets.find(detCertain) || {}).det || null;
+      const primaryDet = ((greenDets.find(c => c.type === 'agency' && detCertain(c))
+        || greenDets.find(detCertain)) || {}).det || null;
       const sec = secondaryCategory127(primaryDet);
       if (sec.category === 'contradiction') {
         let cands = dedupeCands([...agencies, ...groupGood, ...kosharotGood, ...sourceGood,
@@ -15963,6 +16092,10 @@ function scanDecision(matches, symbolHits) {
         const n = c.cands[0].entry
           || NOT_ON_LIST.find(x => x.symbol === c.cands[0].symbol);
         if (!n) return 'identified';
+        /* v264: import-only listing is not a recommendation (Beit
+           Yosef on Lewis Pasco disclosed Check, never Recommended). */
+        if (/import/.test(String(n.kosharotScope || '')))
+          return 'identified, status unknown — ask a rabbi';
         if (generallyRecommended(n) || kosharotApplies(n) || sourceApprovedGeneral(n))
           return 'identified, recommended';
         if (n.groupVerdict === 'not-recommended') return 'identified, not recommended';
@@ -15996,7 +16129,10 @@ function scanDecision(matches, symbolHits) {
           + esc(limitNote) + '</p></article>'
         : '';
       return { unsure: false, classified, agencies, nots, pickers, unknowns,
-               cands: dedupeCands([...agencies, ...groupGood.filter(c => nots.includes(c)), ...kosharotGood.filter(c => nots.includes(c)), ...sourceGood.filter(c => nots.includes(c))]),
+               /* v264: beside a certain agency green, import/listing
+                  nots are disclosed Check seals, not headline greens. */
+               cands: agencies.length ? dedupeCands(agencies)
+                 : dedupeCands([...groupGood.filter(c => nots.includes(c)), ...kosharotGood.filter(c => nots.includes(c)), ...sourceGood.filter(c => nots.includes(c))]),
                alsoOnPackageNote, secondary: sec,
                badSymbolNote: nots.some(c => !groupGood.includes(c) && !kosharotGood.includes(c) && !sourceGood.includes(c)) };
     }
@@ -17171,9 +17307,11 @@ function oneOfHtml({ r, c }, tile) {
    is one seal, one chip, one tile group. */
 function sealIdentityKey263(c) {
   if (!c) return '';
+  const bk = typeof classifiedBody264 === 'function' ? classifiedBody264(c) : '';
+  if (bk) return bk;
   const k = typeof canonicalSymbolKey === 'function'
     ? canonicalSymbolKey(c.det || {}) : '';
-  if (k) return k;
+  if (k && !k.startsWith('name:')) return k;
   if ((c.type === 'agency' || c.type === 'not')
       && c.cands && c.cands.length === 1)
     return 'body:' + pickerBodyKey(c.cands[0]);
@@ -17225,6 +17363,34 @@ function perSealPickerSets260(classified, decisionCands) {
     const other = richer === c ? cls[at] : c;
     cls[at] = { ...richer,
       cands: dedupeCands([...(richer.cands || []), ...(other.cands || [])]) };
+  }
+  /* v264: merge picker/unknown variant sets into the identified seal
+     they duplicate (same box, or no-box generic collision whose
+     candidates include that body); cap distinct picker seals at 6,
+     identified first — a 3-seal label can never show 9 chips. */
+  const _box264 = d => Array.isArray(d && d.bbox) && d.bbox.length === 4 ? d.bbox : null;
+  const _sameBox264 = (a, b) => {
+    const A = _box264(a), B = _box264(b);
+    if (!A || !B) return false;
+    const cy = v => (v[0] + v[2]) / 2, cx = v => (v[1] + v[3]) / 2;
+    return Math.abs(cy(A) - cy(B)) <= 60 && Math.abs(cx(A) - cx(B)) <= 60;
+  };
+  for (let i = cls.length - 1; i >= 0; i--) {
+    const c = cls[i];
+    if (classifiedBody264(c)) continue;
+    const hostIdx = cls.findIndex((y, j) => j !== i && classifiedBody264(y)
+      && (_sameBox264(c.det, y.det)
+        || (!_box264(c.det) && (c.cands || []).some(x =>
+          'body:' + String(x.name || x.symbol || '').trim().toLowerCase()
+            === classifiedBody264(y)
+          || canonicalSymbolKey({ name: x.name || x.symbol || '' })
+            === classifiedBody264(y)))));
+    if (hostIdx >= 0) cls.splice(i, 1);
+  }
+  if (cls.length > 6) {
+    const rank = c => (classifiedBody264(c) ? 0 : c.type === 'picker' ? 1 : 2);
+    const kept = [...cls].sort((a, b) => rank(a) - rank(b)).slice(0, 6);
+    cls.splice(0, cls.length, ...cls.filter(c => kept.includes(c)));
   }
   if (cls.length < 2) return null;
   const sets = cls.map((c, i) => {
@@ -18040,7 +18206,8 @@ function verdictCard(matches, symbolHits, decision) {
      unknown seal beside a green must not hide under More details. */
   const _otherParts = [];
   for (const n of secondaryNot) {
-    if (generallyRecommended(n) || kosharotApplies(n) || sourceApprovedGeneral(n)) {
+    if ((generallyRecommended(n) || kosharotApplies(n) || sourceApprovedGeneral(n))
+        && !/import/.test(String(n.kosharotScope || ''))) {
       if (agencyNames.length)
         _otherParts.push(n.symbol + ' (also '
           + (sourceApprovedGeneral(n) ? sourceApprovalPhrases(n).join(' · ')
@@ -18095,7 +18262,8 @@ function verdictCard(matches, symbolHits, decision) {
      no list/record jargon. The technical version rides in How. */
   const _otherPlainParts = [];
   for (const n of secondaryNot) {
-    if (generallyRecommended(n) || kosharotApplies(n)) {
+    if ((generallyRecommended(n) || kosharotApplies(n))
+        && !/import/.test(String(n.kosharotScope || ''))) {
       if (agencyNames.length) _otherPlainParts.push(n.symbol + ' (also recommended)');
       continue;
     }
