@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = 260;
+const APP_VERSION = 261;
 const $ = s => document.querySelector(s);
 /* Bidi controls in vision/shared/stored text can visually reorder a
    verdict (RTL audit Dec 19): strip at every display sink. */
@@ -2530,7 +2530,9 @@ function sourceBadgesHtml(e, isCrc, opts) {
     b.push(u ? `<a class="badge ${srcBadge}" href="${esc(u)}" target="_blank" rel="noopener noreferrer" title="${esc(x.scope || '')}">${srcMark}${esc(x.label)}</a>`
              : `<span class="badge ${srcBadge}" title="${esc(x.scope || '')}">${srcMark}${esc(x.label)}</span>`);
   }
-  if (chiefApproved(e)) b.push(`<span class="badge ${srcBadge}">${srcMark}${CHIEF_LABEL}</span>`);
+  /* v261: import recognition is a listing, not a recommendation —
+     neutral import pill, never a green check. */
+  if (chiefApproved(e)) b.push(`<span class="badge import-badge">${CHIEF_LABEL}</span>`);
   if (e.akoMember === true) b.push('<span class="badge unknown" title="AKO membership is not an approval or recommendation">AKO member (membership only — not an approval)</span>');
   const impUrl = safeUrl(e.chiefRabbinateImportSource || 'https://www.chamber.org.il/media/157504/list.pdf');
   const note = chiefApproved(e) ? `<p class="meta">${esc(capitalizeFirst(sourceApprovalNote(e)))}. Absence from any approval list does not mean a symbol is unacceptable — most lists are partial.${impUrl ? ` <a href="${esc(impUrl)}" target="_blank" rel="noopener noreferrer">Import list source</a>` : ''}</p>`
@@ -2541,7 +2543,7 @@ function sourceBadgesHtml(e, isCrc, opts) {
   const zk = e.zeKasherNote ? `<p class="meta">${esc(e.zeKasherNote)}${zkUrl ? ` <a href="${esc(zkUrl)}" target="_blank" rel="noopener noreferrer">ZeKasher source</a>` : ''}</p>` : '';
   const akoNote = e.akoMember === true ? '<p class="meta">Member of AKO (Association of Kashrus Organizations). AKO membership is not an endorsement of any particular hashgacha, and non-membership does not mean an agency is not recommended. <a href="https://www.akokosher.org/members" target="_blank" rel="noopener noreferrer">AKO members list</a> (checked Dec 30, 2026)</p>' : '';
   if (!b.length && !ti && !zk && !akoNote) return '';
-  return `${b.length ? `<div class="verdict-badges">${b.join('')}</div>` : ''}${note}${akoNote}${ti}${zk}`;
+  return `${b.length ? `<div class="verdict-badges badge-row261">${b.join('')}</div>` : ''}${note}${akoNote}${ti}${zk}`;
 }
 
 /* Verdict-first result (Sholom Dec 17, OU fruit-bar screenshot): the
@@ -2782,11 +2784,23 @@ function agencyProfileHtml(e) {
    sources where researched. Context only; never changes verdict.
    Internal group notes are never rendered raw. */
 function resultAgencyDetailsHtml(entries) {
-  const seen = new Set(); const blocks = [];
+  /* v261: About-this-certification renders ONCE per agency. The same
+     agency can arrive twice under different shapes (cRc agency object
+     by name, not-on-cRc entry by symbol+agency, merged-glyph bodies),
+     so dedupe on every identity key, not one composite string. */
+  const seen = new Set(); const seenObj = new Set(); const blocks = [];
+  const norm261 = v => String(v || '').trim().toLowerCase().replace(/\s+/g, ' ');
+  const generic261 = v => !v || v.length < 4
+    || /^(not identified|unknown|plain k|generic|kosher|k)$/.test(v);
   for (const e of (entries || [])) {
-    if (!e) continue;
-    const key = (e.name || e.symbol || '') + '|' + (e.agency || '');
-    if (seen.has(key)) continue; seen.add(key);
+    if (!e || seenObj.has(e)) continue;
+    const keys = [norm261(e.agency), norm261(e.name),
+      norm261(e.name || e.symbol) + '|' + norm261(e.agency)]
+      .filter(k => k && !generic261(k.split('|')[0]));
+    const symKey = norm261(e.symbol);
+    if (symKey && !generic261(symKey) && e.agency) keys.push('sym:' + symKey);
+    if (keys.some(k => seen.has(k))) continue;
+    keys.forEach(k => seen.add(k)); seenObj.add(e);
     const isCrc = AGENCIES.includes(e);
     const title = e.name || e.symbol || 'Certification';
     const who = e.agency || e.name || '';
@@ -3036,7 +3050,9 @@ function notOnCrcCard(n, opts) {
   const srcGeneral = sourceApprovedGeneral(n);
   const srcLabels = sourceApprovalLabels(n);
   const srcConflict = (n.groupVerdict === 'not-recommended' || n.groupVerdict === 'conflicting') && srcLabels.length > 0;
-  const badgeLabel = srcGeneral ? '✓ Recommended — ' + sourceApprovalPhrases(n).join(' · ')
+  const importOnly261 = srcGeneral && !sourceApprovalsOf(n).length;
+  const badgeLabel = importOnly261 ? 'Listed for import — Check needed'
+    : srcGeneral ? '✓ Recommended — ' + sourceApprovalPhrases(n).join(' · ')
     : kosharotGeneral && n.groupVerdict === 'unknown' ? '✓ Recommended by Kosharot'
     : kosharot && n.groupVerdict === 'unknown' ? 'Kosharot: ' + kosharotScopeLabel(n)
     : String((n.groupVerdict === 'recommended' && typeof n.goodLabel === 'string' && n.goodLabel)
@@ -3087,8 +3103,8 @@ function notOnCrcCard(n, opts) {
   const kosharotNote = kosharotPublicNote(n);
   return `<article class="card not-on-crc-card verdict-${cardVerdict} agency-info"${opts && opts.passoverLine && (kosharot || n.groupVerdict === 'recommended') ? ' data-passover-eligible="1"' : ''}>
     <div class="result-head">${agencyLogoHtml(entrySealImg(n), n.symbol)}<div>
-    <h3>${bdi(n.symbol)} <span class="badge not-on-crc-badge">NOT on cRc list</span>
-    <span class="badge ${srcGeneral ? 'recommended' : kosharotGeneral && n.groupVerdict === 'unknown' ? 'kosharot-badge' : specificScope || (kosharot && n.groupVerdict === 'unknown') ? 'conflicting' : n.groupVerdict === 'recommended' ? 'recommended' : n.groupVerdict === 'conflicting' ? 'conflicting' : n.groupVerdict === 'unknown' ? 'unknown' : 'not-recommended'}">${esc(badgeLabel)}</span></h3></div></div>
+    <h3>${bdi(n.symbol)} <span class="badge-row261"><span class="badge not-on-crc-badge">NOT on cRc list</span>
+    <span class="badge ${importOnly261 ? 'import-badge' : srcGeneral ? 'recommended' : kosharotGeneral && n.groupVerdict === 'unknown' ? 'kosharot-badge' : specificScope || (kosharot && n.groupVerdict === 'unknown') ? 'conflicting' : n.groupVerdict === 'recommended' ? 'recommended' : n.groupVerdict === 'conflicting' ? 'conflicting' : n.groupVerdict === 'unknown' ? 'unknown' : 'not-recommended'}">${esc(badgeLabel)}</span></span></h3></div></div>
     ${alertBanner}
     ${variantStripHtml(n)}
     <p class="meta"><strong>Symbol:</strong> ${bdi(n.symbolDescription || '')}</p>
@@ -4341,9 +4357,19 @@ function dedupeSymbols(syms) {
             || String(x.letters).replace(/[^A-Z]/gi, '').toUpperCase()
                === String(x.name || '').replace(/[^A-Z]/gi, '').toUpperCase())) continue;
     // Hebrew designation-only badge (חלב ישראל / כשר חלבי alone).
+    // v261: a shield reading only כשר פרווה in hebrewRaw with the
+    // agency wording (רבנות מעלה אדומים) in printedAgencyText was
+    // silently dropped here — designation banner + distinctive agency
+    // wording is a real seal. Drop only when NOTHING distinctive
+    // remains after removing designation words from all wording.
     if (/^(חלב ישראל|כשר חלבי|חלבי|פרווה|כשר פרווה|כשר לפסח)$/.test(stripNikud(String(x.hebrewRaw || '')).trim())
-        && !String(x.letters || '').trim()
-        && !/rabbi|weissmand|badatz|בית יוסף|חתם|אלמשעלי|העדה/i.test(String(x.printedAgencyText || ''))) continue;
+        && !String(x.letters || '').trim()) {
+      const rest261 = stripNikud([x.hebrewRaw, x.printedAgencyText,
+        x.sealHebrewText, x.sealPrintedText].filter(Boolean).join(' '))
+        .replace(/חלב ישראל|כשר לפסח|כשר חלבי|כשר פרווה|למהדרין|מהדרין|חלבי|פרווה|בשרי|כשר|kosher|pareve|parve|dairy|meat|mehadrin|passover|pesach/gi, '')
+        .replace(/[^\u0590-\u05FFa-zA-Z]/g, '');
+      if (rest261.length < 3) continue;
+    }
     if (hasPassoverP(x) && /^ou$/i.test(String(x.name || '').trim())) { x.name = 'OU-P'; x.adjacentText = x.adjacentText || 'P'; x.kashrusModifier = 'P'; }
     if (namedHebrew && isGenericBadatzFragment(x)) continue;
     const key = canonicalSymbolKey(x);
@@ -4864,6 +4890,23 @@ function enumerateWanted259(isWine, hebrewCount, effectiveCount, countDisagree, 
 function round2Reserve260(isWine, hebrewCount, effectiveCount, countDisagree) {
   return enumerateWanted259(isWine, hebrewCount, effectiveCount,
     countDisagree, Math.max(1, effectiveCount)) ? 9000 : 1500;
+}
+/* v261 (only 2 seals shown, third Hebrew shield dropped beside a
+   certain primary): enumeration also runs when the label carries
+   Hebrew certification wording or even ONE Hebrew seal beside any
+   other seal — a certain primary must not end the cluster count.
+   Enumerated seals still enter as 'single': disclosed, never
+   upgrading a verdict. Pure + unit-tested. */
+function labelHebrewCert261(text) {
+  return /רבנות|מועצה דתית|בד[״"]?ץ|בהשגחת|השגחת|ועד הכשרות|כשרות/.test(String(text || ''));
+}
+function enumerateWanted261(isWine, hebrewCount, effectiveCount,
+    countDisagree, symbolCount, labelHebrewCert) {
+  if (!(symbolCount > 0) || effectiveCount >= 8) return false;
+  return !!(enumerateWanted259(isWine, hebrewCount, effectiveCount,
+      countDisagree, symbolCount)
+    || hebrewCount >= 1
+    || (labelHebrewCert && effectiveCount >= 1));
 }
 
 /* v257 reader-miss second read (pure, unit-tested): one extra
@@ -5966,7 +6009,8 @@ async function visionScanBmp(file, bmp, seq, opts) {
     const _cluster260 = /wine|grape|mevushal|מבושל/i.test(
         [data.product, data.productType, data.labelText].filter(Boolean).join(' '))
       || dedupeSymbols(data.symbols || []).length >= 2
-      || dedupeSymbols(data.symbols || []).filter(x => hebrewDominantSym(x)).length >= 2
+      || dedupeSymbols(data.symbols || []).filter(x => hebrewDominantSym(x)).length >= 1
+      || labelHebrewCert261(data.labelText)
       || Number(data.sealCount) > dedupeSymbols(data.symbols || []).length;
     const _reserve260 = _cluster260 ? 9000 : 1500;
     if (!trustedPrimary && !window._readerIncomplete
@@ -6008,6 +6052,15 @@ async function visionScanBmp(file, bmp, seq, opts) {
         for (const d of okExtras) for (const ns of d.symbols || []) {
           const k = canonicalSymbolKey(ns);
           if (k && !data.symbols.some(x => canonicalSymbolKey(x) === k)) {
+            ns._agreement = 'single'; data.symbols.push(ns);
+          } else if (!k && String(ns.hebrewRaw || '').length >= 4
+              && !isGenericBadatzFragment(ns)
+              && !data.symbols.some(x =>
+                String(x.hebrewRaw || '') === String(ns.hebrewRaw || '')
+                || bboxIoU(x.bbox, ns.bbox) >= 0.25)) {
+            /* v261: unkeyed Hebrew shield seen only by an extra read
+               enters disclosed as 'single', never dropped silently
+               and never upgrading a verdict. */
             ns._agreement = 'single'; data.symbols.push(ns);
           }
         }
@@ -6171,8 +6224,10 @@ async function visionScanBmp(file, bmp, seq, opts) {
       || /[A-Za-z]{3,}/.test(String(certainPrimary.printedAgencyText || '')));
   const targeted = primaryDone ? []
     : data.symbols.filter(needsTargeted).slice(0, 3);
-  const wantEnumerate = enumerateWanted259(isWine, hebrewCount,
-    effectiveCount, countDisagree, data.symbols.length);
+  const wantEnumerate = enumerateWanted261(isWine, hebrewCount,
+    effectiveCount, countDisagree, data.symbols.length,
+    labelHebrewCert261([data.labelText, data.product, data.productType]
+      .filter(Boolean).join(' ')));
   if ((targeted.length || wantEnumerate) && remaining() > 1500) {
     scanStage('Reading the photo — zooming in on the symbol to confirm…');
     /* Template evidence first (v179 wsC, on-device, $0): picker-bound
@@ -6238,8 +6293,12 @@ async function visionScanBmp(file, bmp, seq, opts) {
         }
         for (const ns of returned) {
           const k = canonicalSymbolKey(ns);
-          if (k && !isGenericBadatzFragment(ns)
-              && !data.symbols.some(x => canonicalSymbolKey(x) === k)) {
+          if ((!k && String(ns.hebrewRaw || '').length >= 4
+                && !data.symbols.some(x =>
+                  String(x.hebrewRaw || '') === String(ns.hebrewRaw || '')
+                  || bboxIoU(x.bbox, ns.bbox) >= 0.25)
+              || (k && !data.symbols.some(x => canonicalSymbolKey(x) === k)))
+              && !isGenericBadatzFragment(ns)) {
             const nb = relocateBbox(ns.bbox, rect.x0 * bmp.width,
               rect.y0 * bmp.height, (rect.x1 - rect.x0) * bmp.width,
               (rect.y1 - rect.y0) * bmp.height, bmp.width, bmp.height);
@@ -6320,8 +6379,14 @@ async function visionScanBmp(file, bmp, seq, opts) {
            deepest search. New seals stay 'single'/disclosed. */
         const unresolved260 = reportedSealCount > data.symbols.length
           || data.symbols.some(x => !canonicalSymbolKey(x));
-        if (data.symbols.length === before260 && unresolved260
-            && topFrac > 0 && remaining() > 4000)
+        /* v261: also sweep full-frame when the strip added a seal but
+           the reader still counted more than we hold — the missed
+           shield may sit above the strip. Same 30s budget; new seals
+           stay 'single'/disclosed, never a verdict upgrade. */
+        if (unresolved260 && topFrac > 0
+            && ((data.symbols.length === before260 && remaining() > 2500)
+              || (reportedSealCount > data.symbols.length
+                && remaining() > 4000)))
           await enumSweep260(0);
       })().catch(e => {
         if (e && e.message === 'stale-scan') throw e;
@@ -16747,7 +16812,7 @@ function orderPickerCands(cands) {
    saved-result sanitizing); the stage scrolls to pan when zoomed.
    Multi-seal: Seal 1..N chips switch the loupe between crops —
    captions stay generic, no agency name/verdict leaks pre-tap. */
-function pickerLoupeHtml() {
+function pickerLoupeHtml(sealCount261) {
   const norm = c => typeof c === 'string' ? { src: c } : c;
   const crops = ((window._symbolCrops && window._symbolCrops.length)
     ? window._symbolCrops : (window._pickerCrop ? [window._pickerCrop] : []))
@@ -16756,7 +16821,17 @@ function pickerLoupeHtml() {
   const fullSrc = window._photoUrl || (preview && preview.src ? preview.src : '');
   const srcs = crops.length ? crops
     : (safeUrl(fullSrc) ? [{ src: fullSrc, approx: true }] : []);
-  if (!srcs.length) return '';
+  /* v261 split picker: ONE Seal chips row, in the stationary column.
+     Chip count follows the per-seal tile sets even when fewer crops
+     were captured, so switching tiles never loses its control. */
+  const chipCount261 = Math.max(srcs.length, Number(sealCount261) || 0);
+  const chips261 = chipCount261 > 1
+    ? `<div class="picker-seal-chips" role="group" aria-label="Seals on your package">${Array.from({ length: chipCount261 }, (_, i) =>
+        `<button class="chip picker-seal-chip${i === 0 ? ' chip-on' : ''}" type="button" aria-pressed="${i === 0 ? 'true' : 'false'}" onclick="pickerSealChip(this,${i})">Seal ${i + 1}</button>`).join('')}</div>`
+    : '';
+  if (!srcs.length) return chips261
+    ? `<figure class="picker-loupe picker-loupe-noimg"><figcaption>Your symbol · check each seal with the Seal buttons</figcaption>${chips261}</figure>`
+    : '';
   /* v246 (Dec 24 video): an approx/whole-photo loupe at 100% showed
      the whole package tiny with the seal invisible — the user had to
      tap + three times to 360%. Approx sources now START zoomed to
@@ -16766,10 +16841,7 @@ function pickerLoupeHtml() {
   const approx0 = !!srcs[0].approx;
   const imgs = srcs.map((c, i) =>
     `<img class="picker-loupe-img${i === 0 ? '' : ' loupe-hidden'}" data-seal-chip="${i}" src="${esc(safeUrl(c.src))}" alt="Your symbol${srcs.length > 1 ? ' — seal ' + (i + 1) + ' of ' + srcs.length : ''}, cropped from your photo" loading="eager" decoding="async" onload="pickerLoupeCenter(this)">`).join('');
-  const chips = srcs.length > 1
-    ? `<div class="picker-seal-chips" role="group" aria-label="Seals cropped from your photo">${srcs.map((c, i) =>
-        `<button class="chip picker-seal-chip${i === 0 ? ' chip-on' : ''}" type="button" aria-pressed="${i === 0 ? 'true' : 'false'}" onclick="pickerSealChip(this,${i})">Seal ${i + 1}</button>`).join('')}</div>`
-    : '';
+  const chips = chips261;
   return `<figure class="picker-loupe${approx0 ? ' loupe-z1' : ''}" data-loupe-level="${approx0 ? 1 : 0}"><figcaption>Your symbol${approx0 ? ' — zoomed in, drag to pan' : ''} · compare shape and letters exactly${srcs.length > 1 ? ' · check each crop with the Seal buttons' : ''}</figcaption>`
     + `<div class="picker-loupe-stage">${imgs}${magnifyBtnHtml()}</div>${chips}`
     + `<div class="picker-loupe-bar"><button class="chip picker-loupe-zoom" type="button" aria-label="Zoom your symbol out" onclick="pickerLoupe(this,'out')">−</button>`
@@ -17238,7 +17310,7 @@ function pickerHtml(cands, opts) {
     ? ' If a symbol is close but not exact, tap “more versions” under it to see other versions of that same symbol.'
     : '';
   const _head = _perSeal
-    ? '<h3>Which symbol matches each seal?</h3><p class="plain-verdict">Use the Seal buttons to check each seal on your package — the symbols below change for each seal. Tap the one that matches that seal exactly, one for each seal you can see, then tap Submit. Do not tap lookalikes you are choosing between; if you cannot tell which one it is, tap “Can’t tell — unclear” below.' + _variantHint + '</p>'
+    ? '<h3>Which symbol matches each seal?</h3><p class="plain-verdict">Use the Seal buttons to check each seal on your package — the symbols beside your close-up change for each seal. Tap the one that matches that seal exactly, one for each seal you can see, then tap Submit. Do not tap lookalikes you are choosing between; if you cannot tell which one it is, tap “Can’t tell — unclear” below.' + _variantHint + '</p>'
     : _few.length
     ? '<h3>It’s probably one of these</h3><p class="plain-verdict">Here is the information for ' + ['both', 'all three', 'all four'][_few.length - 2] + '. Compare the pictures with your symbol.' + (cands.length ? ' If you can see which one matches yours exactly, tap its picture, then tap Submit.' : '') + _variantHint + '</p>'
     : _bodyCount === 1
@@ -17293,11 +17365,9 @@ function pickerHtml(cands, opts) {
   const _closestBodies = _bodies.filter(b => b.closest);
   const _otherBodies = _bodies.filter(b => !b.closest);
   const _others = _few.length ? _bodies.filter(b => !_fewTiles.includes(b)) : [];
-  const _sealSwitcher = _perSeal
-    ? `<div class="picker-seal-chips picker-seal-switcher" role="group" aria-label="Seals on your package">${_perSeal.map((s, i) =>
-        `<button class="chip picker-seal-chip${i === 0 ? ' chip-on' : ''}" type="button" aria-pressed="${i === 0 ? 'true' : 'false'}" onclick="pickerSealChip(this,${i})">Seal ${i + 1}</button>`).join('')}</div>`
-    : '';
-  const _grid = _perSeal ? _sealSwitcher + _perSeal.map((s, i) => {
+  /* v261: no second switcher — the single Seal chips row lives in
+     the stationary column (pickerLoupeHtml) and switches crop+tiles. */
+  const _grid = _perSeal ? _perSeal.map((s, i) => {
       const bodies = _bodies.filter(b => b.seal === i);
       return `<div class="picker-seal-group picker-seal-group-${i}" data-seal-chip="${i}"${i ? ' hidden' : ''}>`
         + `<p class="picker-group-label">Symbols for Seal ${i + 1} — tap the one that matches Seal ${i + 1} exactly</p>`
@@ -17337,14 +17407,23 @@ function pickerHtml(cands, opts) {
      (wsC) still precedes both. */
   const _noneBtn = '<button class="picker-tile picker-none" type="button" onclick="pickerNone(this)"><span class="picker-glyph" aria-hidden="true">✕</span><span>None of these match</span></button>';
   const _unclearBtn = "<button class=\"picker-tile picker-none\" type=\"button\" onclick=\"pickerUnclear(this)\"><span class=\"picker-glyph\" aria-hidden=\"true\">?</span><span>Can't tell — unclear</span></button>";
-  const _topEscapes = cands.length >= 6
-    ? `<div class="picker-escapes picker-escapes-top">${_noneBtn}${_unclearBtn}</div>`
-    : '';
-  return `<article class="card picker-card${_hiddenNoImage ? ' picker-has-hidden-alts' : ''}">${_head}${pickerLoupeHtml()}<p class="picker-msg" role="status" aria-live="polite"></p>${_hiddenNote}${_topEscapes}${_grid}${_confirmPanel}
-    ${cands.length ? '<button class="picker-submit" type="button" disabled onclick="submitPicker(this)">Select symbol(s) above</button>' : ''}
+  /* v261 split-screen picker (Sholom design): stationary close-up
+     column (~40%: crop, single Seal chips row, escapes, Submit) and
+     a SEPARATE scrolling candidate window (~60%). Scrolling the
+     candidates moves only that window (overscroll contained); the
+     page scroll moves the whole picker. Rest of the card sits
+     stationary below the split. Symbol-only, no names pre-tap. */
+  return `<article class="card picker-card picker-split-card${_hiddenNoImage ? ' picker-has-hidden-alts' : ''}">${_head}
+    <div class="picker-split">
+      <div class="picker-stationary">${pickerLoupeHtml(_perSeal ? _perSeal.length : 0)}<p class="picker-msg" role="status" aria-live="polite"></p>
+        <div class="picker-escapes picker-escapes-stationary">${_noneBtn}${_unclearBtn}</div>
+        ${cands.length ? '<button class="picker-submit" type="button" disabled onclick="submitPicker(this)">Select symbol(s)</button>' : ''}
+      </div>
+      <div class="picker-scroll" tabindex="0" role="region" aria-label="Symbol choices — scroll this window to see more symbols">${_hiddenNote}${_grid}</div>
+    </div>${_confirmPanel}
     ${passoverGenericLineHtml()}
     <p class="hint picker-escape-hint">If none of these matches exactly, do not pick the closest one.</p>
-    <div class="picker-escapes">${_noneBtn}${_unclearBtn}
+    <div class="picker-escapes">
     <button class="picker-tile picker-none" type="button" onclick="checkOtherSides(this)"><span class="picker-glyph" aria-hidden="true">◎</span><span>Closer photo / other sides</span></button></div>
     ${tapRetryCtaHtml()}
     <p class="hint" style="margin-top:14px"><button class="chip" type="button" aria-pressed="false" onclick="var c=this.closest('.scan-response');var on=this.getAttribute('aria-pressed')!=='true';this.setAttribute('aria-pressed',on?'true':'false');(c||document).querySelectorAll('.uploaded-symbol-img,.picker-tile img,.picker-loupe-img').forEach(function(z){z.style.filter=on?'invert(1) contrast(1.8)':''})">Invert (white-on-dark seals)</button> <button class="chip" type="button" aria-pressed="false" onclick="toggleSharpenView(this)">Sharpen view</button></p></article>`;
@@ -17578,31 +17657,39 @@ function pickerOutcome(c, resolved) {
       entry: a };
   }
   const n = resolved;
-  const rec = generallyRecommended(n);
-  const kosharot = !rec && kosharotApplies(n);
-  /* An approval by another named list counts here as it does for a scanned seal. */
+  /* v261 (Beit Yosef false Recommended): in the per-seal outcome, an
+     import/source LISTING alone never makes a Recommended head.
+     Only cRc (agency branch above), Kosharot-general (blanket list),
+     or a general groupVerdict ruling recommends. Limited Kosharot
+     scopes (incl. Pesach-beef/import) and Chief-Rabbinate import
+     recognition are disclosed under Check needed. */
+  const rec = n.groupVerdict === 'recommended'
+    && typeof n.goodLabel === 'string'
+    && /\((general|wine)\)/i.test(n.goodLabel);
+  const kosharot = !rec && kosharotTier(n)
+    && n.kosharotScope === 'blanket' && kosharotApplies(n);
   const listed = !rec && !kosharot && sourceApprovedGeneral(n);
-  const kosharotMehadrinOnly = !rec && !kosharot && !listed && kosharotTier(n);
+  const kosharotLimitedOnly = !rec && !kosharot && kosharotTier(n);
   const specific = !rec && n.groupVerdict === 'recommended';
   const notRec = n.groupVerdict === 'not-recommended';
   const conflicting = n.groupVerdict === 'conflicting';
-  return { tier: (rec || kosharot || listed) ? 'recommended' : notRec ? 'not' : conflicting ? 'conflicting' : 'check',
+  return { tier: (rec || kosharot) ? 'recommended' : notRec ? 'not' : conflicting ? 'conflicting' : 'check',
     head: (rec || kosharot) ? '✅ Recommended — ' + n.symbol
-      : listed ? '✅ Recommended — ' + sourceApprovalPhrases(n).join(' · ') + ' (' + n.symbol + ')'
       : notRec ? '❌ Not recommended — ' + n.symbol
       : conflicting ? '⚠️ Conflicting rulings — ' + n.symbol
       : '⚠️ Check needed — ' + n.symbol,
-    plain: (rec || kosharot || listed) ? plainVerdictText('picker-selected-recommended')
+    plain: (rec || kosharot) ? plainVerdictText('picker-selected-recommended')
       : notRec ? plainVerdictText('picker-selected-not')
       : conflicting ? plainVerdictText('picker-selected-conflicting')
       : plainVerdictText('picker-selected-check'),
     why: rec ? (meatWineNote(n) || 'recommended generally on record, though NOT on the cRc acceptable list.')
       : kosharot ? kosharotAppliedNote(n)
-      : listed ? 'Recommended because it is ' + sourceApprovalNote(n) + '. Not a cRc listing — the named source is the approval relied on. Absence from other lists does not mean unacceptable.'
-      : kosharotMehadrinOnly ? 'Kosharot recommends this at a limited level/scope only (' + kosharotScopeLabel(n) + '). ' + kosharotPublicNote(n) + ' That scope was not confirmed on this package — check the level/product and ask a rabbi before relying on it.'
-      : specific ? 'this symbol was approved only for a specific product/context — that is not a general approval for this product. Ask a rabbi before relying on it.'
       : notRec ? 'this symbol is not recommended on record and is not on the cRc acceptable list. Ask a rabbi about the specific product before relying on it.'
       : conflicting ? 'conflicting rulings are on record for this symbol and it is not on the cRc acceptable list. Ask a rabbi about the specific product before relying on it.'
+      : kosharotLimitedOnly ? 'Kosharot recommends this at a limited level/scope only (' + kosharotScopeLabel(n) + '). ' + kosharotPublicNote(n) + ' That is not a general recommendation for this product — check the level/product and ask a rabbi before relying on it.'
+        + (listed ? ' It is also ' + sourceApprovalNote(n) + ' — a listing, not a general recommendation.' : '')
+      : listed ? 'this symbol is ' + sourceApprovalNote(n) + '. That listing alone is not a general recommendation and it is not on the cRc acceptable list — ask a rabbi before relying on it.'
+      : specific ? 'this symbol was approved only for a specific product/context — that is not a general approval for this product. Ask a rabbi before relying on it.'
       : 'this symbol is not on the cRc acceptable list and we have no ruling on record for it. Ask a rabbi before relying on it.',
     stamp: rec || notRec || conflicting
       ? 'rulings on record (not the cRc list)'
