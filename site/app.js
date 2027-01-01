@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = 262;
+const APP_VERSION = 263;
 const $ = s => document.querySelector(s);
 /* Bidi controls in vision/shared/stored text can visually reorder a
    verdict (RTL audit Dec 19): strip at every display sink. */
@@ -3766,6 +3766,10 @@ function canonicalSymbolKey(x) {
   if (/^ok( kosher certification)?$/.test(name) || /^circled k/.test(name)) return 'ok';
   if (/almashali|אלמשעלי/.test(name + he)) return 'almashali';
   if (/beit yosef|בית יוסף/.test(name + he)) return 'beit-yosef';
+  /* v263: Manchester read as name / MK+מנשסטר / Manchester alone is
+     ONE seal (Lewis Pasco showed it as Seal 2 AND Seal 4). */
+  if (/manchester|מנשסטר|מאנשסטר/.test(name + he)) return 'manchester-beis-din';
+  if (/maale adumim|מעלה אדומים/.test(name + he)) return 'rabbanut-maale-adumim';
   if (/chatam sofer|chasam sofer|חתם סופר/.test(name + he)) return 'chatam-sofer';
   if (/eda hacharedith|העדה החרדית/.test(name + he)) return 'eda';
   if (/weissmand|nitra monsey|ווייסמאנדל|וייסמנדל|וויסמנדל/.test(name + he)) return 'weissmandl';
@@ -16907,7 +16911,7 @@ window.pickerSealChip = function (btn, i) {
   });
   const fig = scope.querySelector && scope.querySelector('.picker-loupe');
   const cap = fig && fig.querySelector('figcaption');
-  if (cap) cap.textContent = 'Your symbol — Seal ' + (i + 1);
+  if (cap) cap.textContent = 'Your symbol';
 };
 /* v260: reveal bodies past the initial picker cap (one tap). */
 window.togglePickerMore260 = function (btn) {
@@ -17162,9 +17166,66 @@ function oneOfHtml({ r, c }, tile) {
    the tiles, so they survive switching. Symbol-only rule holds:
    sets are built from classify/template/garble candidates only,
    no names or verdicts render before the tap. */
+/* v263: identity of a classified seal for per-seal dedupe — the
+   same body read twice (Manchester agency + Manchester picker)
+   is one seal, one chip, one tile group. */
+function sealIdentityKey263(c) {
+  if (!c) return '';
+  const k = typeof canonicalSymbolKey === 'function'
+    ? canonicalSymbolKey(c.det || {}) : '';
+  if (k) return k;
+  if ((c.type === 'agency' || c.type === 'not')
+      && c.cands && c.cands.length === 1)
+    return 'body:' + pickerBodyKey(c.cands[0]);
+  return '';
+}
+/* v263: a seal group with no visible tile (reader missed the
+   Hebrew wording, e.g. Ma'ale Adumim shield) must still offer
+   shape-matched symbol tiles to compare — never an empty group.
+   Printed-seal shape match only; tap identifies, verdict is the
+   body's own (Ma'ale Adumim stays Check). */
+function shapeMatchedTiles263(det) {
+  const shape = String((det && (det.shape || det.enclosingShape)) || '')
+    .toLowerCase();
+  if (!shape) return [];
+  const text = [det.description, det.marks, det.extraMarks,
+    det.hebrewRaw, det.printedAgencyText].filter(Boolean).join(' ')
+    .toLowerCase();
+  const scored = [];
+  for (const n of (typeof NOT_ON_LIST !== 'undefined' ? NOT_ON_LIST : [])) {
+    for (const p of (n.printedSeals || [])) {
+      if (String(p.shape || '').toLowerCase() !== shape) continue;
+      const cand = candNot(n);
+      if (!cand || !(safeUrl(cand.img) || recordedGlyphTile260(cand)
+          || exactGlyphTile232(cand))) continue;
+      let score = 0;
+      for (const m of (p.marks || []))
+        if (text.includes(String(m).toLowerCase())) score += 3;
+      if (p.hebrew && text && [...String(p.hebrew).split(/\s+/)]
+          .some(w => w.length >= 4 && text.includes(w))) score += 2;
+      if (cand.exactGlyphTile) score += 1;
+      scored.push({ cand, score });
+      break;
+    }
+  }
+  return dedupeCands(scored.sort((a, b) => b.score - a.score)
+    .map(x => x.cand)).slice(0, 8);
+}
 function perSealPickerSets260(classified, decisionCands) {
-  const cls = (Array.isArray(classified) ? classified : [])
+  const _clsRaw = (Array.isArray(classified) ? classified : [])
     .filter(c => c && c.det);
+  /* v263 dedupe: same identity twice = one seal (keep richer set). */
+  const cls = [];
+  for (const c of _clsRaw) {
+    const key = sealIdentityKey263(c);
+    const at = key ? cls.findIndex(x => sealIdentityKey263(x) === key) : -1;
+    if (at < 0) { cls.push(c); continue; }
+    const richer = (c.cands || []).length > (cls[at].cands || []).length
+      ? c : cls[at];
+    const other = richer === c ? cls[at] : c;
+    cls[at] = { ...richer,
+      cands: dedupeCands([...(richer.cands || []), ...(other.cands || [])]) };
+  }
   if (cls.length < 2) return null;
   const sets = cls.map((c, i) => {
     let list = [...(c.cands || [])];
@@ -17192,6 +17253,15 @@ function perSealPickerSets260(classified, decisionCands) {
   }
   const visible = s => s.cands.some(x => safeUrl(x.img)
     || exactGlyphTile232(x) || recordedGlyphTile260(x));
+  /* v263: no empty seal group — shape-matched tiles fill it. */
+  sets.forEach((s, i) => {
+    if (visible(s)) return;
+    const extra = shapeMatchedTiles263(cls[i] && cls[i].det);
+    if (extra.length) s.cands = dedupeCands([...s.cands,
+      ...extra.map(x => ({ ...x, _seal: i,
+        id: String(x.id || (x.kind + ':' + (x.name || x.symbol)))
+          + '|seal' + i }))]);
+  });
   return sets.some(visible) ? sets : null;
 }
 function pickerHtml(cands, opts) {
@@ -17621,8 +17691,8 @@ window.pickSymbol = function (i, btn) {
     if (panel) panel.hidden = true;
   }
   updatePickerExpanderForTile(btn);
-  pickerMsg(btn, n > 1 ? n + ' symbols selected — submit only if every one of them is on your package. If they are lookalikes for one seal, un-tap all but the exact match, or use “Can’t tell — unclear”.'
-    : n ? '1 symbol selected — tap Submit if it matches yours exactly.' : '');
+  pickerMsg(btn, n > 1 ? n + ' selected — Submit only if all are on your package.'
+    : n ? '1 selected — Submit if exact.' : '');
 };
 function resolvePickerCandidate(c) {
   const exactNot = () => {

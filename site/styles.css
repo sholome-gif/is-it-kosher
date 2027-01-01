@@ -1718,3 +1718,24 @@ h3 .badge-row261{margin-top:6px}
   .picker-seal-chips{grid-template-columns:repeat(auto-fit,minmax(36px,1fr))}
   .picker-seal-chip{font-size:.76rem}
 }
+
+/* v263 phone fixes (Jan 1 screenshots, large system font):
+   bottom text overlap, "Your symbo…" truncation, reset button
+   outside the box, oversized round Seal chips. */
+.picker-split{height:min(74vh,640px);min-height:420px}
+.picker-stationary{overflow:hidden;min-height:0}
+.picker-stationary .picker-loupe{box-sizing:border-box;width:100%;max-width:100%;overflow:hidden}
+.picker-stationary .picker-loupe figcaption{white-space:normal;overflow:visible;text-overflow:clip}
+.picker-stationary .picker-loupe-stage{max-height:22vh;min-height:96px}
+.picker-stationary .picker-loupe-img{max-height:21vh}
+.picker-seal-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.picker-seal-chip{min-width:0;min-height:40px;height:auto;border-radius:12px;padding:6px 4px;font-size:.88rem;line-height:1.15;white-space:nowrap}
+.picker-stationary .picker-loupe-bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:4px;width:100%;max-width:100%;box-sizing:border-box;justify-content:stretch}
+.picker-stationary .picker-loupe-bar .chip{min-width:0;width:100%;min-height:40px;padding:6px 2px;box-sizing:border-box}
+.picker-stationary .picker-msg{font-size:.85rem;line-height:1.3;max-height:5.2em;overflow-y:auto;flex:0 1 auto;min-height:0}
+.picker-escapes-stationary{flex:0 0 auto}
+.picker-stationary .picker-submit{flex:0 0 auto}
+@media(max-width:380px){
+  .picker-seal-chip{font-size:.82rem}
+  .picker-stationary .picker-loupe-stage{max-height:20vh}
+}
