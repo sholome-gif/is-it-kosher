@@ -1597,3 +1597,12 @@ body{background:linear-gradient(180deg,#f2efe3 0,var(--bg) 220px)}
   .card,.menu-item,.agency-row,.picker-tile,.symbol-tile{box-shadow:none}
   .agency-profile{background:none}
 }
+
+/* v259: About-this-certification header is one column — the
+   related-notes summary flex (space-between) split the title and
+   agency name into two columns. */
+.result-agency-details>summary{display:block}
+.result-agency-details>summary bdi{unicode-bidi:isolate}
+/* v259: recorded Hebrew exact-glyph tile (e.g. רבנות מעלה אדומים)
+   renders RTL, readable size, when no seal image can show. */
+.picker-glyph{unicode-bidi:plaintext}

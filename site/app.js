@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = 258;
+const APP_VERSION = 259;
 const $ = s => document.querySelector(s);
 /* Bidi controls in vision/shared/stored text can visually reorder a
    verdict (RTL audit Dec 19): strip at every display sink. */
@@ -2474,6 +2474,21 @@ function sourceApprovalNote(e) {
   return parts.join('; also ');
 }
 function capitalizeFirst(t) { return String(t || '').replace(/^./, c => c.toUpperCase()); }
+/* v259: international phone display. Stored numbers like
+   "44 161-740-9711" (Manchester) are country-code numbers missing
+   their '+'. Prefix '+' only when the digits cannot be a US/Canada
+   number: 11+ digits not starting with 1, or an explicit non-US/CA
+   country on the entry. US numbers (10 digits, or 1-...) untouched. */
+function formatPhoneDisplay259(phone, country) {
+  const raw = String(phone || '').trim();
+  if (!raw || raw.startsWith('+')) return raw;
+  const digits = raw.replace(/[^0-9]/g, '');
+  const intlCountry = country && !/^(usa|us|united states|canada)$/i.test(String(country).trim());
+  if ((digits.length >= 11 && !digits.startsWith('1'))
+      || (intlCountry && digits.length >= 10 && !digits.startsWith('1')))
+    return '+' + raw;
+  return raw;
+}
 function sourceBadgesHtml(e, isCrc, opts) {
   if (!e) return '';
   const b = [];
@@ -2513,7 +2528,7 @@ function sourceBadgesHtml(e, isCrc, opts) {
   const zk = e.zeKasherNote ? `<p class="meta">${esc(e.zeKasherNote)}${zkUrl ? ` <a href="${esc(zkUrl)}" target="_blank" rel="noopener noreferrer">ZeKasher source</a>` : ''}</p>` : '';
   const akoNote = e.akoMember === true ? '<p class="meta">Member of AKO (Association of Kashrus Organizations). AKO membership is not an endorsement of any particular hashgacha, and non-membership does not mean an agency is not recommended. <a href="https://www.akokosher.org/members" target="_blank" rel="noopener noreferrer">AKO members list</a> (checked Dec 30, 2026)</p>' : '';
   if (!b.length && !ti && !zk && !akoNote) return '';
-  return `${b.length ? `<p>${b.join(' ')}</p>` : ''}${note}${akoNote}${ti}${zk}`;
+  return `${b.length ? `<div class="verdict-badges">${b.join('')}</div>` : ''}${note}${akoNote}${ti}${zk}`;
 }
 
 /* Verdict-first result (Sholom Dec 17, OU fruit-bar screenshot): the
@@ -2773,7 +2788,7 @@ function resultAgencyDetailsHtml(entries) {
     blocks.push(`<details class="related-notes agency-profile result-agency-details" open><summary>About this certification — ${bdi(title)}</summary>`
       + (who && who !== title ? `<p class="meta"><strong>Who:</strong> ${bdi(who)}</p>` : '')
       + (where ? `<p class="meta"><strong>Where:</strong> ${esc(where)}</p>` : '')
-      + (e.phone ? `<p class="meta"><strong>Phone:</strong> <a href="tel:${esc(String(e.phone).replace(/[^+0-9]/g,''))}">${esc(e.phone)}</a></p>` : '')
+      + (e.phone ? `<p class="meta"><strong>Phone:</strong> <a href="tel:${esc(formatPhoneDisplay259(e.phone, e.country).replace(/[^+0-9]/g,''))}">${esc(formatPhoneDisplay259(e.phone, e.country))}</a></p>` : '')
       + `<p class="meta"><strong>Status:</strong> ${esc(status)}</p>`
       + sourceBadgesHtml(e, isCrc, { noVerdictBadges: true })
       + (seal ? `<p class="meta"><strong>Seal:</strong> ${esc(seal)}</p>` : '')
@@ -2791,7 +2806,7 @@ function agencyCardHtml(a, opts) {
     <div class="result-head">
       ${agencyLogoHtml(a.symbolImage, (a.aliases && a.aliases[0]) || a.name)}
       <div><h3>${bdi(a.name)}</h3>
-      <p class="meta">${esc([a.city, a.region, a.country].filter(Boolean).join(', '))}${a.phone ? ' · <a href="tel:' + esc(a.phone.replace(/[^+0-9]/g,'')) + '">' + esc(a.phone) + '</a>' : ''}</p>
+      <p class="meta">${esc([a.city, a.region, a.country].filter(Boolean).join(', '))}${a.phone ? ' · <a href="tel:' + esc(formatPhoneDisplay259(a.phone, a.country).replace(/[^+0-9]/g,'')) + '">' + esc(formatPhoneDisplay259(a.phone, a.country)) + '</a>' : ''}</p>
       ${a.aliases && a.aliases.length ? `<p class="meta">Also known as: ${a.aliases.slice(0, 8).map(bdi).join(', ')}</p>` : ''}</div>
     </div>
     <p>✅ <strong>On the cRc acceptable list</strong> as of ${crcCheckedLabel()}.
@@ -3889,7 +3904,17 @@ function normalizeDesignationSuffix(x) {
   // circle is in the description/marks even when outer shape is square.
   const descCircle = /\b(k|u) in(side)? (a )?circle|circle inside|circled [ku]\b/i
     .test([x.description, x.marks, x.extraMarks].filter(Boolean).join(' '));
-  if (m && (shape.includes('circle') || descCircle)) {
+  /* v259 (Polar herring): KP with BOTH letters inside the circle is
+     an unidentified KP mark, NOT circled-K/OK with a pareve suffix.
+     Only normalize KP -> OK when the P is evidenced OUTSIDE the ring
+     (adjacent/modifier P, or description saying P beside/outside). */
+  const kpOutsideP = letters !== 'KP'
+    || /^P$/i.test(String(x.adjacentText || '').trim())
+    || /^P$/i.test(String(x.kashrusModifier || '').trim())
+    || /\bp\b[^.]{0,24}\b(beside|outside|next to|suffix|adjacent)\b|\b(beside|outside|next to)\b[^.]{0,24}\bp\b/i
+      .test([x.description, x.marks, x.extraMarks].filter(Boolean).join(' '))
+    || /ok kosher/i.test(String(x.printedAgencyText || ''));
+  if (m && kpOutsideP && (shape.includes('circle') || descCircle)) {
     const suffix = m[2] === 'DP' ? 'D-P' : m[2];
     x.name = m[1] === 'U' ? 'OU' : 'OK';
     x.letters = m[1];
@@ -4771,6 +4796,10 @@ function scanStage(msg) {
      multi-Hebrew / count mismatch.
    - Tiles (62% quadrants / 3x3) are last-resort only: zero symbols
      after both round-1 reads, or an explicit deeper-search tap.
+   - v259 (Sholom Jan 1, 2027): 30s upfront for deeper research on
+     the first scan (45s user-tapped deeper, 60s deepest); a clear
+     yes still exits early, the time is spent only when unresolved
+     or when a multi-seal cluster must be fully counted.
    - v131: up to 15s normal scan (30s user-tapped deeper scan).
      A clear yes (exact trusted primary, or agreed certain primary)
      exits early; unresolved scans spend the time on majority reads
@@ -4778,8 +4807,8 @@ function scanStage(msg) {
      returning a picker at 8s. On budget/infra failure
      the result is picker/check or couldn't-check, never a verdict
      from a failed read and never an OCR verdict. */
-const SCAN_BUDGET_MS = 15000;
-const DEEP_SCAN_BUDGET_MS = 30000;
+const SCAN_BUDGET_MS = 30000;
+const DEEP_SCAN_BUDGET_MS = 45000;
 const DEEPEST_SCAN_BUDGET_MS = 60000;
 /* Majority vote across independent reads (v131): an identity seen
    in a strict majority of reads is confirmed; a tie is not.
@@ -4802,6 +4831,17 @@ function majorityVote131(keysPerRead) {
    y' = top + y*(1-top) in 0-1000 space. Pure + unit-tested. */
 function enumerateTopFrac126(isWine, hebrewCount, countDisagree) {
   return (countDisagree && !isWine && !(hebrewCount >= 2)) ? 0 : 0.45;
+}
+/* v259 (Lewis Pasco wine, Jan 1 2027): only 2 of 3 seals were shown
+   because enumeration was gated on !primaryDone — a certain primary
+   (Manchester Beis Din) ended escalation before the cluster was
+   counted. Enumerate whenever the label carries >=2 seals, a wine
+   cluster, >=2 Hebrew seals, >3 seals, or a count mismatch, even
+   beside a certain primary. Pure + unit-tested. */
+function enumerateWanted259(isWine, hebrewCount, effectiveCount, countDisagree, symbolCount) {
+  return !!(isWine || hebrewCount >= 2 || effectiveCount >= 2
+    || effectiveCount > 3 || countDisagree)
+    && effectiveCount < 8 && symbolCount > 0;
 }
 
 /* v257 reader-miss second read (pure, unit-tested): one extra
@@ -5662,7 +5702,7 @@ async function visionScanBmp(file, bmp, seq, opts) {
      It was 5s total, so a few-hundred-KB upload on weak Wi-Fi plus a
      ~2s model read aborted a scan the server would have answered
      (Dec 20 evening, twice). 10s first try, 12s on the smaller
-     retry; the 15s scan budget still bounds the whole scan, and a
+     retry; the 30s scan budget still bounds the whole scan, and a
      clear trusted seal still exits after this one read. */
   const firstReadMs = () => Math.min(readerRetry ? 14000 : 12000,
     Math.max(8000, remaining() - 1000));
@@ -5798,7 +5838,7 @@ async function visionScanBmp(file, bmp, seq, opts) {
   }
 
   if (!data && deepLevel >= 1) {
-    /* Explicit deeper search (after the normal ~15s scan, or tapped
+    /* Explicit deeper search (after the normal ~30s scan, or tapped
        from a clear result for more detail): section tiles as round 1;
        targeted/reference round 2 below confirms identity. Deepest
        (level 2, only after deeper still has not resolved it) spends
@@ -5893,7 +5933,7 @@ async function visionScanBmp(file, bmp, seq, opts) {
       }
     }
     /* v131 majority reads: no clear yes yet and time remains in the
-       15s budget -> buy up to two more variant reads in parallel and
+       30s budget -> buy up to two more variant reads in parallel and
        let a strict majority confirm identity. Majority never
        upgrades picker-bound, Hebrew-dominant (reference still
        required), generic/plain-K, or contradicted seals. */
@@ -5904,7 +5944,7 @@ async function visionScanBmp(file, bmp, seq, opts) {
     if (!trustedPrimary && !window._readerIncomplete
         && dedupeSymbols(data.symbols || []).length
         && remaining() > 4500 && !clearYes131()) {
-      scanStage('Reading the photo — not certain yet, re-reading to confirm (up to 15s)…');
+      scanStage('Reading the photo — not certain yet, re-reading to confirm (up to 30s)…');
       const variants = [[1280, 'contrast(1.4) saturate(1.15)'],
                         [1600, 'grayscale(1) contrast(1.3)']];
       const extraImgs = variants.map(([px, filter]) => {
@@ -6103,9 +6143,8 @@ async function visionScanBmp(file, bmp, seq, opts) {
       || /[A-Za-z]{3,}/.test(String(certainPrimary.printedAgencyText || '')));
   const targeted = primaryDone ? []
     : data.symbols.filter(needsTargeted).slice(0, 3);
-  const wantEnumerate = !primaryDone && (isWine || hebrewCount >= 2
-    || effectiveCount > 3 || countDisagree)
-    && effectiveCount < 8 && data.symbols.length > 0;
+  const wantEnumerate = enumerateWanted259(isWine, hebrewCount,
+    effectiveCount, countDisagree, data.symbols.length);
   if ((targeted.length || wantEnumerate) && remaining() > 1500) {
     scanStage('Reading the photo — zooming in on the symbol to confirm…');
     /* Template evidence first (v179 wsC, on-device, $0): picker-bound
@@ -6380,7 +6419,7 @@ async function visionScanBmp(file, bmp, seq, opts) {
   const unresolvedDeep = window._detectedSymbols.some(s => !greenGate126(s).allowed
     && canonicalSymbolKey(s));
   if (!window._bulkInternalScan && deepLevel < 2) {
-    /* Normal scan is budgeted ~15s; only then is the deeper button
+    /* Normal scan is budgeted ~30s; only then is the deeper button
        offered. After a deeper (~30s) scan that still has not resolved
        it, the same pending slot offers the deepest (~60s) search. */
     window._deepPending = { file,
@@ -12515,7 +12554,8 @@ function settleSealOwner(d, r) {
   {
     const exactText = [d.name, d.letters, d.printedAgencyText, d.sealPrintedText, d.marks, d.description, d.sealHebrewText, d.hebrewRaw].filter(Boolean).join(' ');
     const sureOne = r && (r.type === 'agency' || r.type === 'not') && (r.cands || []).length === 1;
-    if (sureOne && (/\bcms kashru[st]h?\b|netanel reed|congregation mount sinai of jersey city|\b1k\b|one kosher|cremisi|kc \(kurson\)/i.test(exactText)
+    if (sureOne && (/\bcms kashru[st]h?\b|netanel reed|congregation mount sinai of jersey city|\b1k\b|one kosher|cremisi|kc \(kurson\)|\balmashali\b|rabbinat loubavitch de france|ועד רבני ליובאוויטש צרפת|מעלה אדומים|maale adumim|ehrenberg|אב״ד דק״ק ברלין/i.test(exactText)
+      || /^(KP|KLF|OU)$/.test(String(d.letters || '').toUpperCase().replace(/[^A-Z]/g, ''))
       || (String(d.letters || '').toUpperCase() === 'MK'
         && (/(^|\s)osher\b|osher extends|lowercase osher/.test(exactText)
           || /מונטריאל|מאנטריאל|est\.?\s*1922|the mark of kosher certification/i.test(exactText))))) return r;
@@ -12727,6 +12767,14 @@ function withoutPicture(d, r) {
 }
 function classifySymbol(d) {
   let r = classifySymbolRaw(d);
+  if (r && r.type === 'picker' && Array.isArray(r.cands) && r.cands.length > 1) {
+    const symbolsPresent = new Set(r.cands.map(c => c && (c.symbol || c.name)));
+    const deduped = r.cands.filter(c => !(c && c.entry && c.entry.sameSealAs
+      && symbolsPresent.has(c.entry.sameSealAs)
+      && (c.symbol || c.name) !== c.entry.sameSealAs));
+    if (deduped.length && deduped.length < r.cands.length)
+      r = { ...r, type: deduped.length === 1 ? 'not' : 'picker', cands: deduped };
+  }
   if (r && r.type === 'not' && r.cands && r.cands.length && r.cands.every(c => c && c.kind === 'agency')) r = { ...r, type: 'agency' };
   if (r && d && typeof d === 'object' && !Array.isArray(d)) r = withoutPicture(d, withUnidentified(d, settleSealOwner(d, r)));
   /* P4/v180 not-recommended evidence bar: see
@@ -12833,6 +12881,57 @@ function classifySymbolRaw(d) {
         && (/cremisi|kurson/i.test(wording257)
           || (/beth yosef/i.test(wording257) && letters === 'KC'))) {
       const r = heNot('KC (Kurson)'); if (r) return r;
+    }
+    /* v259 (Polar herring, Dec 31): KP — both letters inside one
+       circle — is NOT circled-K/OK and must never green, whatever
+       name the reader guessed. With Berlin/Ehrenberg wording it is
+       the Berlin Rabbinate seal (unknown/Check); alone it is the
+       catalogued unidentified KP mark (unknown/Check). */
+    if (letters === 'KP') {
+      if (/berlin|ehrenberg/i.test(wording257) || /ברלין/.test(heText)) {
+        const r = heNot('Berlin Rabbinate'); if (r) return r;
+      }
+      const r = heNot('KP'); if (r) return r;
+      return { type: 'unknown', det: d, cands: [] };
+    }
+    /* v259: Berlin Rabbinate wording alone (אב״ד דק״ק ברלין /
+       Rabbiner Y. Ehrenberg Berlin) identifies that body outright
+       unknown/Check; כשר/פרווה beside it are modifiers. */
+    if ((/ברלין/.test(heText) && /אב|רבנות|הרב/.test(heText))
+        || /ehrenberg/i.test(wording257)) {
+      const r = heNot('Berlin Rabbinate'); if (r) return r;
+    }
+    /* v259 (Almashali bars): the exact English name identifies the
+       named-rav seal outright unknown/Check — Hebrew wording
+       already did; the English name alone used to fall to unknown
+       with no candidate. Distinctive surname, one catalogued body. */
+    if (/\balmashali\b/i.test(wording257)) {
+      const r = heNot('Rabbi Yosef Almashali — Rabbanut Marom HaGalil (הרב יוסף אלמשעלי)');
+      if (r) return r;
+    }
+    /* v259 (Boiron strawberry): exact KLF letters, or the printed
+       Rabbinat Loubavitch de France / ועד רבני ליובאוויטש צרפת
+       wording, identify KLF outright — a brand name in the name/
+       agency field (Boiron) must not demote it to a picker, and
+       the duplicate Vaad Rabbanei Lubavitch France row (same seal)
+       must not create picker ambiguity. Verdict stays specific-
+       product Check generally (goodLabel scope), never general. */
+    if (letters === 'KLF' || /\bklf\b/i.test(printed)
+        || /rabbinat loubavitch de france/i.test(wording257)
+        || /ועד רבני ליובאוויטש צרפת/.test(heText)) {
+      const r = heNot('KLF'); if (r) return r;
+    }
+    /* v259 (Pura Vida): reader letters "OU" are the circled-U mark
+       transcribed as two letters (the O is the circle). With a
+       circle/round enclosure or no enclosure read, and no
+       kitniyot/Passover wording that would make it OU Kitniyot /
+       OU-P, that is the Orthodox Union outright — a brand name in
+       the name field must not cost a picker. */
+    if (letters === 'OU'
+        && !/kitniyot|passover|pesach|לפ(?:סח|סח)/i.test(wording257)
+        && !/square|box|triangle|star|shield|heart|diamond|hexagon|oval/.test(shape)) {
+      const a = agencyByName('Orthodox Union');
+      if (a) return { type: 'agency', det: d, cands: [candAgency(a)] };
     }
     if (letters === 'K' && /^k$/i.test(name.trim())
         && !/circle|triangle|star|heart|scroll|shield|rosette|oval|square|diamond|hexagon/.test(shape)
@@ -17220,6 +17319,10 @@ window.showPickerAgain = function (btn) {
 /* Picker resolves ONE seal; other seals on the package (a second
    ambiguous seal, a certain not-recommended seal, an unknown) must
    not vanish behind the tapped verdict (multi-seal audit Dec 19). */
+/* v259: never lump Check-needed (no ruling on record) with
+   not-recommended — they are different statuses and the wording
+   must say which. Ma'ale Adumim beside Manchester is no-ruling/
+   Check needed, not "not recommended". */
 function otherSealsNote() {
   const det = window._detectedSymbols || [];
   if (det.length < 2) return '';
@@ -17227,13 +17330,22 @@ function otherSealsNote() {
   try { classified = det.map(classifySymbol); } catch (e) { return ''; }
   const others = classified.filter(c => c.type !== 'agency');
   if (!others.length) return '';
-  return ' There are other seal(s) on this package that are not recommended or have no ruling on record'
+  let notRec = false, noRuling = false;
+  for (const c of others) {
+    const verdicts = (c.cands || []).map(x => x && x.entry && x.entry.groupVerdict);
+    if (verdicts.includes('not-recommended') || verdicts.includes('conflicting'))
+      notRec = true;
+    else noRuling = true;
+  }
+  const parts = [];
+  if (notRec) parts.push('other seal(s) on this package are not recommended on record');
+  if (noRuling) parts.push('other seal(s) on this package have no ruling on record — Check needed, so we cannot say they are recommended');
+  return ' There are ' + parts.join(', and ')
     + ' — this answer is about the symbol you selected only.';
 }
 function otherSealsPlainNote() {
-  return otherSealsNote()
-    ? ' There are other symbols on this package that are not recommended or have no ruling on record — this answer is about the symbol you picked only.'
-    : '';
+  const note = otherSealsNote();
+  return note ? note.replace('seal(s)', 'symbol(s)').replace('you selected', 'you picked') : '';
 }
 const pickerCorrectionBtn = '<button class="chip picker-correction" type="button" onclick="showPickerAgain(this)">Not the right symbol?</button>';
 /* v128 multi-select picker: tapping a tile only toggles it (always

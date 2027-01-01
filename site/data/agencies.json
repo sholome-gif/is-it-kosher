@@ -2032,7 +2032,7 @@
     "בהשגחת ה-KVH",
     "KVH Pareve"
    ],
-   "sealDescriptor": "seal letters/wording: KVH boxed monogram (small K above large VH); Hebrew seal wording: ועד הרבנים של ניו אנגלנד; Vaad Harabonim of New England, Boston",
+   "sealDescriptor": "Boxed monogram: small K over large VH inside a rectangle; a separate P beside the box is the pareve designation, not part of the seal letters",
    "torahIndexCleanedImage": "symbols/cleaned/vaad-harabonim-of-new-england.jpg",
    "torahIndexCleanedNote": "Cleaned from watermarked TorahIndex image — identification only",
    "sourceApprovals": [
@@ -2053,7 +2053,9 @@
    ],
    "chiefRabbinateImport2026": true,
    "symbolImages": [
-    "symbols/variants/vaad-harabonim-of-new-england-kvh-variant-1.jpg"
+    "https://askcrc.org/Item_Images/0058~Vaad%20Harabonim%20of%20New%20England.jpg",
+    "symbols/variants/vaad-harabonim-of-new-england-kvh-variant-1.jpg",
+    "symbols/kvh-boxed-monogram-v259.jpg"
    ],
    "symbolImageNote": "Own-photo crop Dec 24, 2026 (Taste of Asia ramen): boxed monogram, small K above large VH, PAREVE below (modifier). Label: pareve, no chashash chadash, special production bishul Yisrael, constant supervision by KVH, Chief Rabbinate of Israel approval.",
    "printedSeals": [
@@ -2069,9 +2071,17 @@
     {
      "letters": "KVH",
      "shape": "box"
+    },
+    {
+     "letters": "KVH",
+     "shape": "box",
+     "marks": [
+      "monogram"
+     ]
     }
    ],
-   "akoMember": true
+   "akoMember": true,
+   "referenceImageSource": "Boxed-monogram variant crop from Dec 31, 2026 photo of Cape Cod Select frozen cranberries (KVH box + P)."
   },
   {
    "name": "Massachusetts Kosher Commission",
@@ -8617,7 +8627,10 @@
     "Rabbinat Loubavith De France"
    ],
    "aliases": [
-    "Rabbinat Loubavitch de France"
+    "Rabbinat Loubavitch de France",
+    "Vaad Rabbanei Lubavitch France",
+    "ועד רבני ליובאוויטש צרפת",
+    "Rabbinat Loubavitch de France (KLF)"
    ],
    "printedSeals": [
     {
@@ -8645,8 +8658,17 @@
      "marks": [
       "book"
      ]
+    },
+    {
+     "letters": "KLF",
+     "shape": "shield"
     }
-   ]
+   ],
+   "symbolImages": [
+    "https://d226b0iufwcjmj.cloudfront.net/retailers/1383/resources/1727711958202-0.6253753260383532.png",
+    "symbols/klf-shield-v259.jpg"
+   ],
+   "catalogNote": "v259: KLF shield (KL over F in a shield) photographed Dec 31, 2026 on Boiron frozen strawberry purée; crop added as variant. Approval on record is specific-product only (Boiron frozen raspberry purée) — strawberry and every other product stay Check needed with that scope stated; cataloguing never greens."
   },
   {
    "symbol": "KN",
@@ -11322,12 +11344,12 @@
   },
   {
    "symbol": "Metropolitan Kashruth Council of Michigan",
-   "symbolDescription": "Metropolitan Kashruth Council of Michigan name/logo (MKC) Variant: Shield K (K in/with a shield, near barcode) is this council's symbol name; the shield graphic itself is not imaged here — the image shown is the MKC name/logo.",
+   "symbolDescription": "Shield K: letter K inside a shield outline with no star (Metropolitan Kashruth Council of Michigan). Distinct from the Kosher Technical Konsultants shield, which carries a star.",
    "agency": "Metropolitan Kashruth Council of Michigan — Southfield, MI; Rabbi Ezra N. Goldman, Administrator",
    "groupVerdict": "unknown",
    "groupNote": "Not on the cRc list, and no ruling in our WhatsApp group yet — ask the group / your rabbi before relying on it.",
    "sourceUrl": "https://www.kashrut.com/agencies/",
-   "symbolImage": "https://www.kashrut.com/agencies/MKC.jpg",
+   "symbolImage": "symbols/shield-k-michigan-v259.jpg",
    "aliases": [
     "ועד הכשרות העירוני של מישיגן",
     "Metropolitan Kashruth Council of Michigan",
@@ -11354,7 +11376,12 @@
      "letters": "K",
      "shape": "shield"
     }
-   ]
+   ],
+   "symbolImages": [
+    "symbols/shield-k-michigan-v259.jpg",
+    "https://www.kashrut.com/agencies/MKC.jpg"
+   ],
+   "symbolImageNote": "v259: Shield K crop from Dec 31, 2026 photo of Your Fresh Market Mild Salsa (shield outline with K, no star). The previous MKC name/logo image is kept as a variant. Distinct from Kosher Technical Konsultants' shield-with-star. Status unchanged: unknown/Check."
   },
   {
    "symbol": "Coordinated Kosher Supervision",
@@ -14170,7 +14197,7 @@
   },
   {
    "symbol": "Rabbanut Maale Adumim",
-   "symbolDescription": "Hebrew seal/certificate reading 'רבנות מעלה אדומים / מועצה דתית מעלה אדומים'",
+   "symbolDescription": "Shield seal: כשר with a פרווה banner and wheat ears, with 'רבנות מעלה אדומים' printed below the shield (also מועצה דתית מעלה אדומים on certificates)",
    "agency": "Local rabbinate / religious council of Maale Adumim, Israel (regular and mehadrin certificates)",
    "groupVerdict": "unknown",
    "groupNote": "Not on the cRc list, and no ruling in our WhatsApp group yet — ask the group / your rabbi before relying on it.",
@@ -14196,7 +14223,21 @@
      }
     ],
     "researched": "2026-12-30"
-   }
+   },
+   "symbolImage": "symbols/rabbanut-maale-adumim-shield-v259.jpg",
+   "symbolImageNote": "v259: crop from Sholom's Jan 1, 2027 phone video of the Lewis Pasco wine label (seal 2 close-up): shield reading כשר with a פרווה banner, wheat ears at the sides, and רבנות מעלה אדומים printed below the shield. Picker identification only; status/verdict unchanged (unknown/Check — no ruling on record). כשר/פרווה/למהדרין are modifiers, not identity.",
+   "printedSeals": [
+    {
+     "letters": "",
+     "shape": "shield",
+     "hebrew": "רבנות מעלה אדומים",
+     "marks": [
+      "wheat"
+     ]
+    }
+   ],
+   "exactGlyphTile": "רבנות מעלה אדומים",
+   "sealDescriptor": "Shield with כשר, a פרווה banner, wheat ears, and רבנות מעלה אדומים below"
   },
   {
    "symbol": "Rabbanut Kfar Saba",
@@ -17844,8 +17885,19 @@
      "marks": [
       "star"
      ]
+    },
+    {
+     "letters": "",
+     "shape": "circle-single-ring",
+     "printed": "RABBINER Y. EHRENBERG BERLIN",
+     "hebrew": "אב״ד דק״ק ברלין"
     }
-   ]
+   ],
+   "symbolImages": [
+    "symbols/berlin-rabbinate-v237.jpg",
+    "symbols/berlin-rabbinate-seal-v259.jpg"
+   ],
+   "catalogNote": "v259: round seal photographed Dec 31, 2026 on Polar smoked herring (כשר אב״ד דק״ק ברלין / RABBINER Y. EHRENBERG BERLIN, KOSHER PARVE beside it); crop added as variant. Status unchanged: unknown/Check."
   },
   {
    "symbol": "Schleswig-Holstein Rabbinate",
@@ -30805,8 +30857,8 @@
   },
   {
    "symbol": "Rabbi Yosef Almashali — Rabbanut Marom HaGalil (הרב יוסף אלמשעלי)",
-   "symbolDescription": "Hebrew oval wine seal reading 'בהשגחת אלמשעלי יוסף, רב המועצה האזורית מרום הגליל' (local rabbinate, NOT on cRc list)",
-   "agency": "Personal wine supervision seal of Rabbi Yosef Almashali of the Marom HaGalil regional religious council, Israel (e.g. Dror Winery, Dalton Winery mehadrin wines); distinct named-rav seal from generic Rabbanut Marom HaGalil entry",
+   "symbolDescription": "Hebrew oval seal reading 'בהשגחת אלמשעלי יוסף, רב המועצה האזורית מרום הגליל' (local rabbinate, NOT on cRc list); seen on wines and on packaged foods",
+   "agency": "Personal supervision seal of Rabbi Yosef Almashali of the Marom HaGalil regional religious council, Israel (e.g. Dror/Dalton mehadrin wines; also cacao-date bars, Dec 31, 2026 photo); distinct named-rav seal from generic Rabbanut Marom HaGalil entry",
    "groupVerdict": "unknown",
    "groupNote": "Not on the cRc list, and no ruling in our WhatsApp group yet — ask the group / your rabbi before relying on it.",
    "sourceUrl": "https://www.kosher-wine.co.il/component/wineries/winer/105.html",
@@ -30819,7 +30871,8 @@
     "Rabbi Yosef Almashali — Rabbanut Marom HaGalil",
     "בהשגחת אלמשעלי יוסף",
     "רב המועצה האזורית מרום הגליל",
-    "הרב יוסף אלמשעלי"
+    "הרב יוסף אלמשעלי",
+    "Yosef Almashali"
    ],
    "symbolImage": "symbols/rabbi-yosef-almashali-rabbanut-marom-hagalil-v237.jpg",
    "symbolImageNote": "v237: Own-corpus photo crop (is-it-kosher/work/regression-dec21/training/2026-12-18-8c65dfd8-2599-4653-946b-a06a1caec676.jpg) — Reader Hebrew בהשגחת אלמשעלי יוסף רב המועצה האזורית מרום הגליל on Recanati Yasmin Red; expected-labeled, 6 photos. Same seal also garble-read as Tzafon HaGalil[1247]/HaGalil[1254] - catalogue once here only. Picker identification only; status/verdict unchanged (unknown).",
@@ -30837,7 +30890,12 @@
       "crown"
      ]
     }
-   ]
+   ],
+   "symbolImages": [
+    "symbols/rabbi-yosef-almashali-rabbanut-marom-hagalil-v237.jpg",
+    "symbols/rabbi-yosef-almashali-oval-v259.jpg"
+   ],
+   "catalogNote": "v259: scope widened beyond wine — same oval seal photographed Dec 31, 2026 on Hebrew cacao-date bars (פרווה printed below the oval; פרווה is a modifier, not identity). Crop added as a variant from that photo. Status unchanged: unknown/Check."
   },
   {
    "symbol": "Rabbi Moshe Cohen — Rabbanut Har Hevron (הרב משה כהן)",
@@ -36075,7 +36133,7 @@
   },
   {
    "symbol": "CMS Kashrus",
-   "symbolDescription": "CMS Kashrus certification wording/seal — Congregation Mount Sinai of Jersey City Heights, New Jersey. No verified seal image catalogued yet; identification is by the printed CMS Kashrus / Congregation Mount Sinai / Rabbi Netanel Reed wording.",
+   "symbolDescription": "Round seal with CMS monogram (Congregation Mount Sinai of Jersey City Heights, New Jersey); identification also by printed CMS Kashrus / Rabbi Netanel Reed wording",
    "agency": "CMS Kashrus — Congregation Mount Sinai of Jersey City Heights, Jersey City, NJ — Rabbi Netanel Reed",
    "groupVerdict": "unknown",
    "groupNote": "Not on the cRc list, and no ruling on record yet — Check needed; ask a rabbi before relying on it.",
@@ -36103,7 +36161,16 @@
      }
     ],
     "researched": "2026-12-29"
-   }
+   },
+   "symbolImage": "symbols/cms-kashrus-seal-v259.jpg",
+   "symbolImageNote": "v259: crop of the round CMS seal from the Babka Bailout certificate photo (Dec 31, 2026). Picker identification only; status unchanged (unknown/Check).",
+   "printedSeals": [
+    {
+     "letters": "CMS",
+     "shape": "circle-single-ring",
+     "printed": "CMS Kashrus"
+    }
+   ]
   },
   {
    "symbol": "Chabad of the Canadian Rockies",
@@ -36351,6 +36418,27 @@
     "researched": "2026-12-30"
    },
    "sourceUrl": "https://www.dietapplements.com/pages/marine-collagen-peptides-hyaluronic-acid-ethical-commitment"
+  },
+  {
+   "symbol": "KP",
+   "symbolDescription": "Letters KP together inside a circle (both letters inside the ring). This is NOT the circled-K of OK Kosher Certification and NOT a plain K with a pareve suffix outside the ring; the body behind this mark is not identified on record.",
+   "agency": "Unidentified KP mark — body not verified; not OK Kosher Certification",
+   "groupVerdict": "unknown",
+   "groupNote": "Not on the cRc list, and no ruling on record yet — Check needed; ask a rabbi before relying on it. KP in a circle must never be read as circled-K/OK.",
+   "sourceUrl": "",
+   "aliases": [
+    "KP in a circle",
+    "Circled KP"
+   ],
+   "symbolImage": "symbols/kp-circled-v259.jpg",
+   "symbolImageNote": "v259: crop from Dec 31, 2026 photo of Polar smoked herring front (small circled KP on the can lid; the same package's back carries the Berlin Rabbinate seal). Picker identification only; status unknown/Check.",
+   "printedSeals": [
+    {
+     "letters": "KP",
+     "shape": "circle-single-ring"
+    }
+   ],
+   "catalogNote": "v259: catalogued at unknown/Check so a KP read can never green as OK. Auto-catalogue never greens."
   }
  ]
 }

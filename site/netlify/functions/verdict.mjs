@@ -656,6 +656,13 @@ export function deriveScanOut(out, opts) {
            and naming is never greening. */
         [/\bcms kashru[st]h?\b|netanel reed|congregation mount sinai of jersey city/i,
           'CMS Kashrus'],
+        /* v259 mirrors: exact distinctive wording identifies the
+           Check-needed body outright; naming never greens. */
+        [/\balmashali\b/i,
+          'Rabbi Yosef Almashali — Rabbanut Marom HaGalil (הרב יוסף אלמשעלי)'],
+        [/rabbinat loubavitch de france|ועד רבני ליובאוויטש צרפת/i, 'KLF'],
+        [/ehrenberg|אב״ד דק״ק ברלין/i, 'Berlin Rabbinate'],
+        [/רבנות מעלה אדומים|מועצה דתית מעלה אדומים/i, 'Rabbanut Maale Adumim'],
       ];
       for (const [re, name] of rules) if (name && re.test(w)) return name;
       return '';
@@ -1735,6 +1742,16 @@ export function deriveScanOut(out, opts) {
     }
     else if (letters === 'EUK' || /^eu[- ]?k$/i.test(printed.trim()))
       sym.name = 'EU-K EuroKosher / Badatz Mehadrin Milan';
+    else if (letters === 'KP' && shape.includes('circle')
+        && !(/^P$/i.test(String(sym.adjacentText || '').trim())
+          || /^P$/i.test(String(sym.kashrusModifier || '').trim())
+          || /ok kosher/i.test(printed))) {
+      /* v259 (Polar herring): KP both letters inside the circle is
+         an unidentified KP mark, NOT circled-K/OK. Only a P
+         evidenced outside the ring (adjacent/modifier) is the
+         OK-P suffix below. KP alone never greens. */
+      sym.name = 'KP'; sym.candidates = ['KP'];
+    }
     else if (/^K[PD]$/.test(letters) && shape.includes('circle')
         && !sym.hasHebrewText && !(Number(sym.starPoints) >= 5)) {
       /* Circled K + designation suffix read as letters KP/KD (#48
