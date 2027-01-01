@@ -2783,7 +2783,7 @@ function agencyProfileHtml(e) {
    cRc/AKO/Kosharot status, seal description, rabbis/standards/
    sources where researched. Context only; never changes verdict.
    Internal group notes are never rendered raw. */
-function resultAgencyDetailsHtml(entries) {
+function resultAgencyDetailsHtml(entries, opts) {
   /* v261: About-this-certification renders ONCE per agency. The same
      agency can arrive twice under different shapes (cRc agency object
      by name, not-on-cRc entry by symbol+agency, merged-glyph bodies),
@@ -2812,7 +2812,7 @@ function resultAgencyDetailsHtml(entries) {
       : 'Not on the cRc list, and no ruling on record — Check needed, so we cannot say it is recommended.';
     const seal = e.sealDescriptor || e.symbolDescription || '';
     const src = safeUrl(e.sourceUrl);
-    blocks.push(`<details class="related-notes agency-profile result-agency-details" open><summary>About this certification — ${bdi(title)}</summary>`
+    blocks.push(`<details class="related-notes agency-profile result-agency-details"${opts && opts.closed ? '' : ' open'}><summary>About this certification — ${bdi(title)}</summary>`
       + (who && who !== title ? `<p class="meta"><strong>Who:</strong> ${bdi(who)}</p>` : '')
       + (where ? `<p class="meta"><strong>Where:</strong> ${esc(where)}</p>` : '')
       + (e.phone ? `<p class="meta"><strong>Phone:</strong> <a href="tel:${esc(formatPhoneDisplay259(e.phone, e.country).replace(/[^+0-9]/g,''))}">${esc(formatPhoneDisplay259(e.phone, e.country))}</a></p>` : '')
@@ -2825,6 +2825,17 @@ function resultAgencyDetailsHtml(entries) {
       + `</details>`);
   }
   return blocks.join('');
+}
+/* v265 (Sholom Jan 1): multiple certifications, one recommended ->
+   headline Recommended showing that one; every other certification's
+   details hide behind one tap-to-see-more. Disclosure is preserved
+   inside (incl. not-recommended/conflicting), and share text still
+   carries it. Contradiction still blocks green upstream. */
+function otherCertsSeeMoreHtml265(innerHtml, count) {
+  if (!innerHtml) return '';
+  return '<details class="related-notes other-certs-265"><summary>See more — other certification'
+    + (count > 1 ? 's' : '') + ' on this package'
+    + (count ? ' (' + count + ')' : '') + '</summary>' + innerHtml + '</details>';
 }
 function agencyCardHtml(a, opts) {
   const rel = agencyAnswers(a);
@@ -16133,7 +16144,7 @@ function scanDecision(matches, symbolHits) {
                   nots are disclosed Check seals, not headline greens. */
                cands: agencies.length ? dedupeCands(agencies)
                  : dedupeCands([...groupGood.filter(c => nots.includes(c)), ...kosharotGood.filter(c => nots.includes(c)), ...sourceGood.filter(c => nots.includes(c))]),
-               alsoOnPackageNote, secondary: sec,
+               alsoOnPackageNote, alsoOnPackageLimit: limitNote, secondary: sec,
                badSymbolNote: nots.some(c => !groupGood.includes(c) && !kosharotGood.includes(c) && !sourceGood.includes(c)) };
     }
     if (pickers.length) {
@@ -16787,7 +16798,9 @@ function buildScanResult(matches, symbolHits) {
      escape up top (cRc-style), not only share buttons at the very
      bottom. Green/no-hechsher-needed results keep bottom share. */
   const checkish = /⚠️|❌/.test(verdictHtml);
-  let inner = verdictHtml + matchHtml + (decision.alsoOnPackageNote || '')
+  const _alsoHtml265 = /✅ Recommended/.test(verdictHtml) && !decision.alsoOnPackageLimit
+    ? '' : (decision.alsoOnPackageNote || '');
+  let inner = verdictHtml + matchHtml + _alsoHtml265
     + (checkish ? resultEscapeHtml(shareRabbiBtn) + researchProminentBtns : '')
     + (notesHtml ? '' : resultWarningHtml(consistency, redFlags))
     + (noCertFirst ? '' : deepButtonHtml(decision))
@@ -18025,20 +18038,30 @@ window.submitPicker = function (btn) {
     ? 'You picked a recommended symbol, but the label says לאוכלי קטניות / מכיל קטניות (for kitniyot eaters / contains kitniyot), so this is not a plain Recommended verdict. Ashkenazim generally do not eat kitniyot on Pesach — ask your rabbi before relying on it.'
     : noteConflict
     ? 'You picked a recommended symbol, but a product note on record for this product (' + noteConflict.product + ') says not recommended. Confirm the exact brand and version, or ask a rabbi before relying on it.'
-    : !multi ? outcomes[0].plain + otherSealsPlainNote()
+    : !multi ? outcomes[0].plain + (outcomes[0].tier === 'recommended' ? '' : otherSealsPlainNote())
     : anyRec ? 'You picked these symbols. At least one you picked is recommended — if it matches yours exactly, you can rely on it.'
-      + (outcomes.some(o => o.tier !== 'recommended') ? ' A symbol that is not recommended does not cancel the recommended one.' : '')
     : 'You picked these symbols. None of them is recommended on record — ask a rabbi before relying on it.';
   const qualified = 'You selected ' + (multi ? 'these symbols' : 'this symbol') + '. If ' + (multi ? 'they match' : 'it matches') + ' yours exactly:' + otherSealsNote();
   /* v235: neat picker result; why/source internal for share, each
      selected symbol's answer named in one short list when multi. */
   const shareWhy = qualified + ' ' + outcomes.map(o => o.head + ' — ' + o.why).join(' ');
   const shareSource = [...new Set(outcomes.map(o => o.stamp).filter(Boolean))].join(' · ');
+  const _greenPicker265 = anyRec && !contradictionTap && !kitniyotTap && !noteConflict;
+  const _recOutcomes265 = outcomes.filter(o => o.tier === 'recommended');
+  const _otherOutcomes265 = outcomes.filter(o => o.tier !== 'recommended');
   const outcomeList = multi
-    ? '<ul class="outcome-list">' + outcomes.map(o =>
+    ? '<ul class="outcome-list">' + (_greenPicker265 ? _recOutcomes265 : outcomes).map(o =>
         `<li>${esc(o.head)}</li>`).join('') + '</ul>' : '';
+  const _pickerDetails265 = _greenPicker265 && (_otherOutcomes265.length || otherSealsNote())
+    ? resultAgencyDetailsHtml(_recOutcomes265.map(o=>o.entry))
+      + otherCertsSeeMoreHtml265(
+          (otherSealsNote() ? '<p class="meta">' + esc(otherSealsNote().trim()) + '</p>' : '')
+          + (_otherOutcomes265.length ? '<ul class="outcome-list">' + _otherOutcomes265.map(o=>`<li>${esc(o.head)}</li>`).join('') + '</ul>' : '')
+          + resultAgencyDetailsHtml(_otherOutcomes265.map(o=>o.entry), { closed: true }),
+          _otherOutcomes265.length || 1)
+    : resultAgencyDetailsHtml(outcomes.map(o=>o.entry));
   target.innerHTML = oneScanResponse(
-    `<article class="card verdict"><h3>${esc(head)}</h3><p class="plain-verdict"${shareAttrsHtml(shareWhy, shareSource)}>${esc(plain)}</p>${outcomes.map(o => connectionHtml(o.entry)).join('')}${resultAgencyDetailsHtml(outcomes.map(o=>o.entry))}${outcomeList}${factsHtml}${resultSourceLineHtml(shareSource)}${passoverLineHtml()}</article>`
+    `<article class="card verdict"><h3>${esc(head)}</h3><p class="plain-verdict"${shareAttrsHtml(shareWhy, shareSource)}>${esc(plain)}</p>${outcomes.map(o => connectionHtml(o.entry)).join('')}${_pickerDetails265}${outcomeList}${factsHtml}${resultSourceLineHtml(shareSource)}${passoverLineHtml()}</article>`
     + uploadedSymbolHtml({ matched: outcomes.map(o => o.matched) })
     + safetyNotesHtml({ alertEntries: outcomes.map(o => o.entry).filter(Boolean) })
     + pickerCorrectionBtn
@@ -18447,6 +18470,19 @@ function verdictCard(matches, symbolHits, decision) {
       || 'plain items of this type generally need no hechsher when the stated conditions hold (not for Pesach unless stated).')
       + ' That guidance is secondary here — the seal identified above is the certification on this package.';
   }
+  /* v265: green headline shows only the recommended certification;
+     other seals' names/details move behind See more (why/share keep
+     full disclosure; contradiction already blocked green upstream). */
+  const _greenHeadline265 = _headlineGreen && /^✅ Recommended/.test(v);
+  if (_greenHeadline265 && otherSealsPlain) plain = plain.replace(otherSealsPlain, '');
+  const _headlineEntries265 = [...agencyNames.map(n=>agencyByName(n)).filter(Boolean), ..._headlineNot];
+  const _detailsHtml265 = _greenHeadline265 && secondaryNot.length
+    ? resultAgencyDetailsHtml(_headlineEntries265)
+      + otherCertsSeeMoreHtml265(
+          (otherSeals ? '<p class="meta">' + esc(otherSeals.trim()) + '</p>' : '')
+          + resultAgencyDetailsHtml(secondaryNot, { closed: true }),
+          secondaryNot.length)
+    : resultAgencyDetailsHtml([...agencyNames.map(n=>agencyByName(n)).filter(Boolean),...notEntries]);
   const facts = labelFacts();
   /* v235 (Sholom Dec 22): neat result — headline, plain line, label
      facts, one short source line. Detailed why/source/badges/found
@@ -18454,7 +18490,7 @@ function verdictCard(matches, symbolHits, decision) {
      data-share-* so Share/Copy still carry the scope caveat. */
   const sourceText = sourceStampText(dec).replace(/^Source:\s*/i, '');
   const factsOnly = facts.length ? `<p><strong>On the label: ${esc(facts.join(' · '))}</strong></p>` : '';
-  return `<article class="card verdict ${productTheme().cls}">${themePill()}<h3>${esc(v)}</h3><p class="plain-verdict"${shareAttrsHtml(why, sourceText)}>${esc(plain || why)}</p>${notEntries.map(connectionHtml).join('')}${resultAgencyDetailsHtml([...agencyNames.map(n=>agencyByName(n)).filter(Boolean),...notEntries])}${factsOnly}${resultSourceLineHtml(sourceText)}${passoverLineHtml()}${btn}<p class="ask-rav-line">When in doubt, ask your rabbi.</p></article>`;
+  return `<article class="card verdict ${productTheme().cls}">${themePill()}<h3>${esc(v)}</h3><p class="plain-verdict"${shareAttrsHtml(why, sourceText)}>${esc(plain || why)}</p>${notEntries.map(connectionHtml).join('')}${_detailsHtml265}${factsOnly}${resultSourceLineHtml(sourceText)}${passoverLineHtml()}${btn}<p class="ask-rav-line">When in doubt, ask your rabbi.</p></article>`;
 }
 
 /* Correction log (audit Dec 19): local-only, never read back into a
